@@ -1,0 +1,17 @@
+{
+  "collectionName": "components_references_mission_alignment_references",
+  "info": {
+    "displayName": "Mission Alignment Reference",
+    "icon": "apps"
+  },
+  "options": {},
+  "attributes": {
+    "mission_alignment_section": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::mission-alignment-section.mission-alignment-section"
+    }
+  },
+  "config": {}
+}
+
