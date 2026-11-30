@@ -1,0 +1,25 @@
+{
+  "kind": "collectionType",
+  "collectionName": "mission_alignment_sections",
+  "info": {
+    "singularName": "mission-alignment-section",
+    "pluralName": "mission-alignment-sections",
+    "displayName": "Mission Alignment Section",
+    "description": "4-card Mission Alignment section with floating circular icon badges"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "referenceTitle": {
+      "type": "string"
+    },
+    "cards": {
+      "type": "component",
+      "component": "shared.benefit-card",
+      "repeatable": true
+    }
+  }
+}
+
