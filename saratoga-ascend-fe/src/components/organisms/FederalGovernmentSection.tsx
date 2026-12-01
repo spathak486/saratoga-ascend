@@ -61,9 +61,8 @@ function cleanHeadingHtml(html: string): string {
 
 /**
  * Outer L/R always use shared `px-page` (same gutter as other sections).
- * Sticky cascade (top 100 + 37.33·i, left step 37.33·i) is desktop-only.
- * Sticky from `lg` so 125% zoom still stacks; cascade insets start at `xl`.
- * iPad/mobile: equal section py-10 and even card padding (no cascade offsets).
+ * Sticky cascade (top 100 + 37.33·i, left step 37.33·i) is the same at every width:
+ * each card sticks, and the next card scrolls up over it.
  */
 const STACK_LEFT_BASE_PX = 0;
 const STACK_TOP_BASE_PX = 100;
@@ -98,13 +97,11 @@ function OverviewCard({
 
   return (
     <div
-      className={`relative w-full lg:sticky lg:top-0 xl:mb-0 ${
-        index === total - 1 ? 'sm:max-xl:mb-8' : 'max-xl:mb-8'
-      }`}
+      className="relative sticky top-0 w-full"
       style={{ zIndex: index + 1 }}
     >
       <div
-        className="box-border w-full xl:pt-[var(--stack-top)] xl:pb-[var(--stack-bottom)] xl:pl-[var(--stack-left)]"
+        className="box-border w-full pt-[var(--stack-top)] pb-[var(--stack-bottom)] pl-[var(--stack-left)]"
         style={
           {
             ['--stack-left' as string]: `${stackLeft}px`,
