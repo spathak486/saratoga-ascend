@@ -73,13 +73,6 @@ function isItemActive(pathname: string | undefined, href: string): boolean {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
-/** Who We Serve alone: hover opens the submenu; click still navigates. */
-function opensMenuOnHover(item: HeaderNavItem): boolean {
-  const href = item.href.replace(/\/+$/, '') || '/';
-  if (href === '/who-we-serve') return true;
-  return item.label.trim().toLowerCase() === 'who we serve';
-}
-
 const gapClass: Record<HeaderNavVariant, Record<HeaderNavOrientation, string>> = {
   primary: {
     // Figma Link row: 20px between items at 1920.
@@ -154,7 +147,8 @@ export const HeaderNavList: React.FC<HeaderNavListProps> = ({
         // Figma primary row shows a caret when links exist or hasMenu is true.
         const showCaret = Boolean((isPrimaryHorizontal || isVertical) && (item.hasMenu ?? true));
         const canOpenMenu = menuLinks.length > 0;
-        const hoverOpensMenu = canOpenMenu && opensMenuOnHover(item) && isPrimaryHorizontal;
+        // Desktop primary row matches Who We Serve: hover opens the submenu, click follows href.
+        const hoverOpensMenu = canOpenMenu && isPrimaryHorizontal;
         const isOpen = canOpenMenu && openHref === item.href;
         // Figma utility row always shows ↗. CMS often sends hasExternalIcon:false —
         // ignore that flag for presentation only; labels/hrefs stay CMS-driven.

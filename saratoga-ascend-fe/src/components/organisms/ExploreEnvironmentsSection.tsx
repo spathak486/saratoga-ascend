@@ -52,32 +52,26 @@ export function ExploreEnvironmentsSection({
   return (
     <section
       aria-label={cleanTitle ? cleanTitle.replace(/<[^>]*>/g, '') : 'Explore Environments'}
-      className="relative w-full max-w-[120rem] mx-auto min-h-[31.25rem] xl:min-h-[48.4375rem] bg-white py-16 xl:py-[5rem] px-6 sm:px-10 xl:px-[7.5rem] overflow-hidden flex flex-col justify-between"
+      className="relative mx-auto flex w-full max-w-[120rem] flex-col bg-white px-page py-16 xl:py-20"
     >
-      {/* Top Header Block (ONLY if title or description is present) */}
       {(cleanTitle || desc) && (
-        <div className="w-full max-w-[80.625rem] mb-10 xl:mb-[3.75rem]">
+        <div className="mb-10 w-full max-w-[80.625rem] xl:mb-[3.75rem]">
           {cleanTitle && (
             <HeadingTag
-              className="font-sans text-[clamp(2.5rem,1.8rem+2.8vw,4.5rem)] font-semibold leading-[1.15] xl:leading-[5.625rem] text-[#000000] tracking-[-0.01em] mb-4 xl:mb-6 [&_span[style*='color']]:font-semibold"
-              style={{ fontFamily: "'Google Sans Flex', sans-serif" }}
+              className="max-w-[69.3125rem] font-serif text-section font-normal text-black [&_span[style*='color']]:font-normal"
               dangerouslySetInnerHTML={{ __html: cleanTitle }}
             />
           )}
 
           {desc && (
-            <p
-              className="font-sans text-[clamp(1.1rem,1rem+0.45vw,1.5rem)] leading-[1.55] xl:leading-[2.5rem] font-normal text-[#000000] max-w-[80.625rem]"
-              style={{ fontFamily: "'Google Sans Flex', sans-serif" }}
-            >
+            <p className="mt-5 max-w-[80.625rem] font-sans text-body-lg font-normal leading-[1.667] text-black">
               {desc}
             </p>
           )}
         </div>
       )}
 
-      {/* Cards Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 xl:gap-[1.5rem] w-full">
+      <div className="grid w-full grid-cols-1 gap-6 xl:grid-cols-2">
         {cards.map((card, idx) => {
           const stepNumber = card.number || `0${idx + 1}`;
           const actionText = card.actionLabel?.trim() || '';
@@ -86,72 +80,64 @@ export function ExploreEnvironmentsSection({
           return (
             <div
               key={card.id ?? card.documentId ?? `env-card-${idx}`}
-              className="box-border relative w-full min-h-[16.25rem] xl:min-h-[17.6875rem] bg-[#F2F7FA] border-[1.75px] border-[#D7E2EB] rounded-[1.75rem] p-6 sm:p-8 xl:p-[2.125rem] flex flex-col justify-between overflow-hidden transition-all duration-300 hover:shadow-lg hover:border-[#95C3EC]"
+              className="relative flex min-h-[16.25rem] flex-col overflow-hidden rounded-[1.746625rem] border-[1.747px] border-[#D7E2EB] bg-[#F2F7FA] px-[clamp(1.25rem,2vw,2.2875rem)] py-[clamp(1.5rem,2vw,2.1875rem)] transition-[border-color,box-shadow] duration-300 hover:border-[#95C3EC] hover:shadow-lg motion-reduce:transition-none xl:min-h-[17.6875rem]"
             >
-              {/* Giant Watermark Step Number */}
               <span
-                className="pointer-events-none select-none absolute right-4 xl:right-8 top-[-10px] xl:top-[-12px] font-serif text-[5.625rem] sm:text-[6.875rem] xl:text-[7.3125rem] font-normal leading-none text-[#2B88D9] opacity-10 z-0"
-                style={{ fontFamily: "'DM Serif Text', serif" }}
+                className="pointer-events-none absolute top-0 right-[clamp(0.25rem,1.5vw,1rem)] z-0 select-none font-serif text-[clamp(4.5rem,6.1046vw,7.325625rem)] font-normal leading-[1.2] text-brand-sky opacity-10"
                 aria-hidden="true"
               >
                 {stepNumber}
               </span>
 
-              {/* Top Row: Diamond Star Icon + Title */}
-              <div className="relative z-10 flex flex-col gap-3">
-                <div className="flex items-center gap-3">
-                  <span className="w-3.5 h-3.5 bg-[#006CAF] rotate-45 rounded-[0.1875rem] shrink-0 inline-block shadow-xs" />
+              <div className="relative z-10 flex min-w-0 flex-1 flex-col pr-[clamp(3.5rem,8vw,7.5rem)]">
+                <div className="flex min-w-0 items-center gap-7">
+                  <img
+                    src="/images/explore-environments/star.svg"
+                    alt=""
+                    width="20.632"
+                    height="20.632"
+                    className="shrink-0"
+                  />
                   {card.title && (
                     <h3
-                      className="font-serif text-[1.5rem] sm:text-[2rem] xl:text-[2.375rem] leading-[1.25] xl:leading-[3.25rem] font-normal text-[#000000]"
-                      style={{ fontFamily: "'DM Serif Text', serif" }}
+                      className="min-w-0 font-serif text-[clamp(1.5rem,1.175rem+1vw,2.375rem)] font-normal leading-normal text-black"
                       dangerouslySetInnerHTML={{ __html: cleanHeadingHtml(card.title) }}
                     />
                   )}
                 </div>
 
                 {card.description && (
-                  <p
-                    className="font-sans text-[1rem] sm:text-[1.25rem] xl:text-[1.5rem] leading-[1.45] xl:leading-[2.25rem] font-normal text-[#000000] pl-6 sm:pl-7 max-w-[43.75rem]"
-                    style={{ fontFamily: "'Google Sans Flex', sans-serif" }}
-                  >
+                  <p className="mt-[1.625rem] max-w-[43.75rem] pl-[calc(1.2895rem+1.75rem)] font-sans text-card-copy font-normal leading-[1.43] text-black">
                     {stripHtml(card.description)}
                   </p>
                 )}
+
+                {actionText && (
+                  <div className="mt-auto pt-6 pl-[calc(1.2895rem+1.75rem)]">
+                    <a
+                      href={targetHref}
+                      className="group inline-flex items-start gap-3 text-brand-sky transition-colors duration-200 hover:text-brand-navy focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-sky motion-reduce:transition-none"
+                    >
+                      <span className="font-sans text-[clamp(1.125rem,1rem+0.4167vw,1.5rem)] font-semibold leading-[calc(5/3)]">
+                        {actionText}
+                      </span>
+                      <span
+                        className="mt-1 inline-flex size-7 shrink-0 items-center justify-center transition-transform duration-300 group-hover:translate-x-1.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0"
+                        aria-hidden="true"
+                      >
+                        <span className="inline-flex rotate-90">
+                          <img
+                            src="/images/explore-environments/arrow.svg"
+                            alt=""
+                            width="14.1667"
+                            height="20.9303"
+                          />
+                        </span>
+                      </span>
+                    </a>
+                  </div>
+                )}
               </div>
-
-              {/* Bottom Action Link (ONLY if actionText is present) */}
-              {actionText && (
-                <div className="relative z-10 pt-4 pl-6 sm:pl-7 mt-auto">
-                  <a
-                    href={targetHref}
-                    className="group inline-flex items-center gap-2.5 text-[#2B88D9] hover:text-[#022E4C] transition-colors duration-200"
-                  >
-                    <span
-                      className="font-sans font-semibold text-[1.125rem] sm:text-[1.375rem] xl:text-[1.5rem] leading-[2.5rem]"
-                      style={{ fontFamily: "'Google Sans Flex', sans-serif" }}
-                    >
-                      {actionText}
-                    </span>
-
-                    <svg
-                      width="28"
-                      height="28"
-                      viewBox="0 0 28 28"
-                      fill="none"
-                      className="transform transition-transform duration-300 group-hover:translate-x-1.5"
-                    >
-                      <path
-                        d="M6 14H22M22 14L15 7M22 14L15 21"
-                        stroke="#2B88D9"
-                        strokeWidth="2.5"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
-                  </a>
-                </div>
-              )}
             </div>
           );
         })}

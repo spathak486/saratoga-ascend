@@ -2,7 +2,16 @@
 
 import { cleanHeadingHtml, stripHtml } from '@/lib/utils/text';
 
+import Image from 'next/image';
 import React, { useLayoutEffect, useRef, useState } from 'react';
+
+function capabilityIconSrc(url: string): string {
+  if (url.startsWith('/uploads/')) {
+    const base = process.env.NEXT_PUBLIC_STRAPI_API_URL || 'https://cms.saratogaascend.com';
+    return `${base.replace(/\/+$/, '')}${url}`;
+  }
+  return url;
+}
 
 export interface CapabilityCard {
   id?: string | number | null;
@@ -218,7 +227,7 @@ export function ExploreCapabilitiesSection({
           </h2>
         </div>
 
-        <div className={`${showControls} shrink-0 items-center gap-3 self-end lg:mb-2 lg:gap-5`}>
+        <div className={`${showControls === 'flex' ? 'hidden md:flex' : 'hidden'} shrink-0 items-center gap-3 self-end lg:mb-2 lg:gap-5`}>
           <button
             type="button"
             onClick={handlePrev}
@@ -295,12 +304,15 @@ export function ExploreCapabilitiesSection({
                 }`}
               >
                 <div className="flex w-full min-w-0 max-w-[21.53rem] flex-col items-center gap-[25px]">
-                  <div className="size-[clamp(4rem,3.1506rem+3.625vw,7.5rem)] shrink-0 xl:size-[120px]">
+                  <div className="relative size-[clamp(4rem,3.1506rem+3.625vw,7.5rem)] shrink-0 xl:size-[120px]">
                     {card.icon?.url ? (
-                      <img
-                        src={card.icon.url}
+                      <Image
+                        src={capabilityIconSrc(card.icon.url)}
                         alt={card.icon.alternativeText || stripHtml(card.title)}
-                        className="size-full object-contain"
+                        fill
+                        sizes="120px"
+                        className="object-contain"
+                        unoptimized={card.icon.url.toLowerCase().split('?')[0].endsWith('.svg')}
                       />
                     ) : (
                       <CapabilityIcon index={index} isDark={isDark} />
@@ -331,6 +343,26 @@ export function ExploreCapabilitiesSection({
           })}
         </div>
       </div>
+
+      {maxIndex > 0 && (
+        <div className="mt-6 flex items-center justify-center gap-2 md:hidden" aria-label="Capabilities pagination">
+          {Array.from({ length: maxIndex + 1 }, (_, dotIdx) => {
+            const isActive = dotIdx === startIndex;
+            return (
+              <button
+                key={`capability-dot-${dotIdx}`}
+                type="button"
+                aria-label={`Go to slide ${dotIdx + 1}`}
+                aria-current={isActive ? 'true' : undefined}
+                onClick={() => setStartIndex(dotIdx)}
+                className={`rounded-full transition-all duration-300 focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-navy motion-reduce:transition-none ${
+                  isActive ? 'h-2 w-6 bg-brand-cta-from' : 'h-2 w-2 bg-[#CBD5E1] hover:bg-[#94A3B8]'
+                }`}
+              />
+            );
+          })}
+        </div>
+      )}
     </section>
   );
 }
