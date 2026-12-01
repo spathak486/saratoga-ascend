@@ -1,2 +1,11 @@
 .cursor/
-public/.chrome-verify-*/
+
+# Local AI verification scratch: screenshots, headless Chrome profiles, one-off scripts
+tmp-*/
+tmp-*.mjs
+tmp-*.js
+tmp-*.cjs
+tmp-*.json
+tmp-*.png
+tmp-*.html
+.chrome-verify-*/

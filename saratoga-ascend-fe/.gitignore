@@ -42,3 +42,13 @@ yarn-error.log*
 next-env.d.ts
 
 .cursor
+
+# Local AI verification scratch: screenshots, headless Chrome profiles, one-off scripts
+tmp-*/
+tmp-*.mjs
+tmp-*.js
+tmp-*.cjs
+tmp-*.json
+tmp-*.png
+tmp-*.html
+.chrome-verify-*/
