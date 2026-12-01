@@ -46,10 +46,10 @@ export const MarketWeServeSection: React.FC<MarketWeServeSectionProps> = ({
             description={description ?? ''}
             wide
             titleTone="inherit"
-            titleClassName="text-[#F01424] font-serif font-normal text-[clamp(2.5rem,4.5vw,72px)] leading-[110%] tracking-[0%] max-sm:text-[32px]! max-sm:leading-[1.1]"
+            titleClassName="text-brand-cta-from font-serif font-normal text-[clamp(2.5rem,4.5vw,72px)] leading-[1.2] tracking-[0%] max-sm:text-[32px]!"
             descriptionSize="sectionLead"
             descriptionStyle={{ color: 'var(--color-ink)' }}
-            descriptionClassName="max-[89.99rem]:text-base max-[89.99rem]:leading-6 mt-3 max-w-[50rem]"
+            descriptionClassName="max-[89.99rem]:text-base max-[89.99rem]:leading-6 mt-3 w-full max-w-none"
             className="gap-3"
           />
         ) : null}

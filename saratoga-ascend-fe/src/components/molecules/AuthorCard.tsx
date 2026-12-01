@@ -15,7 +15,10 @@ export interface AuthorCardProps {
 /**
  * Author Detail Card (Figma Group 2085665615)
  * - Card width: max 1051px, min-height 314px
- * - Background: #E4EBF1 with subtle gradient wash (100.63deg, #2EC4F3 9.94%, #BFD633 86.86% opacity 0.3)
+ * - Background: Figma 2284:11280 is #E4EBF1 at 60%. The lando-norris
+ *   wallpaper is rotated 90° inside the 1051×314 mask. The mask shape is
+ *   30% opaque and the layer is 50%, so the pattern paints at 15%.
+ *   get_motion_context returned no tracks for 2284:11279.
  * - Border radius: 30px
  * - Avatar: 78px circle (portrait)
  * - Author name: DM Serif Text, 40px, line-height 34px, letter-spacing 0.03em
@@ -37,15 +40,33 @@ export const AuthorCard: React.FC<AuthorCardProps> = ({
   return (
     <aside
       aria-label={`About ${name}`}
-      className="box-border relative flex w-full max-w-[65.6875rem] flex-col justify-between overflow-hidden rounded-[1.875rem] p-6 sm:p-8 md:p-10 xl:min-h-[19.625rem] xl:p-[38px_42px]"
-      style={{
-        backgroundColor: '#E4EBF1',
-        backgroundImage:
-          'linear-gradient(100.63deg, rgba(46, 196, 243, 0.18) 9.94%, rgba(191, 214, 51, 0.15) 86.86%)',
-      }}
+      className="relative isolate box-border flex w-full max-w-[65.6875rem] flex-col justify-between overflow-hidden rounded-[1.875rem] bg-white p-6 sm:p-8 md:p-10 xl:min-h-[19.625rem] xl:p-[38px_42px]"
     >
+      <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+        <div className="absolute inset-0 bg-[#e4ebf1] opacity-60" />
+        <div
+          className="absolute flex items-center justify-center"
+          style={{
+            left: 'calc(-48 / 1051 * 100%)',
+            top: 'calc(-121 / 314 * 100%)',
+            width: 'calc(1109 / 1051 * 100%)',
+            height: 'calc(624 / 314 * 100%)',
+          }}
+        >
+          <img
+            src="/images/author-card-pattern.png"
+            alt=""
+            className="max-w-none shrink-0 object-cover opacity-[0.15]"
+            style={{
+              width: 'calc(624 / 1109 * 100%)',
+              height: 'calc(1109 / 624 * 100%)',
+              transform: 'rotate(90deg)',
+            }}
+          />
+        </div>
+      </div>
       {/* Top Header: Avatar + Name/Role + Social Links */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 w-full">
+      <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-6 w-full">
         {/* Left: Avatar + Identity */}
         <div className="flex items-center gap-5">
           <div className="relative size-[4.875rem] shrink-0 overflow-hidden rounded-full border border-black/10 bg-[#CECECE]">
@@ -138,7 +159,7 @@ export const AuthorCard: React.FC<AuthorCardProps> = ({
 
       {/* Biography Description */}
       {bio && (
-        <p className="font-sans font-normal text-[1rem] sm:text-[1.25rem] xl:text-[1.5rem] leading-[1.6] xl:leading-[2.875rem] text-[#000000] mt-6">
+        <p className="relative z-10 font-sans font-normal text-[1rem] sm:text-[1.25rem] xl:text-[1.5rem] leading-[1.6] xl:leading-[2.875rem] text-[#000000] mt-6">
           {bio}
         </p>
       )}
