@@ -21,8 +21,11 @@
       ]
     },
     "title": {
-      "type": "string",
-      "default": "Oops! Page not found"
+      "type": "customField",
+      "customField": "plugin::ckeditor5.CKEditor",
+      "options": {
+        "preset": "defaultHtml"
+      }
     },
     "description": {
       "type": "text",

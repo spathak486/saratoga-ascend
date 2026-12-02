@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import { GeneralLink } from '@/components/atoms';
+import { cleanHeadingHtml } from '@/lib/utils/text';
 import { getNotFoundData } from '@/lib/services';
 import type { NotFoundData } from '@/lib/schemas';
 
@@ -61,7 +62,10 @@ export default async function NotFound() {
 
       {/* Headline, support line, and CTAs, centred below the graphic. */}
       <div className="mx-auto flex w-full max-w-home flex-col items-center px-page py-section text-center">
-        <h1 className="font-serif text-404-title text-ink">{title}</h1>
+        <h1
+          className="font-serif text-404-title text-brand-navy [&_p]:m-0 [&_p]:font-[inherit] [&_p]:leading-[inherit] [&_p]:text-inherit"
+          dangerouslySetInnerHTML={{ __html: cleanHeadingHtml(title) }}
+        />
 
         <p className="mt-4 max-w-[42rem] text-404-sub text-ink">{description}</p>
 

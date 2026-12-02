@@ -1,4 +1,5 @@
 import React from 'react';
+import { cleanHeadingHtml } from '@/lib/utils/text';
 
 export interface KeyTakeawaysSectionProps {
   id?: string;
@@ -95,8 +96,8 @@ export const KeyTakeawaysSection: React.FC<KeyTakeawaysSectionProps> = ({
       className={`w-full max-w-[65.875rem] scroll-mt-28 py-5 xl:py-20 transition-all ${containerStyles} ${className}`.trim()}
     >
       {title && (
-        <h3 className={titleStyles}>
-          {title}
+        <h3 className={`${titleStyles} [&_p]:m-0 [&_p]:font-[inherit] [&_p]:leading-[inherit] [&_p]:text-inherit`}>
+          <span dangerouslySetInnerHTML={{ __html: cleanHeadingHtml(title) }} />
         </h3>
       )}
 

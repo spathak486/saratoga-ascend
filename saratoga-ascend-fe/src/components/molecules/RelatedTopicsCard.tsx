@@ -1,4 +1,5 @@
 import React from 'react';
+import { cleanHeadingHtml } from '@/lib/utils/text';
 import Link from 'next/link';
 
 export interface RelatedTopicsCardProps {
@@ -59,10 +60,10 @@ export const RelatedTopicsCard: React.FC<RelatedTopicsCardProps> = ({
     >
       {/* Title */}
       <h2
-        className="font-serif text-[2rem] font-normal uppercase leading-tight tracking-tight text-[#F01424] sm:text-[2.25rem] xl:text-[2.5rem] xl:leading-[2.5rem]"
+        className="font-serif text-[2rem] font-normal uppercase leading-tight tracking-tight text-brand-navy sm:text-[2.25rem] xl:text-[2.5rem] xl:leading-[2.5rem] [&_p]:m-0 [&_p]:font-[inherit] [&_p]:leading-[inherit] [&_p]:text-inherit"
         style={{ fontFamily: "'DM Serif Text', serif" }}
       >
-        {title}
+        <span dangerouslySetInnerHTML={{ __html: cleanHeadingHtml(title) }} />
       </h2>
 
       {/* Blue Divider Line (#2B88D9, 1.09px) */}

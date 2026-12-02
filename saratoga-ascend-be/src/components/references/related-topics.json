@@ -8,8 +8,11 @@
   "options": {},
   "attributes": {
     "title": {
-      "type": "string",
-      "default": "RELATED TOPICS"
+      "type": "customField",
+      "customField": "plugin::ckeditor5.CKEditor",
+      "options": {
+        "preset": "defaultHtml"
+      }
     },
     "topics": {
       "type": "relation",

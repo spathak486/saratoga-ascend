@@ -8,8 +8,11 @@
   "options": {},
   "attributes": {
     "title": {
-      "type": "string",
-      "default": "Related Blog"
+      "type": "customField",
+      "customField": "plugin::ckeditor5.CKEditor",
+      "options": {
+        "preset": "defaultHtml"
+      }
     },
     "blogs": {
       "type": "relation",

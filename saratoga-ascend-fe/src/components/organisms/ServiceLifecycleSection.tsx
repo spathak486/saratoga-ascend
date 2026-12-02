@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { GeneralLink, GlobalImage, Text } from '../atoms';
-import { stripHtml } from '@/lib/utils/text';
+import { cleanHeadingHtml, stripHtml } from '@/lib/utils/text';
 
 export interface ServiceLifecycleCategory {
   id?: string | null;
@@ -113,10 +113,10 @@ export function ServiceLifecycleSection({
     >
       <div className="mx-auto mb-8 flex w-full max-w-[71.3125rem] flex-col items-center text-center xl:mb-12">
         <h2
-          className="max-w-[69.3125rem] font-serif text-section font-normal tracking-normal text-[#F01424] max-xl:text-[2rem] max-xl:leading-[2.5rem]"
+          className="max-w-[69.3125rem] font-serif text-section font-normal tracking-normal text-brand-navy max-xl:text-[2rem] max-xl:leading-[2.5rem] [&_p]:m-0 [&_p]:font-[inherit] [&_p]:leading-[inherit] [&_p]:text-inherit"
           style={{ fontFamily: "'DM Serif Text', serif" }}
         >
-          {stripHtml(title)}
+          <span dangerouslySetInnerHTML={{ __html: cleanHeadingHtml(title) }} />
         </h2>
         {subtitle ? (
           <h3

@@ -1,6 +1,6 @@
 'use client';
 
-import { stripHtml } from '@/lib/utils/text';
+import { cleanHeadingHtml, stripHtml } from '@/lib/utils/text';
 import React from 'react';
 import { GlobalImage } from '../atoms';
 
@@ -90,8 +90,8 @@ export const SupportingMissionSection: React.FC<SupportingMissionSectionProps> =
           */}
           <div className="flex w-full min-w-0 max-w-[57.3125rem] flex-col text-white xl:flex-1 xl:pt-40 xl:pb-[10.375rem]">
             {title ? (
-              <h2 className="font-serif text-section font-normal tracking-normal text-white max-xl:text-[2rem] max-xl:leading-[2.5rem]">
-                {stripHtml(title)}
+              <h2 className="font-serif text-section font-normal tracking-normal text-white max-xl:text-[2rem] max-xl:leading-[2.5rem] [&_p]:m-0 [&_p]:font-[inherit] [&_p]:leading-[inherit] [&_p]:text-inherit">
+                <span dangerouslySetInnerHTML={{ __html: cleanHeadingHtml(title) }} />
               </h2>
             ) : null}
 
