@@ -1,4 +1,6 @@
 'use client';
+
+import { cleanHeadingHtml } from '@/lib/utils/text';
 import React, { useState } from 'react';
 import { BlogCard } from '../molecules/BlogCard';
 import { FeaturedBlogCard } from '../molecules/FeaturedBlogCard';
@@ -137,8 +139,8 @@ export const BlogListingSection: React.FC<BlogListingSectionProps> = ({
           {(finalTitle || finalSubTitle) && displayItems.length > 1 && (
             <div className="w-full flex flex-col items-start gap-[0.75rem] mt-[4rem] mb-[2rem]">
               {finalTitle && (
-                <h2 className="font-serif text-section font-normal leading-[1.2] text-[#D31E2D] max-xl:text-[2rem] max-xl:leading-[2.5rem]">
-                  {finalTitle}
+                <h2 className="font-serif text-section font-normal leading-[1.2] text-brand-navy max-xl:text-[2rem] max-xl:leading-[2.5rem] [&_p]:m-0 [&_p]:font-[inherit] [&_p]:leading-[inherit] [&_p]:text-inherit">
+                  <span dangerouslySetInnerHTML={{ __html: cleanHeadingHtml(finalTitle) }} />
                 </h2>
               )}
               {finalSubTitle && (

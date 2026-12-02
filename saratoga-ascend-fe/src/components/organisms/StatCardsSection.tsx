@@ -1,4 +1,4 @@
-import { stripHtml } from '@/lib/utils/text';
+import { cleanHeadingHtml, stripHtml } from '@/lib/utils/text';
 import React from 'react';
 
 export interface StatCardItem {
@@ -35,8 +35,8 @@ export const StatCardsSection: React.FC<StatCardsSectionProps> = ({
       className={`w-full max-w-[65.875rem] scroll-mt-28 py-5 xl:py-20 ${className}`}
     >
       {title && (
-        <h2 className="mb-4 font-serif text-[2rem] font-normal leading-[2.5rem] capitalize tracking-[-0.02em] text-ink sm:mb-5 xl:mb-6 xl:text-[2.5rem]">
-          {stripHtml(title)}
+        <h2 className="mb-4 font-serif text-[2rem] font-normal leading-[2.5rem] capitalize tracking-[-0.02em] text-brand-navy sm:mb-5 xl:mb-6 xl:text-[2.5rem] [&_p]:m-0 [&_p]:font-[inherit] [&_p]:leading-[inherit] [&_p]:text-inherit">
+          <span dangerouslySetInnerHTML={{ __html: cleanHeadingHtml(title) }} />
         </h2>
       )}
 
