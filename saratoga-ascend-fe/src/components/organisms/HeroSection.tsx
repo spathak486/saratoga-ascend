@@ -1,5 +1,6 @@
 import React, { Suspense } from 'react';
 import Link from 'next/link';
+import { cleanHeadingHtml } from '@/lib/utils/text';
 import { Container, GlobalImage, Heading, Section, Text } from '../atoms';
 import { GeneralLink } from '../atoms/GeneralLink';
 import { CtaButton } from '../molecules/CtaButton';
@@ -815,9 +816,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   level={2}
                   size="feature"
                   tone="onDark"
-                  className="min-w-0 break-words xl:w-[21.75rem] xl:shrink-0"
+                  className="min-w-0 break-words xl:w-[21.75rem] xl:shrink-0 [&_p]:m-0 [&_p]:font-[inherit] [&_p]:leading-[inherit] [&_p]:text-inherit"
                 >
-                  {title}
+                  <span dangerouslySetInnerHTML={{ __html: cleanHeadingHtml(title) }} />
                 </Heading>
               ) : null}
               {title && lede ? (
