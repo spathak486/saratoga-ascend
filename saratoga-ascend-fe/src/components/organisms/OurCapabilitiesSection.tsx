@@ -286,8 +286,8 @@ export function OurCapabilitiesSection({
         {/* Left Column: Title & Description */}
         <div className="w-full lg:w-[45%] xl:w-[50rem] shrink-0 px-6 sm:px-10 lg:pl-page lg:pr-6 flex flex-col justify-start xl:pt-[3.3125rem]">
           {/* Main Title: DM Serif Text */}
-          <h2 className="font-serif text-section text-[#0A0A0A] font-normal mb-5 max-xl:text-[2rem] max-xl:leading-[2.5rem]">
-            {renderTitle()}
+          <h2 className="font-serif text-section text-brand-navy font-normal mb-5 max-xl:text-[2rem] max-xl:leading-[2.5rem] [&_p]:m-0 [&_p]:font-[inherit] [&_p]:leading-[inherit] [&_p]:text-inherit">
+            <span dangerouslySetInnerHTML={{ __html: cleanHeadingHtml(title ?? '') }} />
           </h2>
 
           {/* Subtitle Description */}

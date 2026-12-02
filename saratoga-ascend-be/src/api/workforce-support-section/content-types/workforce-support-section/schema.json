@@ -16,13 +16,12 @@
       "type": "string"
     },
     "title": {
-      "type": "string",
-      "required": true,
-      "default": "Workforce support where it matters most."
-    },
-    "highlightTitle": {
-      "type": "string",
-      "default": "Workforce support"
+      "type": "customField",
+      "customField": "plugin::ckeditor5.CKEditor",
+      "options": {
+        "preset": "defaultHtml"
+      },
+      "required": true
     },
     "cards": {
       "type": "relation",
@@ -31,4 +30,3 @@
     }
   }
 }
-

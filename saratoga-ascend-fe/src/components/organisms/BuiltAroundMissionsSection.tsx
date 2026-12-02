@@ -103,8 +103,8 @@ export const BuiltAroundMissionsSection: React.FC<BuiltAroundMissionsSectionProp
         <div className="relative z-10 w-full px-6 sm:px-10 lg:px-16 xl:px-[clamp(3.5rem,6.25vw,7.5rem)]">
           {/* Top Title */}
           <div className="mb-10 sm:mb-12 lg:mb-14 xl:mb-16 max-w-[90rem]">
-            <Heading level={2} size="section" tone="inherit" className="font-normal text-[#000000] tracking-tight max-xl:text-[2rem] max-xl:leading-[2.5rem]">
-              {renderTitle()}
+            <Heading level={2} size="section" tone="navy" className="font-normal tracking-tight max-xl:text-[2rem] max-xl:leading-[2.5rem] [&_p]:m-0 [&_p]:font-[inherit] [&_p]:leading-[inherit] [&_p]:text-inherit">
+              <span dangerouslySetInnerHTML={{ __html: cleanHeadingHtml(title ?? '') }} />
             </Heading>
             {finalDescription && (
               <p className="mt-4 max-w-[75rem] font-sans font-normal text-base leading-[1.375rem] text-[#212121] sm:text-lg md:text-xl lg:text-2xl max-xl:text-base! max-xl:leading-[1.375rem]!">

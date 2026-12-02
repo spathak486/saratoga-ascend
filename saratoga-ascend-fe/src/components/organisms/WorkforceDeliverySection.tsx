@@ -269,10 +269,10 @@ export function WorkforceDeliverySection({
       {/* Header Container (Group 2085665728: fluid clamp matching standard design system) */}
       <div className="mb-10 w-full max-w-[84.625rem] xl:mb-[3.75rem]">
         <h2
-          className="font-serif text-section font-normal tracking-tight max-xl:text-[2rem] max-xl:leading-[2.5rem]"
+          className="font-serif text-section font-normal tracking-tight text-brand-navy max-xl:text-[2rem] max-xl:leading-[2.5rem] [&_p]:m-0 [&_p]:font-[inherit] [&_p]:leading-[inherit] [&_p]:text-inherit"
           style={{ fontFamily: "'DM Serif Text', serif" }}
         >
-          {renderTitle()}
+          <span dangerouslySetInnerHTML={{ __html: cleanHeadingHtml(title ?? '') }} />
         </h2>
       </div>
 

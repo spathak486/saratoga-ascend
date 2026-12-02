@@ -183,7 +183,9 @@ export function MissionsYouServeSection({
     );
   };
 
-  const titleNode = renderTitle();
+  const titleNode = title ? (
+    <span className="[&_p]:m-0 [&_p]:font-[inherit] [&_p]:leading-[inherit] [&_p]:text-inherit" dangerouslySetInnerHTML={{ __html: cleanHeadingHtml(title) }} />
+  ) : null;
 
   return (
     <Section

@@ -24,13 +24,12 @@
       "type": "string"
     },
     "title": {
-      "type": "string",
-      "required": true,
-      "default": "Built around the missions that matter"
-    },
-    "highlightTitle": {
-      "type": "string",
-      "default": "missions that matter"
+      "type": "customField",
+      "customField": "plugin::ckeditor5.CKEditor",
+      "options": {
+        "preset": "defaultHtml"
+      },
+      "required": true
     },
     "description": {
       "type": "text",

@@ -16,13 +16,12 @@
       "type": "string"
     },
     "title": {
-      "type": "string",
-      "required": true,
-      "default": "Our Mission, Vision & Promise"
-    },
-    "highlightTitle": {
-      "type": "string",
-      "default": "Mission, Vision & Promise"
+      "type": "customField",
+      "customField": "plugin::ckeditor5.CKEditor",
+      "options": {
+        "preset": "defaultHtml"
+      },
+      "required": true
     },
     "description": {
       "type": "text",

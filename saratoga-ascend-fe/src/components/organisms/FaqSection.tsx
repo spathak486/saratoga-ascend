@@ -1,5 +1,6 @@
 'use client';
 
+import { cleanHeadingHtml } from '@/lib/utils/text';
 import React from 'react';
 import { Container, Heading, Text } from '../atoms';
 import { GeneralLink } from '../atoms/GeneralLink';
@@ -43,10 +44,10 @@ export const FaqSection: React.FC<FaqSectionProps> = ({
                 id="faq-heading"
                 level={2}
                 size="section"
-                tone="inherit"
-                className="text-left text-brand-cta-from max-xl:text-[2rem] max-xl:leading-[2.5rem]"
+                tone="navy"
+                className="text-left max-xl:text-[2rem] max-xl:leading-[2.5rem] [&_p]:m-0 [&_p]:font-[inherit] [&_p]:leading-[inherit] [&_p]:text-inherit"
               >
-                {title ?? 'Any Questions?'}
+                <span dangerouslySetInnerHTML={{ __html: cleanHeadingHtml(title ?? 'Any Questions?') }} />
               </Heading>
               {lead ? (
                 <Text

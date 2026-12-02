@@ -16,13 +16,12 @@
       "type": "string"
     },
     "title": {
-      "type": "string",
-      "required": true,
-      "default": "People who take the mission seriously"
-    },
-    "highlightTitle": {
-      "type": "string",
-      "default": "mission seriously"
+      "type": "customField",
+      "customField": "plugin::ckeditor5.CKEditor",
+      "options": {
+        "preset": "defaultHtml"
+      },
+      "required": true
     },
     "cards": {
       "type": "relation",

@@ -16,13 +16,12 @@
       "type": "string"
     },
     "title": {
-      "type": "string",
-      "required": true,
-      "default": "Explore more Saratoga Ascend capabilities."
-    },
-    "highlightTitle": {
-      "type": "string",
-      "default": "Explore more"
+      "type": "customField",
+      "customField": "plugin::ckeditor5.CKEditor",
+      "options": {
+        "preset": "defaultHtml"
+      },
+      "required": true
     },
     "cards": {
       "type": "relation",

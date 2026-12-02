@@ -327,8 +327,8 @@ export function WorkforcePlanningSection({
         <div className="w-full">
           {/* Figma: DM Serif Text Regular 72 / 1.2 */}
           <div className="mb-14 max-w-[54.875rem] sm:mb-16 lg:mb-20">
-            <h2 className="font-serif text-section font-normal tracking-normal max-xl:text-[2rem] max-xl:leading-[2.5rem]">
-              {renderTitle()}
+            <h2 className="font-serif text-section font-normal tracking-normal text-brand-navy max-xl:text-[2rem] max-xl:leading-[2.5rem] [&_p]:m-0 [&_p]:font-[inherit] [&_p]:leading-[inherit] [&_p]:text-inherit">
+              <span dangerouslySetInnerHTML={{ __html: cleanHeadingHtml(title ?? 'From Workforce Planning to Ongoing Support') }} />
             </h2>
           </div>
           {/* Mobile Healthcare Clinical Timeline (< lg) */}
@@ -423,13 +423,13 @@ export function WorkforcePlanningSection({
 
   return (
     <section
-      aria-label={title || highlightTitle || 'From Workforce Planning to Ongoing Support'}
+      aria-label={stripHtml(title) || 'From Workforce Planning to Ongoing Support'}
       className="relative mx-auto w-full max-w-home overflow-x-clip bg-white px-page py-5 xl:py-20 max-sm:px-6!"
     >
       {/* Title — Figma 72px DM Serif; 80px gap to orbital content */}
       <div className="mb-8 w-full text-center sm:mb-10 xl:mb-20">
-        <Heading level={2} size="section" tone="ink" className="mx-auto max-w-[90.125rem] font-normal max-xl:text-[2rem] max-xl:leading-[2.5rem]">
-          {renderTitle()}
+        <Heading level={2} size="section" tone="navy" className="mx-auto max-w-[90.125rem] font-normal max-xl:text-[2rem] max-xl:leading-[2.5rem] [&_p]:m-0 [&_p]:font-[inherit] [&_p]:leading-[inherit] [&_p]:text-inherit">
+          <span dangerouslySetInnerHTML={{ __html: cleanHeadingHtml(title ?? 'From Workforce Planning to Ongoing Support') }} />
         </Heading>
       </div>
 

@@ -354,7 +354,6 @@ export const CEO_MESSAGE_REFERENCE_FIELDS = `
     ceoMessageSection {
       documentId
       title
-      highlightTitle
       description
       authorName
       authorRole
@@ -402,7 +401,6 @@ export const MISSION_VISION_PROMISE_REFERENCE_FIELDS = `
     missionVisionPromiseSection {
       documentId
       title
-      highlightTitle
       description
       bgWatermarkImage { ${IMAGE_FIELDS} }
       cards {
@@ -424,7 +422,6 @@ export const BUILT_AROUND_MISSIONS_REFERENCE_FIELDS = `
       documentId
       layout
       title
-      highlightTitle
       description
       calloutHighlight
       calloutText
@@ -445,7 +442,6 @@ export const TAKE_MISSION_SERIOUSLY_REFERENCE_FIELDS = `
     takeMissionSeriouslySection {
       documentId
       title
-      highlightTitle
       cards {
         documentId
         title
@@ -464,7 +460,6 @@ export const ACCOUNTABLE_OPERATING_ENVIRONMENTS_REFERENCE_FIELDS = `
     accountableOperatingEnvironmentsSection {
       documentId
       title
-      highlightTitle
       cards {
         documentId
         title
@@ -483,7 +478,6 @@ export const OUR_CAPABILITIES_REFERENCE_FIELDS = `
     ourCapabilitiesSection {
       documentId
       title
-      highlightTitle
       description
       bgImage { ${IMAGE_FIELDS} }
       cards {
@@ -508,7 +502,6 @@ export const EXPLORE_CAPABILITIES_REFERENCE_FIELDS = `
     exploreCapabilitiesSection {
       documentId
       title
-      highlightTitle
       cards {
         documentId
         title
@@ -528,7 +521,6 @@ export const WORKFORCE_DELIVERY_REFERENCE_FIELDS = `
     workforceDeliverySection {
       documentId
       title
-      highlightTitle
       cards {
         documentId
         title
@@ -549,7 +541,6 @@ export const WORKFORCE_SUPPORT_REFERENCE_FIELDS = `
     workforceSupportSection {
       documentId
       title
-      highlightTitle
       cards {
         documentId
         title
@@ -570,7 +561,6 @@ export const CRITICAL_MISSIONS_REFERENCE_FIELDS = `
     criticalMissionsSection {
       documentId
       title
-      highlightTitle
       description
       cards {
         documentId
@@ -590,7 +580,6 @@ export const WORKFORCE_PLANNING_REFERENCE_FIELDS = `
     workforcePlanningSection {
       documentId
       title
-      highlightTitle
       variant
       centerImage { ${IMAGE_FIELDS} }
       cards {
@@ -885,7 +874,6 @@ export const CLEAR_PATH_REFERENCE_FIELDS = `
       documentId
       referenceTitle
       title
-      highlightTitle
       description
       cards {
         documentId
@@ -1087,7 +1075,6 @@ export const MISSIONS_YOU_SERVE_REFERENCE_FIELDS = `
       documentId
       referenceTitle
       title
-      highlightTitle
       description
       cards {
         documentId
