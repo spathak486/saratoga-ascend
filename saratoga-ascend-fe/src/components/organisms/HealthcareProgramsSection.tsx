@@ -77,7 +77,7 @@ export const HealthcareProgramsSection: React.FC<HealthcareProgramsSectionProps>
             description={description ?? ''}
             wide
             titleTone="inherit"
-            titleClassName="text-brand-cta-from max-xl:text-[2rem]! max-xl:leading-[2.5rem]!"
+            titleClassName="max-xl:text-[2rem]! max-xl:leading-[2.5rem]!"
             descriptionSize="sectionLead"
             descriptionClassName="max-xl:text-base! max-xl:leading-[1.375rem]!"
             descriptionStyle={{ color: 'var(--color-ink)' }}

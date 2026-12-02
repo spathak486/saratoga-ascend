@@ -91,10 +91,14 @@ export const SectionIntro: React.FC<SectionIntroProps> = ({
       <Text
         size={descriptionSize}
         tone="ink"
-        className={descriptionClassName.trim()}
+        className={`${descriptionClassName} [&_p]:m-0 [&_p]:font-[inherit] [&_p]:leading-[inherit] [&_p]:text-inherit`.trim()}
         style={descriptionStyle}
       >
-        {description}
+        {typeof description === 'string' ? (
+          <span dangerouslySetInnerHTML={{ __html: cleanHeadingHtml(description) }} />
+        ) : (
+          description
+        )}
       </Text>
     </div>
 
