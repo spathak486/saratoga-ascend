@@ -217,12 +217,12 @@ export function ExploreCapabilitiesSection({
   return (
     <section
       aria-label={title || 'Explore more Saratoga Ascend capabilities.'}
-      className="relative mx-auto w-full max-w-[120rem] overflow-hidden bg-[#FAFAFA] px-page py-12 max-sm:px-6! max-xl:py-10! xl:py-20"
+      className="relative mx-auto w-full max-w-[120rem] overflow-hidden bg-[#FAFAFA] px-page py-5 xl:py-20 max-sm:px-6!"
     >
       {/* Title + carousel controls — Figma title y=80, cards y=226 → 60px gap after 86px title */}
       <div className="mx-auto mb-10 flex max-w-[105rem] flex-col gap-6 xl:mb-[3.75rem] lg:flex-row lg:items-end lg:justify-between">
         <div className="max-w-[85.6875rem] min-w-0">
-          <h2 className="font-serif text-section font-normal leading-[1.2] tracking-tight">
+          <h2 className="font-serif text-section font-normal tracking-tight max-xl:text-[2rem] max-xl:leading-[2.5rem]">
             {renderTitle()}
           </h2>
         </div>
@@ -320,8 +320,8 @@ export function ExploreCapabilitiesSection({
                   </div>
 
                   <div className="flex w-full min-w-0 flex-col items-center gap-[clamp(1.5rem,1.242rem+1.099vw,2.561rem)]">
-                    {/* 24px below desktop. 20px at 375 → 28px at 1920 on xl. Figma leading is 38/28. */}
-                    <h3 className="w-full min-w-0 break-words text-center font-serif text-[24px] font-normal not-italic leading-[1.36] xl:text-[clamp(1.25rem,1.1287rem+0.518vw,1.75rem)]">
+                    {/* Desktop card title is 28px serif with a 38px line height. */}
+                    <h3 className="w-full min-w-0 break-words text-center font-serif text-2xl font-normal not-italic leading-[1.2] xl:text-[1.75rem] xl:leading-[2.375rem]">
                       <span dangerouslySetInnerHTML={{ __html: cleanHeadingHtml(card.title) }} />
                     </h3>
 
@@ -332,8 +332,8 @@ export function ExploreCapabilitiesSection({
                       aria-hidden="true"
                     />
 
-                    {/* 16px/1.667 at 375 → 24px/40px at 1920. */}
-                    <p className="line-clamp-3 w-full min-w-0 max-w-[17.5rem] break-words text-center font-sans text-[clamp(1rem,0.8786rem+0.518vw,1.5rem)] font-normal not-italic leading-[1.667]">
+                    {/* 16px / 20px below desktop, matching the homepage paragraph. 24px / 40px from xl. */}
+                    <p className="line-clamp-3 w-full min-w-0 max-w-[17.5rem] break-words text-center font-sans text-base font-normal not-italic leading-[1.375rem] xl:text-[1.5rem] xl:leading-[2.5rem]">
                       {stripHtml(card.description)}
                     </p>
                   </div>

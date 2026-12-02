@@ -100,7 +100,7 @@ export function IntegratedCapabilitiesSection({
       tone="surface"
       spacing="none"
       aria-labelledby={cleanTitle ? 'integrated-capabilities-heading' : undefined}
-      className="py-[clamp(2.5rem,1.893rem+2.589vw,5rem)]"
+      className="py-5 xl:py-20"
     >
       {/*
         Figma 2712:10986 is 1920×1153. Copy column is 933px, then a 24px gap,
@@ -115,7 +115,7 @@ export function IntegratedCapabilitiesSection({
               level={2}
               size="section"
               tone="inherit"
-              className="max-w-[min(100%,56.625rem)] font-normal tracking-normal text-black [&_p]:m-0 [&_p]:font-[inherit] [&_p]:leading-[inherit] [&_p]:text-inherit [&_span]:font-normal"
+              className="max-w-[min(100%,56.625rem)] font-normal tracking-normal text-black max-xl:text-[2rem] max-xl:leading-[2.5rem] [&_p]:m-0 [&_p]:font-[inherit] [&_p]:leading-[inherit] [&_p]:text-inherit [&_span]:font-normal"
             >
               <span dangerouslySetInnerHTML={{ __html: cleanTitle }} />
             </Heading>
@@ -125,15 +125,14 @@ export function IntegratedCapabilitiesSection({
             <Text
               size="lead"
               tone="inherit"
-              className="mt-[clamp(1.25rem,0.795rem+1.942vw,3.125rem)] max-w-[min(100%,54.5rem)] font-normal text-black"
-              style={{ lineHeight: 1.6667 }}
+              className="mt-3 max-w-[min(100%,54.5rem)] font-normal text-black leading-[2.5rem]! max-xl:text-base! max-xl:leading-[1.375rem]!"
             >
               {stripHtml(description)}
             </Text>
           ) : null}
 
           {subheading ? (
-            <h3 className="mt-block max-w-[min(100%,42.4375rem)] font-sans text-[clamp(1.5rem,1.2875rem+0.9061vw,2.375rem)] font-semibold leading-normal text-[#212121]">
+            <h3 className="mt-block max-w-[min(100%,42.4375rem)] font-sans text-[clamp(1.5rem,1.2875rem+0.9061vw,2.375rem)] font-semibold text-[#212121]">
               {subheading}
             </h3>
           ) : null}
@@ -142,8 +141,7 @@ export function IntegratedCapabilitiesSection({
             <Text
               size="lead"
               tone="inherit"
-              className="mt-[clamp(0.75rem,0.598rem+0.647vw,1.375rem)] max-w-[min(100%,58.3125rem)] font-normal text-black"
-              style={{ lineHeight: 1.6667 }}
+              className="mt-[clamp(0.75rem,0.598rem+0.647vw,1.375rem)] max-w-[min(100%,58.3125rem)] font-normal text-black leading-[2.5rem]! max-xl:text-base! max-xl:leading-[1.375rem]!"
             >
               {stripHtml(subdescription)}
             </Text>

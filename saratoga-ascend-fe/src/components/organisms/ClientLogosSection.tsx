@@ -133,7 +133,7 @@ export const ClientLogosSection: React.FC<ClientLogosectionProps> = ({
     <section
       aria-labelledby={heading ? 'client-logos-heading' : undefined}
       aria-label={heading ? undefined : 'Our clients'}
-      className="mt-10 overflow-hidden py-10 max-xl:mt-0"
+      className="overflow-hidden py-5 xl:py-10"
       style={{
         backgroundImage:
           'linear-gradient(159.05deg, var(--color-brand-surface-muted) 0%, var(--color-brand-surface-sunk) 100%)',
@@ -149,13 +149,13 @@ export const ClientLogosSection: React.FC<ClientLogosectionProps> = ({
                   level={2}
                   size="section"
                   tone="inherit"
-                  className="text-brand-cta-from max-xl:text-[2rem]! max-xl:leading-[2.5rem]!"
+                  className="text-brand-cta-from max-xl:text-[2rem] max-xl:leading-[2.5rem]"
                 >
                   {heading}
                 </Heading>
               ) : null}
               {lede ? (
-                <Text size="sectionLead" tone="inherit" className="text-ink max-xl:text-base max-xl:leading-6">
+                <Text size="sectionLead" tone="inherit" className="text-ink max-xl:text-base max-xl:leading-[1.375rem]">
                   {lede}
                 </Text>
               ) : null}

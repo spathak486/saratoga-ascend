@@ -1,6 +1,7 @@
 'use client';
 
 import { cleanHeadingHtml, stripHtml } from '@/lib/utils/text';
+import { GlobalImage, Heading, Text } from '@/components/atoms';
 
 import React from 'react';
 
@@ -107,13 +108,16 @@ export function WorkforceSupportSection({
   return (
     <section
       aria-label={title || 'Workforce support where it matters most.'}
-      className="relative mx-auto w-full max-w-[120rem] bg-[#FAFAFA] overflow-hidden py-12 xl:py-[5rem] px-page max-sm:px-6!"
+      className="relative mx-auto w-full max-w-[120rem] overflow-hidden bg-[#FAFAFA] px-page py-5 xl:py-20 max-sm:px-6!"
     >
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-        <img
+        <GlobalImage
           src="/images/isolation-bg.png"
           alt=""
-          className="h-full w-full object-cover"
+          fill
+          sizes="100vw"
+          className="object-cover"
+          containerClassName="size-full bg-transparent"
         />
       </div>
 
@@ -121,7 +125,7 @@ export function WorkforceSupportSection({
         {/* Title: 72px DM Serif Text, fluid clamp for 100% and 125% OS zoom */}
         <div className="mb-10 xl:mb-[3.75rem] max-w-[83.5rem]">
           <h2
-            className="font-serif text-section leading-[1.2] font-normal tracking-tight"
+            className="font-serif text-section font-normal tracking-tight max-xl:text-[2rem] max-xl:leading-[2.5rem]"
             style={{ fontFamily: "'DM Serif Text', serif" }}
           >
             {renderTitle()}
@@ -153,12 +157,14 @@ export function WorkforceSupportSection({
                     <div className="flex flex-col w-full">
                       {/* Top Row: Title (Left) + Red Number Circle (Right) */}
                       <div className="flex items-start justify-between gap-3 mb-3 xl:mb-4">
-                        <h3
-                          className="font-serif text-[clamp(1.5rem,1.3rem+0.8vw,2.375rem)] leading-[1.2] font-normal text-[#000000] flex-1"
-                          style={{ fontFamily: "'DM Serif Text', serif" }}
+                        <Heading
+                          level={3}
+                          size="subtitle"
+                          tone="inherit"
+                          className="flex-1 font-normal text-[1.25rem]! leading-[1.625rem]! text-[#000000] xl:text-[2.375rem]! xl:leading-[normal]!"
                         >
                           <span dangerouslySetInnerHTML={{ __html: cleanHeadingHtml(card.title) }} />
-                        </h3>
+                        </Heading>
                         {/* Red Number Circle: 44px - 48px */}
                         <div className="w-11 h-11 xl:w-12 xl:h-12 rounded-full bg-[#F01424] shrink-0 flex items-center justify-center shadow-sm">
                           <span className="font-sans font-bold text-white text-[1.125rem] xl:text-[1.5rem] leading-none">
@@ -168,17 +174,20 @@ export function WorkforceSupportSection({
                       </div>
 
                       {/* Description Text */}
-                      <p className="mb-5 line-clamp-4 min-w-0 break-words font-sans text-[clamp(1rem,0.92rem+0.3vw,1.375rem)] font-normal leading-[1.5] text-[#000000] xl:leading-[1.6]">
+                      <Text size="lead" tone="inherit" className="mb-5 line-clamp-4 min-w-0 break-words font-normal text-[#000000] max-xl:text-base max-xl:leading-[1.375rem]">
                         {stripHtml(card.description)}
-                      </p>
+                      </Text>
                     </div>
 
                     {/* IMAGE BOTTOM (Card 02 style: radius 10px) */}
                     <div className="w-full h-[15rem] sm:h-[16.875rem] xl:h-[18.125rem] rounded-[0.625rem] overflow-hidden shrink-0 mt-auto bg-gray-100">
-                      <img
+                      <GlobalImage
                         src={imageSrc}
                         alt={card.image?.alternativeText || stripHtml(card.title)}
-                        className="w-full h-full object-cover object-center transition-transform duration-500 hover:scale-105"
+                        fill
+                        sizes="(max-width: 1280px) 100vw, 34rem"
+                        className="object-cover object-center transition-transform duration-500 hover:scale-105"
+                        containerClassName="size-full"
                       />
                     </div>
                   </>
@@ -186,10 +195,13 @@ export function WorkforceSupportSection({
                   <>
                     {/* IMAGE TOP (Card 01 & 03 style: radius 10px) */}
                     <div className="w-full h-[15rem] sm:h-[16.875rem] xl:h-[18.125rem] rounded-[0.625rem] overflow-hidden shrink-0 mb-5 bg-gray-100">
-                      <img
+                      <GlobalImage
                         src={imageSrc}
                         alt={card.image?.alternativeText || stripHtml(card.title)}
-                        className="w-full h-full object-cover object-center transition-transform duration-500 hover:scale-105"
+                        fill
+                        sizes="(max-width: 1280px) 100vw, 34rem"
+                        className="object-cover object-center transition-transform duration-500 hover:scale-105"
+                        containerClassName="size-full"
                       />
                     </div>
 
@@ -197,12 +209,14 @@ export function WorkforceSupportSection({
                     <div className="flex flex-col w-full mt-auto">
                       {/* Row: Title (Left) + Red Number Circle (Right) */}
                       <div className="flex items-start justify-between gap-3 mb-3 xl:mb-4">
-                        <h3
-                          className="font-serif text-[clamp(1.5rem,1.3rem+0.8vw,2.375rem)] leading-[1.2] font-normal text-[#000000] flex-1"
-                          style={{ fontFamily: "'DM Serif Text', serif" }}
+                        <Heading
+                          level={3}
+                          size="subtitle"
+                          tone="inherit"
+                          className="flex-1 font-normal text-[1.25rem]! leading-[1.625rem]! text-[#000000] xl:text-[2.375rem]! xl:leading-[normal]!"
                         >
                           <span dangerouslySetInnerHTML={{ __html: cleanHeadingHtml(card.title) }} />
-                        </h3>
+                        </Heading>
                         {/* Red Number Circle */}
                         <div className="w-11 h-11 xl:w-12 xl:h-12 rounded-full bg-[#F01424] shrink-0 flex items-center justify-center shadow-sm">
                           <span className="font-sans font-bold text-white text-[1.125rem] xl:text-[1.5rem] leading-none">
@@ -212,9 +226,9 @@ export function WorkforceSupportSection({
                       </div>
 
                       {/* Description Text */}
-                      <p className="line-clamp-4 min-w-0 break-words font-sans text-[clamp(1rem,0.92rem+0.3vw,1.375rem)] font-normal leading-[1.5] text-[#000000] xl:leading-[1.6]">
+                      <Text size="lead" tone="inherit" className="line-clamp-4 min-w-0 break-words font-normal text-[#000000] max-xl:text-base max-xl:leading-[1.375rem]">
                         {stripHtml(card.description)}
-                      </p>
+                      </Text>
                     </div>
                   </>
                 )}

@@ -210,10 +210,11 @@ export default async function DynamicPage({ params }: DynamicPageProps) {
     if (process.env.USE_MOCKS === 'true') return true;
     return !String(sec.__typename ?? '').startsWith('Mock');
   });
-  const isContactPage = slugPath === 'contact';
+  const isContactPage = slugPath === 'contact-us';
   const isAboutPage = slugPath === 'about-us';
   const isWhoWeServePage = slugPath === 'who-we-serve';
   const isSolutionsPage = slugPath === 'solutions';
+  const isFederalPage = slugPath === 'federal';
 
   const hasBlogListing = sections.some(
     (sec: any) => sec.__typename === 'ComponentReferencesBlogListing'
@@ -581,7 +582,9 @@ export default async function DynamicPage({ params }: DynamicPageProps) {
               ? 'about'
             : isContactPage
               ? 'contact'
-              : undefined,
+              : isFederalPage && idx === firstBannerIndex
+                ? 'federal'
+                : undefined,
         contextData: pageData,
       },
     ),

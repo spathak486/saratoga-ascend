@@ -15,8 +15,8 @@ export interface FaqSectionProps {
 }
 
 /**
- * Any Questions? — Figma 2243:3605.
- * Desktop: 680 left / 954 accordion, ~40px column gap, CTA low on the left.
+ * Any Questions? — Figma 2633:9440.
+ * Desktop inset is 80px. Title starts at that edge; accordion and CTA end 80px above the band bottom.
  */
 export const FaqSection: React.FC<FaqSectionProps> = ({
   title,
@@ -32,7 +32,7 @@ export const FaqSection: React.FC<FaqSectionProps> = ({
   return (
     <section
       aria-labelledby="faq-heading"
-      className="w-full bg-brand-surface py-12 xl:py-[7.75rem]"
+      className="w-full bg-brand-surface py-5 xl:py-20"
     >
       <Container size="home" className="max-sm:px-6!">
         <div className="flex flex-col items-stretch gap-10 xl:flex-row xl:items-stretch xl:gap-10">
@@ -44,15 +44,15 @@ export const FaqSection: React.FC<FaqSectionProps> = ({
                 level={2}
                 size="section"
                 tone="inherit"
-                className="text-brand-cta-from max-xl:text-[2rem]! max-xl:leading-[2.5rem]!"
+                className="text-left text-brand-cta-from max-xl:text-[2rem] max-xl:leading-[2.5rem]"
               >
                 {title ?? 'Any Questions?'}
               </Heading>
               {lead ? (
                 <Text
-                  size="lead"
+                  size="sectionLead"
                   tone="inherit"
-                  className="max-w-[41.0625rem] text-ink max-xl:text-base! max-xl:leading-6! xl:text-2xl! xl:leading-[2.5rem]!"
+                  className="max-w-[41.0625rem] text-left text-ink max-xl:text-base max-xl:leading-[1.375rem]"
                 >
                   {lead}
                 </Text>
@@ -65,7 +65,7 @@ export const FaqSection: React.FC<FaqSectionProps> = ({
                   level={3}
                   size="statLabel"
                   tone="inherit"
-                  className="text-[clamp(1.75rem,2.5vw,2.375rem)]! leading-10! text-ink"
+                  className="text-[clamp(1.75rem,2.5vw,2.375rem)]! text-ink"
                 >
                   {supportCta.title || 'Still have questions?'}
                 </Heading>
@@ -73,7 +73,7 @@ export const FaqSection: React.FC<FaqSectionProps> = ({
                   <Text
                     size="lead"
                     tone="inherit"
-                    className="font-medium text-slate-body max-xl:text-base! max-xl:leading-6! xl:text-2xl! xl:leading-[1.5]!"
+                    className="font-medium text-slate-body"
                   >
                     {supportCta.subTitle}
                   </Text>

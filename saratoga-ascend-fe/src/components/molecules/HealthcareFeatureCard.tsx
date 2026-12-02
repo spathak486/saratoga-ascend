@@ -1,9 +1,8 @@
 'use client';
 
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import Image from 'next/image';
 import { motion, useReducedMotion } from 'motion/react';
-import { GeneralLink, Heading, MediaFrame, Text } from '../atoms';
+import { GeneralLink, GlobalImage, Heading, MediaFrame, Text } from '../atoms';
 
 export interface HealthcareRoleSlide {
   category: string;
@@ -154,7 +153,7 @@ function FadeCopy({
           {slide.role}
         </p>
       </div>
-      <Text size="cardCopy" tone="onDark" className="max-xl:text-base max-xl:leading-6">
+      <Text size="cardCopy" tone="onDark" className="max-xl:text-base max-xl:leading-[1.375rem]">
         {slide.blurb}
       </Text>
     </motion.div>
@@ -251,10 +250,13 @@ export const HealthcareFeatureCard: React.FC<HealthcareFeatureCardProps> = ({
       onTouchEnd={handleTouchEnd}
     >
       <div className="pointer-events-none absolute inset-0 overflow-hidden bg-brand-navy-band" aria-hidden="true">
-        <img
+        <GlobalImage
           src={CIRCULAR_BG}
           alt=""
-          className="absolute inset-0 size-full object-cover motion-reduce:invisible"
+          fill
+          sizes="100vw"
+          className="object-cover"
+          containerClassName="absolute inset-0 bg-transparent motion-reduce:invisible"
         />
       </div>
 
@@ -282,12 +284,13 @@ export const HealthcareFeatureCard: React.FC<HealthcareFeatureCardProps> = ({
         className="pointer-events-none absolute top-[calc(50%-26.47rem)] right-[1.5rem] z-[2] hidden h-[6.8125rem] w-[4.8125rem] xl:block"
         aria-hidden="true"
       >
-        <Image
+        <GlobalImage
           src={heartSrc}
           alt=""
-          width={77}
-          height={109}
-          className="animate-heart-float size-full object-contain motion-reduce:animate-none"
+          fill
+          sizes="77px"
+          className="object-contain!"
+          containerClassName="size-full bg-transparent! animate-heart-float motion-reduce:animate-none"
         />
       </div>
 
@@ -344,13 +347,15 @@ export const HealthcareFeatureCard: React.FC<HealthcareFeatureCardProps> = ({
             aria-label="Previous healthcare slide"
             className="absolute top-1/2 left-[calc(50%-5.625rem)] z-[3] size-[3.75rem] -translate-y-1/2 cursor-pointer transition-transform duration-150 hover:scale-105 active:scale-95 motion-reduce:transition-none motion-reduce:hover:scale-100 max-xl:top-auto max-xl:bottom-[1.125rem] max-xl:left-3 max-xl:size-10 max-xl:translate-y-0"
           >
-            <Image
+            <GlobalImage
               src="/images/phase5/phase5-feature-prev.svg"
               alt=""
-              width={60}
-              height={60}
+              fill
+              unoptimized
+              sizes="60px"
               aria-hidden
-              className="size-full"
+              className="object-contain!"
+              containerClassName="size-full bg-transparent!"
             />
           </button>
           <button
@@ -360,13 +365,15 @@ export const HealthcareFeatureCard: React.FC<HealthcareFeatureCardProps> = ({
             className="absolute top-1/2 right-10 z-[3] size-[3.75rem] -translate-y-1/2 cursor-pointer transition-transform duration-150 hover:scale-105 active:scale-95 motion-reduce:transition-none motion-reduce:hover:scale-100 max-xl:top-auto max-xl:right-3 max-xl:bottom-[1.125rem] max-xl:size-10 max-xl:translate-y-0"
           >
             <span className="flex size-full -scale-y-100 rotate-180">
-              <Image
+              <GlobalImage
                 src="/images/phase5/phase5-feature-next.svg"
                 alt=""
-                width={60}
-                height={60}
+                fill
+                unoptimized
+                sizes="60px"
                 aria-hidden
-                className="size-full"
+                className="object-contain!"
+                containerClassName="size-full bg-transparent!"
               />
             </span>
           </button>

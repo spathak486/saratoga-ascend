@@ -2,7 +2,7 @@
 
 import { stripHtml } from '@/lib/utils/text';
 import React, { useRef } from 'react';
-import { Section } from '../atoms';
+import { GlobalImage, Heading, Section, Text } from '../atoms';
 import type { ServiceLine } from '../molecules/ServiceLineCard';
 import { CtaButton } from '../molecules/CtaButton';
 
@@ -111,21 +111,29 @@ export const WhatWeDoSection: React.FC<WhatWeDoSectionProps> = ({
       aria-labelledby="what-we-do-heading"
       tone="surface"
       spacing="none"
-      className="py-10"
+      className="py-5 xl:mb-[0.9375rem] xl:py-10"
       containerClassName="overflow-x-visible"
     >
       <div className="flex w-full flex-col gap-8 sm:gap-10">
         <div className="flex w-full flex-col items-start gap-6 xl:flex-row xl:items-center xl:justify-between">
           <div className="flex w-full max-w-[91.875rem] flex-col gap-3">
-            <h2
+            <Heading
               id="what-we-do-heading"
-              className="font-serif text-section leading-[1.2] text-brand-cta-from"
+              level={2}
+              size="section"
+              tone="inherit"
+              className="text-brand-cta-from max-xl:text-[2rem] max-xl:leading-[2.5rem]"
             >
               {stripHtml(title)}
-            </h2>
-            <p className="max-w-[65.0625rem] font-sans text-[clamp(1.25rem,0.95rem+1vw,1.875rem)] leading-[1.33] text-ink">
+            </Heading>
+            <Text
+              as="p"
+              size="sectionLead"
+              tone="inherit"
+              className="max-w-[65.0625rem] text-ink max-xl:text-base max-xl:leading-[1.375rem]"
+            >
               {stripHtml(description)}
-            </p>
+            </Text>
           </div>
           <CtaButton href={ctaHref} className="shrink-0" showArrow>
             {ctaLabel}
@@ -157,11 +165,13 @@ export const WhatWeDoSection: React.FC<WhatWeDoSectionProps> = ({
                 */}
                 <div className="flex w-full flex-col gap-[0.875rem] xl:h-full">
                   <div className="relative aspect-[443/506] w-full overflow-hidden rounded-xl border border-[#BDE4FF] xl:min-h-0 xl:flex-1">
-                    <img
+                    <GlobalImage
                       src={currentSrc}
                       alt={line.heading}
-                      className="absolute inset-0 size-full object-cover"
-                      loading="lazy"
+                      fill
+                      sizes="(max-width: 1280px) 100vw, 443px"
+                      className="object-cover"
+                      containerClassName="absolute inset-0"
                     />
                   </div>
                   <CtaButton
@@ -174,16 +184,18 @@ export const WhatWeDoSection: React.FC<WhatWeDoSectionProps> = ({
                 </div>
 
                 <div className="flex min-w-0 flex-col gap-5 xl:gap-[clamp(1.25rem,1.65vw,1.875rem)]">
-                  <h3 className="min-w-0 break-words font-serif text-[clamp(1.75rem,1.25rem+1.8vw,3.75rem)] leading-[1.2] text-ink">
+                  {/* Figma 1899:2187 — DM Serif 60 / 1.2, which is Heading size="feature". */}
+                  <Heading level={3} size="feature" tone="ink" className="min-w-0 break-words">
                     {line.heading}
-                  </h3>
-                  <p className="min-w-0 break-words font-sans text-[clamp(1.125rem,0.95rem+0.6vw,1.5rem)] leading-[1.33] text-brand-navy">
+                  </Heading>
+                  {/* Figma 1899:2189 — 24px / 32px. No text step uses both, so the ratio stays local. */}
+                  <p className="min-w-0 break-words font-sans text-[clamp(1.125rem,0.95rem+0.6vw,1.5rem)] leading-[1.3333] text-brand-navy">
                     {line.blurb}
                   </p>
                   <div className="flex flex-col gap-4">
                     {line.features.map((feature) => (
-                      <div key={feature} className="flex items-start gap-3.5 sm:gap-4">
-                        <div className="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-full bg-[#E0F2FE] sm:size-10">
+                      <div key={feature} className="flex items-center gap-3.5 sm:gap-4">
+                        <div className="flex size-9 shrink-0 items-center justify-center rounded-full bg-[#E0F2FE] sm:size-10">
                           <svg
                             width="16"
                             height="16"
@@ -202,7 +214,8 @@ export const WhatWeDoSection: React.FC<WhatWeDoSectionProps> = ({
                             />
                           </svg>
                         </div>
-                        <span className="min-w-0 break-words font-sans text-[clamp(1.125rem,0.95rem+0.6vw,1.625rem)] leading-[1.23] text-[#0F172A]">
+                        {/* Figma 1899:2195 — 26px / 32px, the text-tick step. */}
+                        <span className="min-w-0 break-words font-sans text-tick text-brand-cta-to">
                           {feature}
                         </span>
                       </div>

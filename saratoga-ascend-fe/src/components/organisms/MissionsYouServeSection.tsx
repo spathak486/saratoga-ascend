@@ -3,7 +3,7 @@
 import { cleanHeadingHtml, stripHtml } from '@/lib/utils/text';
 
 import React, { useRef, useState, useEffect, useCallback } from 'react';
-import { Heading, Section, Text } from '../atoms';
+import { GlobalImage, Heading, Section, Text } from '../atoms';
 
 export interface MissionsYouServeCard {
   id?: string | number | null;
@@ -191,14 +191,14 @@ export function MissionsYouServeSection({
       tone="surface"
       spacing="none"
       bleed
-      className="overflow-x-clip bg-white"
+      className="overflow-x-clip bg-white py-5 xl:py-20"
     >
       {/*
         Frame 2:1128. Top inset 80px, bottom inset 80px. Title starts 103px
         down (80 + 23). Cards start 163px down (80 + 83). Buttons sit 60px
         above the card bottoms. No tablet/mobile frame exists in the file.
       */}
-      <div className="relative mx-auto w-full max-w-home overflow-x-clip py-10 xl:py-20">
+      <div className="relative mx-auto w-full max-w-home overflow-x-clip">
         <div
           className="pointer-events-none absolute top-20 right-[-8.1875rem] hidden h-[39.3125rem] w-[49.6875rem] rounded-[2.6667rem] border-[1.5px] border-brand-red xl:block"
           aria-hidden="true"
@@ -213,8 +213,7 @@ export function MissionsYouServeSection({
                   level={2}
                   size="section"
                   tone="inherit"
-                  className="max-w-[41.9375rem] text-black"
-                  style={{ lineHeight: 1.375 }}
+                  className="max-w-[41.9375rem] text-black max-xl:text-[2rem] max-xl:leading-[2.5rem]"
                 >
                   {titleNode}
                 </Heading>
@@ -225,8 +224,7 @@ export function MissionsYouServeSection({
                   as="p"
                   size="lead"
                   tone="inherit"
-                  className="mt-3 max-w-[40.25rem] font-normal text-black"
-                  style={{ lineHeight: 1.6667 }}
+                  className="mt-3 max-w-[40.25rem] font-normal text-black leading-[2.5rem]! max-xl:text-base! max-xl:leading-[1.375rem]!"
                 >
                   {stripHtml(description)}
                 </Text>
@@ -277,7 +275,7 @@ export function MissionsYouServeSection({
                     >
                       <div className="flex min-w-0 flex-col gap-[1.3333rem]">
                         {/* 40px semibold has no Heading step. The section token caps at 72. */}
-                        <h3 className="min-w-0 font-sans text-[clamp(1.625rem,1.15rem+1.15vw,2.5rem)] font-semibold leading-[1.25] break-words text-black">
+                        <h3 className="min-w-0 font-sans text-[clamp(1.625rem,1.15rem+1.15vw,2.5rem)] font-semibold break-words text-black">
                           <span dangerouslySetInnerHTML={{ __html: cleanHeadingHtml(card.title) }} />
                         </h3>
                         <p
@@ -312,11 +310,14 @@ export function MissionsYouServeSection({
                           aria-hidden="true"
                         />
                         {photo ? (
-                          <img
+                          <GlobalImage
                             src={photo.src}
                             alt={photo.alt}
-                            className="absolute inset-x-0 bottom-0 z-[2] h-[82.275%] w-full rounded-2xl object-cover object-center mix-blend-multiply"
-                            loading="lazy"
+                            fill
+                            sizes="(max-width: 768px) 80vw, 467px"
+                            rounded="2xl"
+                            className="object-cover object-center mix-blend-multiply"
+                            containerClassName="absolute inset-x-0 bottom-0 z-[2] h-[82.275%] w-full bg-transparent"
                           />
                         ) : null}
                       </div>

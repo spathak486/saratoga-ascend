@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { Heading, Section } from '../atoms';
+import { GlobalImage, Heading, Section } from '../atoms';
 import { GeneralLink } from '../atoms/GeneralLink';
 import { ArrowUpRightIcon } from '../atoms/icons';
 import { MediaFrame } from '../atoms/MediaFrame';
@@ -104,17 +104,21 @@ function GlassTile({
  */
 function ButterflyMark({ src }: { src?: string }) {
   return (
-    <img
+    <GlobalImage
       src={src || BUTTERFLY_SRC}
       alt=""
-      className="pointer-events-none absolute max-w-none left-[-53.59%] top-[-4.46%] h-[106.51%] w-[208.74%] max-md:left-[-77.9%] max-md:top-[-17.2%] max-md:h-[134.4%] max-md:w-[257.3%] md:max-xl:left-[-99.3%] md:max-xl:top-[-28.4%] md:max-xl:h-[156.8%] md:max-xl:w-[300.2%]"
+      fill
+      sizes="(max-width: 1280px) 100vw, 900px"
+      className="object-fill"
+      containerClassName="pointer-events-none absolute max-w-none left-[-53.59%] top-[-4.46%] h-[106.51%] w-[208.74%] bg-transparent max-md:left-[-77.9%] max-md:top-[-17.2%] max-md:h-[134.4%] max-md:w-[257.3%] md:max-xl:left-[-99.3%] md:max-xl:top-[-28.4%] md:max-xl:h-[156.8%] md:max-xl:w-[300.2%]"
     />
   );
 }
 
 /**
- * Four Decades band — desktop Homepage 2243:3408 (pad 30/120), mobile
- * 2105:654 (pad 20). Earlier artboard 2002:1193 used pad 20 on desktop.
+ * Four Decades band — desktop Homepage 1899:2269 (pad 30/30).
+ * Title is 72 / 1.2. Lede is 26px / 36px, #475569. Mobile frame was not
+ * on the supplied homepage, so the smaller padding stays as it was.
  * CMS title, description, highlights, and glass icons stay as delivered.
  * The butterfly is the local GIF.
  */
@@ -135,8 +139,7 @@ export const MissionSection: React.FC<MissionSectionProps> = ({
       aria-label={title ? undefined : 'Four decades of healthcare solutions'}
       tone="surface"
       spacing="none"
-      className="overflow-hidden max-xl:bg-[linear-gradient(to_bottom,#f2f5f9_38.935%,#ffccd1_100%)]"
-      containerClassName="py-10 sm:py-12 xl:py-20"
+      className="overflow-hidden py-5 xl:mb-10 xl:py-[1.875rem] max-xl:bg-[linear-gradient(to_bottom,#f2f5f9_38.935%,#ffccd1_100%)]"
       style={{ backgroundColor: '#ffe6e8' }}
     >
       <div className="grid grid-cols-1 items-start gap-10 max-xl:gap-[1.875rem] xl:grid-cols-[minmax(0,960fr)_minmax(0,641fr)] xl:gap-[4.9375rem]">
@@ -147,7 +150,7 @@ export const MissionSection: React.FC<MissionSectionProps> = ({
               level={2}
               size="section"
               tone="ink"
-              className="leading-[1.2] max-xl:text-[2rem]! max-xl:leading-[2.5rem]!"
+              className="max-xl:text-[2rem] max-xl:leading-[2.5rem]"
             >
               {titleWithAccent(title)}
             </Heading>
@@ -155,7 +158,7 @@ export const MissionSection: React.FC<MissionSectionProps> = ({
 
           {description ? (
             <div
-              className="font-sans text-[clamp(1.125rem,0.95rem+0.7vw,1.625rem)] leading-[1.3846] font-normal text-[#475569] max-xl:text-base! max-xl:leading-6! [&_p]:m-0"
+              className="font-sans text-[clamp(1.125rem,0.95rem+0.7vw,1.625rem)] leading-[1.3846] font-normal text-[#475569] max-xl:text-base max-xl:leading-[1.375rem] [&_p]:m-0"
               dangerouslySetInnerHTML={{ __html: description }}
             />
           ) : null}
@@ -190,11 +193,11 @@ export const MissionSection: React.FC<MissionSectionProps> = ({
                     >
                       <FeatureCheck />
                       <div className="flex min-w-0 flex-1 flex-col gap-2 sm:gap-3">
-                        <p className="font-serif text-[clamp(1.25rem,1.1rem+0.6vw,1.625rem)] leading-[1.3] text-[#1e293b] max-xl:text-[1.5rem]!">
+                        <p className="font-serif text-[clamp(1.25rem,1.1rem+0.6vw,1.625rem)] text-[#1e293b] max-xl:text-[1.5rem]!">
                           {text}
                         </p>
                         {detail ? (
-                          <p className="font-sans text-[clamp(1.0625rem,0.98rem+0.35vw,1.25rem)] leading-[1.4] text-[#64748b] max-xl:text-[1.1875rem]!">
+                          <p className="font-sans text-[clamp(1.0625rem,0.98rem+0.35vw,1.25rem)] text-[#64748b] max-xl:text-[1.1875rem]!">
                             {detail}
                           </p>
                         ) : null}

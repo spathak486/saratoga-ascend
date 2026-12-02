@@ -1,8 +1,8 @@
 'use client';
 
 import React from 'react';
-import Image from 'next/image';
 import { cleanHeadingHtml } from '@/lib/utils/text';
+import { GlobalImage } from '@/components/atoms';
 
 export interface TeamMemberItem {
   id?: string;
@@ -53,13 +53,13 @@ export const TeamSection: React.FC<TeamSectionProps> = ({
       <div className="relative z-10 w-full px-6 sm:px-10 lg:px-16 xl:px-[7.5rem]">
         {/* Main Heading (CKEditor Rich Text Supported) */}
         {sectionTitle && (
-          <div className="mb-10 sm:mb-12 xl:mb-14 max-w-[87.5rem]">
+          <div className="mb-10 max-w-[87.5rem] xl:mb-[3.75rem]">
             <h2
-              className="font-serif font-normal text-section leading-[1.2] text-[#000000] tracking-tight"
+              className="font-serif font-normal text-section text-[#000000] tracking-tight max-xl:text-[2rem] max-xl:leading-[2.5rem]"
               dangerouslySetInnerHTML={{ __html: cleanHeadingHtml(sectionTitle) }}
             />
             {description && (
-              <p className="mt-4 font-sans font-normal text-base sm:text-lg lg:text-xl text-[#5A5A5A] max-w-[56.25rem] leading-relaxed">
+              <p className="mt-3 max-w-[56.25rem] font-sans text-[1.5rem] font-normal leading-[2.5rem] text-[#5A5A5A] max-xl:text-base max-xl:leading-[1.375rem]">
                 {description}
               </p>
             )}
@@ -84,12 +84,13 @@ export const TeamSection: React.FC<TeamSectionProps> = ({
                   {/* Member Photo */}
                   {imageUrl ? (
                     <div className="absolute inset-0 w-full h-full">
-                      <Image
+                      <GlobalImage
                         src={imageUrl}
                         alt={member.image?.alternativeText || member.name}
                         fill
-                        className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
                         sizes="320px"
+                        className="object-top transition-transform duration-500 group-hover:scale-105"
+                        containerClassName="size-full bg-transparent!"
                       />
                     </div>
                   ) : (
@@ -113,12 +114,12 @@ export const TeamSection: React.FC<TeamSectionProps> = ({
                   {/* Card Content Overlay: Frame 2147226496 (centered bottom content, fluid padding) */}
                   <div className="absolute inset-x-4 bottom-5 flex flex-col items-center text-center gap-1.5 z-10 select-none">
                     {/* Name: DM Serif Text, 24px, line-height 120% (29px), color: #FFFFFF */}
-                    <h3 className="font-serif font-normal text-[1.5rem] leading-[1.2] text-[#FFFFFF] text-center max-w-full truncate">
+                    <h3 className="max-w-full truncate text-center font-serif text-[1.5rem] font-normal leading-[1.2] text-[#FFFFFF]">
                       {member.name}
                     </h3>
 
                     {/* Role: DM Serif Text, 18px, line-height 120% (22px), color: #FFFFFF */}
-                    <p className="font-serif font-normal text-[1.125rem] leading-[1.2] text-[#FFFFFF] text-center max-w-full">
+                    <p className="max-w-full text-center font-serif text-[1.125rem] font-normal leading-[1.2] text-[#FFFFFF]">
                       {member.role}
                     </p>
 
@@ -126,7 +127,7 @@ export const TeamSection: React.FC<TeamSectionProps> = ({
                     {member.email && (
                       <a
                         href={`mailto:${member.email}`}
-                        className="font-sans font-normal text-[1.125rem] leading-[1.4] lowercase text-[#FFFFFF] hover:underline transition-colors text-center max-w-full truncate"
+                        className="max-w-full truncate text-center font-sans text-[1.25rem] font-normal lowercase leading-[1.2] text-[#FFFFFF] transition-colors hover:underline"
                       >
                         {member.email}
                       </a>
@@ -136,7 +137,7 @@ export const TeamSection: React.FC<TeamSectionProps> = ({
                     {member.phone && (
                       <a
                         href={`tel:${member.phone.replace(/[^0-9+]/g, '')}`}
-                        className="font-sans font-normal text-[1.125rem] leading-[1.4] text-[#FFFFFF] hover:underline transition-colors text-center max-w-full truncate"
+                        className="max-w-full truncate text-center font-sans text-[1.25rem] font-normal leading-[1.2] text-[#FFFFFF] transition-colors hover:underline"
                       >
                         {member.phone}
                       </a>

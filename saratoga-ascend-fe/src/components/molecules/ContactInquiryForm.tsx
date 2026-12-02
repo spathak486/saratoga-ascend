@@ -25,9 +25,9 @@ type SubmitState =
   | { status: 'error'; message: string };
 
 const controlClass =
-  'w-full border-0 border-b-[1.91px] border-[#DADADA] bg-transparent pb-2.5 font-sans text-[1.125rem] font-light text-ink placeholder:font-light placeholder:text-[#B8B8B8] focus:border-ink focus-visible:outline-none disabled:opacity-60 transition-colors';
+  'w-full border-0 border-b-[1.91px] border-[#DADADA] bg-transparent pb-2.5 font-sans text-base font-light leading-[1.375rem] text-ink placeholder:font-light placeholder:text-[#B8B8B8] focus:border-ink focus-visible:outline-none disabled:opacity-60 transition-colors xl:text-[1.375rem] xl:leading-[1.67]';
 
-const labelClass = 'font-sans text-[1.25rem] font-medium leading-normal text-ink';
+const labelClass = 'font-serif text-[1.25rem] font-normal leading-normal text-ink';
 
 function InquiryTypeSelect({
   id,

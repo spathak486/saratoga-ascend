@@ -3,7 +3,7 @@
 import { cleanHeadingHtml, stripHtml } from '@/lib/utils/text';
 
 import React, { useState } from 'react';
-import Image from 'next/image';
+import { GlobalImage } from '../atoms';
 
 export interface ValueCardItem {
   id?: string | number | null;
@@ -204,12 +204,14 @@ function CardIconRenderer({
 
   return (
     <div className="relative size-[70%] max-h-[4.5625rem] max-w-[4.5625rem]">
-      <Image
+      <GlobalImage
         src={iconUrl}
         alt={altText || ''}
         fill
         unoptimized
-        className="object-contain"
+        sizes="73px"
+        className="object-contain!"
+        containerClassName="size-full bg-transparent!"
         onError={() => setFailedUrl(iconUrl)}
       />
     </div>
@@ -305,11 +307,11 @@ export const TakeMissionSeriouslySection: React.FC<TakeMissionSeriouslySectionPr
     <section
       aria-label={ariaLabel}
       /* Figma Frame 613: responsive container with fluid margins */
-      className="isolate relative mx-auto w-full max-w-home bg-white px-page pt-10 pb-20 sm:pt-12 xl:pt-20"
+      className="isolate relative mx-auto w-full max-w-home bg-white px-page py-5 xl:py-20"
     >
       <div className="mx-auto flex w-full max-w-home flex-col gap-8 sm:gap-10 xl:gap-[3.75rem]">
         {hasHeading ? (
-          <h2 className="max-w-[87.625rem] font-serif text-section font-normal tracking-normal text-black">
+          <h2 className="max-w-[87.625rem] font-serif text-section font-normal tracking-normal text-black max-xl:text-[2rem] max-xl:leading-[2.5rem]">
             {renderTitle()}
           </h2>
         ) : null}
@@ -344,10 +346,10 @@ export const TakeMissionSeriouslySection: React.FC<TakeMissionSeriouslySectionPr
                 </div>
 
                 <div className="flex min-w-0 flex-1 flex-col justify-center gap-2 2xl:max-w-[22.3125rem] xl:gap-2.5">
-                  <h3 className="font-serif text-[clamp(1.25rem,1.1rem+0.6vw,1.75rem)] font-normal leading-[1.3] text-black">
+                  <h3 className="font-serif text-[clamp(1.25rem,1.1rem+0.6vw,1.75rem)] font-normal leading-[1.64] text-black xl:text-[1.75rem] xl:leading-[2.875rem]">
                     <span dangerouslySetInnerHTML={{ __html: cleanHeadingHtml(card.title) }} />
                   </h3>
-                  <p className="min-w-0 break-words font-sans text-[clamp(0.95rem,0.9rem+0.25vw,1.25rem)] font-normal leading-[1.5] text-[#212121] [overflow-wrap:anywhere]">
+                  <p className="min-w-0 break-words font-sans text-[clamp(0.95rem,0.9rem+0.25vw,1.25rem)] font-normal leading-[1.5] text-[#212121] [overflow-wrap:anywhere] max-xl:text-base! max-xl:leading-[1.375rem]! xl:text-[1.25rem] xl:leading-[1.875rem]">
                     {stripHtml(card.description)}
                   </p>
                 </div>

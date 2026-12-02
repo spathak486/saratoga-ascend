@@ -34,14 +34,14 @@ export const LegalPolicySection: React.FC<LegalPolicySectionProps> = ({
   return (
     <section className="bg-white text-ink" style={themeStyle}>
       {title ? (
-        <div className="bg-cta-gradient px-page py-10 text-center min-[90rem]:py-20">
-          <h1 className="mx-auto max-w-[68.75rem] text-balance font-serif text-[clamp(2rem,1.2rem+3.4vw,5.625rem)] leading-[1.15] text-white">
+        <div className="bg-cta-gradient px-page py-5 xl:py-20 text-center">
+          <h1 className="mx-auto max-w-[68.75rem] text-balance font-serif text-[clamp(2rem,1.2rem+3.4vw,5.625rem)] text-white">
             {title}
           </h1>
         </div>
       ) : null}
 
-      <Container className="mx-auto max-w-home py-10 xl:py-[3.75rem]">
+      <Container className="mx-auto max-w-home py-5 xl:py-20">
         {html ? (
           withToc ? (
             <div className="grid items-start gap-10 lg:grid-cols-[minmax(16rem,32.75rem)_minmax(0,1fr)] lg:gap-16 xl:gap-[6.5rem]">

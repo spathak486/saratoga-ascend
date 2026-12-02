@@ -2,8 +2,8 @@
 
 import { stripHtml } from '@/lib/utils/text';
 import React from 'react';
-import Image from 'next/image';
 import Link from 'next/link';
+import { GlobalImage } from '@/components/atoms';
 
 export interface DefenseCardItem {
   id?: string | number | null;
@@ -119,10 +119,10 @@ export function DefenseSection({
   return (
     <section
       aria-label={cleanTitle ? cleanTitle.replace(/<[^>]*>/g, '') : 'Defense Section'}
-      className="relative w-full max-w-[120rem] mx-auto py-8 sm:py-12 xl:py-14 2xl:py-[3.75rem] px-4 sm:px-6 md:px-8 xl:px-12 2xl:px-[7.5rem] overflow-hidden"
+      className="relative w-full max-w-[120rem] mx-auto py-5 xl:py-20 px-4 sm:px-6 md:px-8 xl:px-12 2xl:px-[7.5rem] overflow-hidden"
     >
       {/* Inner Card Container: Responsive flex/grid container across 100% and 125% scales */}
-      <div className="box-border relative w-full max-w-[105rem] mx-auto bg-[#EEEEEE] rounded-[1.5rem] sm:rounded-[1.875rem] overflow-hidden p-6 sm:p-8 xl:p-10 2xl:p-14 min-h-[31.25rem] xl:min-h-[45rem] 2xl:min-h-[53.125rem] flex flex-col justify-center">
+      <div className="box-border relative flex w-full max-w-[105rem] mx-auto min-h-[31.25rem] flex-col justify-start overflow-hidden rounded-[1.5rem] bg-[#EEEEEE] p-6 sm:rounded-[1.875rem] sm:p-8 xl:min-h-[45rem] xl:px-10 xl:py-24 2xl:min-h-[53.125rem] 2xl:px-14">
         
         {/* Background Graphic Blueprint / Media (Figma copy_of_untitled_project (1) 1) */}
         <div
@@ -143,12 +143,13 @@ export function DefenseSection({
                 className="w-full h-full object-cover"
               />
             ) : (
-              <Image
+              <GlobalImage
                 src={normalizeImageSrc(bgUrl)}
                 alt=""
                 fill
-                unoptimized
+                sizes="100vw"
                 className="object-cover"
+                containerClassName="size-full bg-transparent!"
               />
             )
           ) : (
@@ -175,13 +176,14 @@ export function DefenseSection({
             } max-xl:relative max-xl:w-full max-xl:h-[21.25rem] sm:max-xl:h-[28.75rem] max-xl:mt-6 max-xl:flex max-xl:items-end max-xl:justify-center`}
           >
             <div className="relative w-full h-full">
-              <Image
+              <GlobalImage
                 src={normalizeImageSrc(imageUrl)}
                 alt={imageAlt}
                 fill
-                unoptimized
                 priority
-                className="object-contain object-bottom scale-x-[-1]"
+                sizes="(max-width: 1280px) 100vw, 570px"
+                className="object-contain! object-bottom scale-x-[-1]"
+                containerClassName="size-full bg-transparent!"
               />
             </div>
           </div>
@@ -199,7 +201,7 @@ export function DefenseSection({
             {/* Title: DM Serif Text */}
             {cleanTitle && (
               <h2
-                className="font-serif text-[1.75rem] sm:text-[2.25rem] xl:text-[2.625rem] 2xl:text-[3.3331rem] leading-[1.2] xl:leading-[1.25] 2xl:leading-[4.5625rem] font-normal text-[#212121] tracking-[-0.01em] [&_span[style*='color']]:font-semibold"
+                className="font-serif text-section font-normal text-[#212121] tracking-[-0.01em] [&_span[style*='color']]:font-semibold max-xl:text-[2rem] max-xl:leading-[2.5rem] xl:text-[3.333rem]! xl:leading-[1.37]!"
                 style={{ fontFamily: "'DM Serif Text', serif" }}
                 dangerouslySetInnerHTML={{ __html: cleanTitle }}
               />
@@ -208,7 +210,7 @@ export function DefenseSection({
             {/* Description: Google Sans Flex */}
             {description && (
               <p
-                className="mt-4 sm:mt-6 xl:mt-7 2xl:mt-[2.5rem] font-sans text-[0.9375rem] sm:text-[1.125rem] xl:text-[1.25rem] 2xl:text-[1.5rem] leading-[1.5] xl:leading-[1.6] 2xl:leading-[2.5rem] font-normal text-[#000000] max-w-full xl:max-w-[40rem] 2xl:max-w-[44.5rem]"
+                className="mt-4 font-sans text-[1.5rem] font-normal leading-[2.5rem] text-[#000000] max-w-full max-xl:text-base max-xl:leading-[1.375rem] xl:mt-10 xl:max-w-[40rem] 2xl:max-w-[44.5rem]"
                 style={{ fontFamily: "'Google Sans Flex', sans-serif" }}
               >
                 {stripHtml(description)}
@@ -224,7 +226,7 @@ export function DefenseSection({
                     className="box-border inline-flex items-center justify-center px-4 sm:px-6 xl:px-7 2xl:px-[2.5rem] py-1.5 sm:py-2 xl:h-[3.25rem] 2xl:h-[3.875rem] bg-[rgba(240,20,36,0.02)] border border-[#F01424] rounded-[3.75rem] text-center transition-transform duration-200 hover:scale-105"
                   >
                     <span
-                      className="font-sans font-medium text-[0.875rem] sm:text-[1.0625rem] xl:text-[1.1875rem] 2xl:text-[1.5rem] leading-[1.625rem] sm:leading-[1.875rem] xl:leading-[2.125rem] 2xl:leading-[2.5rem] text-[#000000]"
+                      className="font-sans font-medium text-[0.875rem] sm:text-[1.0625rem] xl:text-[1.1875rem] 2xl:text-[1.5rem] text-[#000000]"
                       style={{ fontFamily: "'Google Sans Flex', sans-serif" }}
                     >
                       {tag}

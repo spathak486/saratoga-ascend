@@ -105,9 +105,9 @@ export const ContractVehiclesSection: React.FC<ContractVehiclesSectionProps> = (
       aria-labelledby="contract-vehicles-heading"
       tone="surface"
       spacing="none"
-      className="py-10 xl:py-16"
+      className="py-5 xl:mb-[1.9375rem] xl:py-10"
     >
-      <div className="flex flex-col gap-[clamp(2.5rem,3.125vw,3.75rem)] max-xl:gap-5">
+      <div className="flex flex-col gap-10 max-xl:gap-5">
         {(title || description) && (
           <SectionIntro
             id="contract-vehicles-heading"
@@ -116,7 +116,8 @@ export const ContractVehiclesSection: React.FC<ContractVehiclesSectionProps> = (
             wide
             titleTone="inherit"
             titleClassName="text-brand-cta-from max-xl:text-[2rem]! max-xl:leading-[2.5rem]!"
-            descriptionClassName="max-xl:text-base max-xl:leading-6"
+            descriptionSize="sectionLead"
+            descriptionClassName="max-xl:text-base! max-xl:leading-[1.375rem]!"
             className="gap-3"
           />
         )}

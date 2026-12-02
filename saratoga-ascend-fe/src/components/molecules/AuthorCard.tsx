@@ -1,4 +1,12 @@
 import React from 'react';
+import { GlobalImage } from '@/components/atoms';
+
+/** CMS avatars arrive as `/uploads/...`. next/image has to request the Strapi host. */
+function mediaSrc(url: string): string {
+  if (!url.startsWith('/uploads/')) return url;
+  const base = process.env.NEXT_PUBLIC_STRAPI_API_URL || 'https://cms.saratogaascend.com';
+  return `${base.replace(/\/+$/, '')}${url}`;
+}
 
 export interface AuthorCardProps {
   name?: string;
@@ -53,16 +61,22 @@ export const AuthorCard: React.FC<AuthorCardProps> = ({
             height: 'calc(624 / 314 * 100%)',
           }}
         >
-          <img
-            src="/images/author-card-pattern.png"
-            alt=""
-            className="max-w-none shrink-0 object-cover opacity-[0.15]"
+          <div
+            className="max-w-none shrink-0 opacity-[0.15]"
             style={{
               width: 'calc(624 / 1109 * 100%)',
               height: 'calc(1109 / 624 * 100%)',
               transform: 'rotate(90deg)',
             }}
-          />
+          >
+            <GlobalImage
+              src="/images/author-card-pattern.png"
+              alt=""
+              fill
+              sizes="(max-width: 1280px) 100vw, 1109px"
+              containerClassName="size-full bg-transparent!"
+            />
+          </div>
         </div>
       </div>
       {/* Top Header: Avatar + Name/Role + Social Links */}
@@ -71,10 +85,13 @@ export const AuthorCard: React.FC<AuthorCardProps> = ({
         <div className="flex items-center gap-5">
           <div className="relative size-[4.875rem] shrink-0 overflow-hidden rounded-full border border-black/10 bg-[#CECECE]">
             {avatarUrl ? (
-              <img
-                src={avatarUrl}
+              <GlobalImage
+                src={mediaSrc(avatarUrl)}
                 alt={avatarAlt || name}
-                className="size-full object-cover object-top"
+                fill
+                sizes="78px"
+                className="object-top"
+                containerClassName="size-full bg-transparent!"
               />
             ) : (
               <div className="size-full flex items-center justify-center font-serif text-2xl text-black">
