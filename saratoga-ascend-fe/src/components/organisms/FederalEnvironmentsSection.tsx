@@ -99,7 +99,7 @@ export const FederalEnvironmentsSection: React.FC<FederalEnvironmentsSectionProp
             <Text
               size="lead"
               tone="inherit"
-              className="mt-5 max-w-[min(100%,57.9375rem)] font-normal text-black leading-[2.5rem]! max-xl:text-base! max-xl:leading-[1.25rem]!"
+              className="mt-3 max-w-[min(100%,57.9375rem)] font-normal text-black leading-[2.5rem]! max-xl:text-base! max-xl:leading-[1.375rem]!"
             >
               {stripHtml(description)}
             </Text>

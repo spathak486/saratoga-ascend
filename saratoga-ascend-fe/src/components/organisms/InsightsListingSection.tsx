@@ -119,12 +119,12 @@ export const InsightsListingSection: React.FC<InsightsListingSectionProps> = ({
         {(mainHeading || mainSubheading) && (
           <div className="flex flex-col items-start gap-4 mb-16 md:mb-20 max-w-4xl">
             {mainHeading && (
-              <h1 className="text-[clamp(36px,4vw,64px)] font-serif font-normal text-[#D31E2D]">
+              <h1 className="font-serif text-section font-normal text-[#D31E2D] max-xl:text-[2rem]! max-xl:leading-[2.5rem]!">
                 {mainHeading}
               </h1>
             )}
             {mainSubheading && (
-              <p className="text-[clamp(18px,1.6vw,26px)] text-[#0A0A0A] font-sans font-normal">
+              <p className="font-sans text-section-lead font-normal text-[#0A0A0A] max-xl:text-base max-xl:leading-[1.375rem]">
                 {mainSubheading}
               </p>
             )}

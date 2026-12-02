@@ -120,11 +120,11 @@ export const LatestNewsCard: React.FC<LatestNewsCardProps> = ({
           style={{ fontFamily: "'DM Serif Text', serif" }}
           className={
             mobileFeatured
-              ? 'text-[1.663rem]! leading-[1.2]!'
+              ? 'text-[1.25rem]! leading-[1.2]!'
               : mobilePeek
                 ? 'text-[1.124rem]! leading-[1.2]!'
                 : compact
-                  ? 'text-[1.663rem]! leading-[1.2]!'
+                  ? 'text-[1.25rem]! leading-[1.2]!'
                   : undefined
           }
         >

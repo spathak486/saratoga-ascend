@@ -68,7 +68,6 @@ const STACK_LEFT_BASE_PX = 0;
 const STACK_TOP_BASE_PX = 100;
 const STACK_STEP_PX = 37.333;
 const STACK_BOTTOM_PX = 0;
-const SECTION_EXIT_BOTTOM_PX = 80;
 
 function OverviewCard({
   card,
@@ -122,7 +121,7 @@ function OverviewCard({
               'linear-gradient(90deg, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.8)), #91CCFF',
           }}
         >
-          <div className="flex w-full flex-col gap-6 p-6 sm:gap-8 sm:p-8 xl:gap-0 xl:px-0 xl:pt-16 xl:pr-[3.6875rem] xl:pb-16 xl:pl-20">
+          <div className="flex w-full flex-col gap-4 p-4 sm:gap-8 sm:p-8 xl:gap-0 xl:px-0 xl:pt-16 xl:pr-[3.6875rem] xl:pb-16 xl:pl-20">
             <div className="inline-flex h-10 w-fit items-center justify-center rounded-[4.1667rem] border-[1.333px] border-[#fff7e4] bg-[#212121] px-4 py-1.5 sm:h-[3.1875rem] sm:px-[1.333rem] sm:py-2">
               <span className="font-sans text-xl leading-7 font-medium text-white sm:text-[1.75rem] sm:leading-[2.1875rem]">
                 {displayCurrent}
@@ -136,13 +135,13 @@ function OverviewCard({
             </div>
 
             {/* Badge→title ≈ 24.7px; title→media/subhead ≈ 60px; media 653×499 */}
-            <div className="grid w-full grid-cols-1 gap-6 sm:gap-8 xl:mt-6 xl:grid-cols-[minmax(0,1fr)_minmax(0,min(40.8125rem,48%))] xl:items-start xl:gap-x-6 xl:gap-y-0">
+            <div className="grid w-full grid-cols-1 gap-4 sm:gap-8 xl:mt-6 xl:grid-cols-[minmax(0,1fr)_minmax(0,min(40.8125rem,48%))] xl:items-start xl:gap-x-6 xl:gap-y-0">
               {cleanTitle ? (
                 <Heading
                   level={2}
                   size="subtitle"
                   tone="inherit"
-                  className="min-w-0 text-[#212121] max-sm:text-[24px]! sm:max-xl:text-[30px]! xl:col-start-1 xl:row-start-1 xl:self-center [&_span[style*='color']]:font-semibold"
+                  className="min-w-0 text-[#212121] max-xl:text-[1.25rem] max-xl:leading-[1.625rem] xl:col-start-1 xl:row-start-1 xl:self-center xl:text-[2.75rem] xl:leading-[1.2] [&_span[style*='color']]:font-semibold"
                 >
                   <span dangerouslySetInnerHTML={{ __html: cleanTitle }} />
                 </Heading>
@@ -160,7 +159,7 @@ function OverviewCard({
 
               <div className="flex min-w-0 flex-col xl:col-start-1 xl:row-start-2 xl:mt-[3.75rem]">
                 {card.subheading ? (
-                  <h3 className="max-w-[42.4375rem] font-sans text-[20px] font-semibold text-[#212121] sm:text-[28px] lg:max-w-full xl:max-w-[42.4375rem] xl:text-[clamp(1.5rem,1.1rem+1.1vw,2.375rem)]">
+                  <h3 className="max-w-[42.4375rem] font-sans text-[1.125rem] font-semibold leading-6 text-[#212121] lg:max-w-full xl:max-w-[42.4375rem] xl:text-[clamp(1.5rem,1.1rem+1.1vw,2.375rem)] xl:leading-[1.2]">
                     {card.subheading}
                   </h3>
                 ) : null}
@@ -168,13 +167,13 @@ function OverviewCard({
                   <Text
                     size="lead"
                     tone="inherit"
-                    className="mt-5 line-clamp-5 max-w-[40.25rem] text-black lg:max-w-full xl:max-w-[40.25rem] xl:line-clamp-none"
+                    className="mt-3 line-clamp-5 max-w-[40.25rem] font-normal leading-[2.5rem] text-black max-xl:text-base max-xl:leading-[1.375rem] sm:mt-5 lg:max-w-full xl:max-w-[40.25rem] xl:line-clamp-none"
                   >
                     {stripHtml(card.description)}
                   </Text>
                 ) : null}
                 {tags.length > 0 ? (
-                  <div className="mt-8 flex flex-wrap items-center gap-x-3.5 gap-y-4 xl:mt-auto xl:pt-8">
+                  <div className="mt-4 flex flex-wrap items-center gap-x-3.5 gap-y-3 sm:mt-8 sm:gap-y-4 xl:mt-auto xl:pt-8">
                     {tags.map((tag, tagIndex) => (
                       <span
                         key={`${tag}-${tagIndex}`}
@@ -189,7 +188,7 @@ function OverviewCard({
                     href={cta.href || '/solutions'}
                     target={cta.target || '_self'}
                     rel={cta.isExternal ? 'noopener noreferrer' : undefined}
-                    className="group mt-8 inline-flex items-center gap-3 text-brand-sky transition-colors duration-200 hover:text-brand-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-navy xl:mt-auto xl:pt-8"
+                    className="group mt-4 inline-flex items-center gap-3 text-brand-sky transition-colors duration-200 hover:text-brand-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-navy sm:mt-8 xl:mt-auto xl:pt-8"
                   >
                     <span className="font-sans text-[1.25rem] leading-[2.5rem] font-bold sm:text-[1.5rem]">
                       {cta.label || 'Explore Relevant Capabilities'}
@@ -253,15 +252,10 @@ export function FederalGovernmentSection({
   return (
     <section
       aria-label={title || 'Federal Government Mission Overview'}
-      className="relative mx-auto w-full max-w-home overflow-visible bg-transparent px-page py-10 xl:pt-0 xl:pb-[var(--section-exit-bottom)]"
-      style={
-        {
-          ['--section-exit-bottom' as string]: `${SECTION_EXIT_BOTTOM_PX}px`,
-        } as React.CSSProperties
-      }
+      className="relative mx-auto w-full max-w-home overflow-visible bg-transparent px-page py-5 xl:pt-0 xl:pb-20"
     >
       {title ? (
-        <div className="mb-8 max-w-[93.375rem] text-center sm:mb-10 xl:mb-12 xl:pt-[7.333rem] xl:text-left">
+        <div className="mb-5 max-w-[93.375rem] text-center xl:mb-[3.75rem] xl:pt-20 xl:text-left">
           <h2 className="font-serif text-section font-normal text-[#212121] max-xl:text-[2rem] max-xl:leading-[2.5rem]">
             {stripHtml(title)}
           </h2>

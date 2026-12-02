@@ -72,25 +72,25 @@ export const ContactPathwaysSection: React.FC<ContactPathwaysSectionProps> = ({
   <Section
     aria-labelledby="contact-pathways-heading"
     tone="surface"
-    spacing="lg"
+    spacing="none"
     bleed
-    className="bg-section-wash"
+    className="bg-section-wash py-5 xl:py-20"
   >
-    <Container className="flex flex-col gap-10">
+    <Container className="flex flex-col gap-10 xl:gap-[3.75rem]">
       <div className="flex max-w-[57.3125rem] flex-col gap-3">
         <Heading
           id="contact-pathways-heading"
           level={2}
           size="section"
           tone="ink"
-          style={{ lineHeight: 1.2 }}
+          className="max-xl:text-[2rem]! max-xl:leading-[2.5rem]!"
         >
           <span className="text-brand-red">{titleLead}</span>
           <br />
           {titleClose}
         </Heading>
         {description ? (
-          <p className="font-sans text-section-lead text-ink max-xl:text-base max-xl:leading-[1.375rem]">{stripHtml(description)}</p>
+          <p className="font-sans text-section-lead font-normal text-ink max-xl:text-base! max-xl:leading-[1.375rem]!">{stripHtml(description)}</p>
         ) : null}
       </div>
 
@@ -120,8 +120,10 @@ export const ContactPathwaysSection: React.FC<ContactPathwaysSectionProps> = ({
                   containerClassName="bg-transparent"
                 />
               </div>
-              <h3 className="relative mt-4 font-serif text-card-copy text-ink">{stripHtml(pathway.title)}</h3>
-              <p className="relative mt-3 line-clamp-4 min-w-0 break-words font-sans text-body-lg text-ink">{stripHtml(pathway.description)}</p>
+              <h3 className="relative mt-4 font-serif text-xl leading-[normal] text-ink xl:text-[1.75rem]">
+                {stripHtml(pathway.title)}
+              </h3>
+              <p className="relative mt-3 line-clamp-4 min-w-0 break-words font-sans text-body-lg text-ink max-xl:text-base! max-xl:leading-[1.375rem]!">{stripHtml(pathway.description)}</p>
               <div className="relative mt-auto flex items-center justify-between gap-4 border-t border-slate-line pt-4">
                 <a
                   href={pathway.href}

@@ -131,7 +131,7 @@ function StepCopy({ step }: { step: ClearPathStepItem }) {
         {stripHtml(step.title)}
       </h3>
       <div className="mt-5 h-px w-[4.5rem] bg-black" aria-hidden="true" />
-      <p className="mt-5 font-sans text-[clamp(0.9375rem,0.85rem+0.3vw,1.25rem)] font-light text-[#212121]">
+      <p className="mt-5 font-sans text-base font-light leading-[1.375rem] text-[#212121]">
         {stripHtml(step.description)}
       </p>
     </div>
@@ -204,17 +204,17 @@ export function ClearPathSection({
       className="relative mx-auto w-full max-w-home overflow-visible bg-white px-[var(--spacing-gutter)] py-5 xl:py-20"
     >
       <div>
-        <Heading level={2} size="section" tone="inherit" className="max-w-full font-normal text-black">
+        <Heading level={2} size="section" tone="inherit" className="max-w-full font-normal text-black max-xl:text-[2rem]! max-xl:leading-[2.5rem]!">
           {renderTitle(title || 'A Clear Path from Need to Delivery', highlightTitle)}
         </Heading>
         {description ? (
-          <Text size="lead" tone="inherit" className="mt-4 max-w-[80.625rem] text-black" style={{ lineHeight: 1.6667 }}>
+          <Text size="lead" tone="inherit" className="mt-3 max-w-[80.625rem] text-black leading-[2.5rem]! max-xl:text-base! max-xl:font-normal! max-xl:leading-[1.375rem]!">
             {stripHtml(description)}
           </Text>
         ) : null}
       </div>
 
-      <div className="@container relative mt-10 hidden w-full max-w-[96.71875rem] xl:mt-[5.625rem] xl:ml-[2.25rem] xl:w-[calc(100%-2.25rem)] xl:block">
+      <div className="@container relative mt-10 hidden w-full max-w-[96.71875rem] xl:mt-[3.75rem] xl:ml-[2.25rem] xl:w-[calc(100%-2.25rem)] xl:block">
         <svg
           className="pointer-events-none absolute left-0 z-0 w-full"
           style={{ top: arcTop }}

@@ -253,7 +253,7 @@ function OrbitPill({
           <span dangerouslySetInnerHTML={{ __html: cleanHeadingHtml(card.title) }} />
         </h3>
         {/* Figma: Google Sans Flex Regular 20px / 28px, Off Black #212121 */}
-        <p className="mt-1 line-clamp-3 min-w-0 break-words font-sans text-sm font-normal leading-7 text-[#212121] sm:text-base xl:mt-2 xl:text-[1.25rem]">
+        <p className="mt-1 line-clamp-3 min-w-0 break-words font-sans text-sm font-normal leading-7 text-[#212121] sm:text-base xl:mt-2 xl:text-[1.25rem] xl:font-light">
           {stripHtml(card.description)}
         </p>
       </div>
@@ -394,11 +394,12 @@ export function WorkforcePlanningSection({
                     </span>
                     {isActive ? (
                       <div className="flex max-w-[24.875rem] flex-col justify-center">
-                        {/* Figma: DM Serif Text Regular 38 / normal, all caps */}
-                        <Heading level={3} size="subtitle" tone="inherit" className="mb-[2.125rem] font-normal text-black uppercase">
+                        {/* Figma 2308:5399 — DM Serif Text 38px, line-height normal. */}
+                        <Heading level={3} size="subtitle" tone="inherit" className="mb-[2.125rem] font-normal text-black uppercase text-[2.375rem]! leading-normal!">
                           <span dangerouslySetInnerHTML={{ __html: cleanHeadingHtml(card.title) }} />
                         </Heading>
-                        <Text size="body" tone="inherit" className="line-clamp-4 min-w-0 break-words font-medium text-black">
+                        {/* Figma 2308:5400 — Google Sans Flex 24px / 35px. */}
+                        <Text size="body" tone="inherit" className="line-clamp-4 min-w-0 break-words font-medium text-black text-[1.5rem]! leading-[2.1875rem]!">
                           {stripHtml(card.description)}
                         </Text>
                       </div>
@@ -427,7 +428,7 @@ export function WorkforcePlanningSection({
     >
       {/* Title — Figma 72px DM Serif; 80px gap to orbital content */}
       <div className="mb-8 w-full text-center sm:mb-10 xl:mb-20">
-        <Heading level={2} size="section" tone="ink" className="mx-auto max-w-[90.125rem] font-normal">
+        <Heading level={2} size="section" tone="ink" className="mx-auto max-w-[90.125rem] font-normal max-xl:text-[2rem] max-xl:leading-[2.5rem]">
           {renderTitle()}
         </Heading>
       </div>

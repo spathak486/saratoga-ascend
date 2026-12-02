@@ -153,7 +153,7 @@ function FadeCopy({
           {slide.role}
         </p>
       </div>
-      <Text size="cardCopy" tone="onDark" className="max-xl:text-base max-xl:leading-6">
+      <Text size="cardCopy" tone="onDark" className="max-xl:text-base max-xl:leading-[1.375rem]">
         {slide.blurb}
       </Text>
     </motion.div>

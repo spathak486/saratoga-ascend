@@ -104,7 +104,7 @@ export function DirectAccessSection({
         <div className="w-full max-w-[94.5rem] flex flex-col">
           {cleanTitle ? (
             <h2
-              className="font-serif text-section font-normal text-[#F01424] tracking-tight [&_p]:m-0 [&_p]:font-inherit [&_p]:text-inherit [&_span[style*='color']]:font-semibold max-xl:text-[2rem] max-xl:leading-[2.5rem]"
+              className="font-serif text-section font-normal text-[#F01424] tracking-tight [&_p]:m-0 [&_p]:font-inherit [&_p]:text-inherit [&_span[style*='color']]:font-semibold max-xl:text-[2rem]! max-xl:leading-[2.5rem]!"
               style={{ fontFamily: "'DM Serif Text', serif" }}
               dangerouslySetInnerHTML={{ __html: cleanTitle }}
             />
@@ -112,7 +112,7 @@ export function DirectAccessSection({
 
           {cleanDesc ? (
             <div
-              className="mt-6 sm:mt-8 2xl:mt-[2.375rem] font-sans font-normal text-body-lg text-[#000000] max-w-[84rem] [&_p]:mb-4 sm:[&_p]:mb-5 2xl:[&_p]:mb-6 last:[&_p]:mb-0 [&_span[style*='color']]:font-semibold"
+              className="mt-3 max-w-[84rem] font-sans text-[1.5rem] font-normal leading-[2.5rem] text-[#000000] max-xl:text-base! max-xl:leading-[1.375rem]! [&_p]:mb-4 [&_p]:text-[1.5rem] [&_p]:leading-[2.5rem] [&_p]:max-xl:text-base! [&_p]:max-xl:leading-[1.375rem]! last:[&_p]:mb-0 [&_span[style*='color']]:font-semibold"
               style={{ fontFamily: "'Google Sans Flex', sans-serif" }}
               dangerouslySetInnerHTML={{ __html: cleanDesc }}
             />

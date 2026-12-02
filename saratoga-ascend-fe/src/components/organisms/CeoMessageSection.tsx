@@ -127,14 +127,14 @@ export const CeoMessageSection: React.FC<CeoMessageSectionProps> = ({
         {/* Left Content Area (Figma Group 2085665634: left 135px, top 87px) */}
         <div className="relative z-10 flex w-full flex-col justify-start px-5 py-5 sm:px-8 md:px-10 lg:max-w-[50vw] lg:min-h-[546px] lg:px-[6vw] xl:pt-[5.4375rem] xl:pb-[5.5rem] 2xl:max-w-[927px] 2xl:pl-[135px] 2xl:pr-4">
           {title && (
-            <div className="mb-5 max-w-[831px] lg:mb-6 2xl:mb-8">
+            <div className="mb-5 max-w-[831px] xl:mb-10">
               {renderHeading(title, highlightTitle)}
             </div>
           )}
 
           {description && (
             <div
-              className="prose max-w-[927px] space-y-4 font-sans text-body-lg font-normal text-[#5A5A5A] max-xl:text-base max-xl:leading-[1.375rem] xl:space-y-6 [&_p]:mb-4 [&_p]:max-xl:text-base [&_p]:max-xl:leading-[1.375rem] [&_p:last-child]:mb-0 xl:[&_p]:mb-6"
+              className="prose max-w-[927px] space-y-5 font-sans text-[1.5rem] font-normal leading-[1.6] text-[#5A5A5A] max-xl:text-base max-xl:leading-[1.375rem] [&_p]:mb-5 [&_p]:max-xl:text-base [&_p]:max-xl:leading-[1.375rem] [&_p]:xl:text-[1.5rem] [&_p]:xl:leading-[1.6] [&_p:last-child]:mb-0"
               dangerouslySetInnerHTML={{ __html: description }}
             />
           )}

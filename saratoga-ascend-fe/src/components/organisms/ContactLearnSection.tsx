@@ -76,22 +76,23 @@ export const ContactLearnSection: React.FC<ContactLearnSectionProps> = ({
   <Section
     aria-labelledby="contact-learn-heading"
     tone="surface"
-    spacing="lg"
+    spacing="none"
     bleed
+    className="py-5 xl:py-20"
   >
-    <Container className="flex flex-col gap-10">
+    <Container className="flex flex-col gap-10 xl:gap-[3.75rem]">
       <div className="flex max-w-[70.75rem] flex-col gap-3">
         <Heading
           id="contact-learn-heading"
           level={2}
           size="section"
           tone="ink"
-          style={{ lineHeight: 1.2 }}
+          className="max-xl:text-[2rem]! max-xl:leading-[2.5rem]!"
         >
           <span className="text-brand-red">{titleLead}</span> {titleClose}
         </Heading>
         {description ? (
-          <p className="font-sans text-section-lead text-ink max-xl:text-base max-xl:leading-[1.375rem]">{stripHtml(description)}</p>
+          <p className="font-sans text-section-lead font-normal text-ink max-xl:text-base! max-xl:leading-[1.375rem]!">{stripHtml(description)}</p>
         ) : null}
       </div>
 
@@ -145,7 +146,7 @@ export const ContactLearnSection: React.FC<ContactLearnSectionProps> = ({
                 >
                   {stripHtml(card.title)}
                 </h3>
-                <p className={`line-clamp-4 min-w-0 break-words font-sans text-ink ${card.featured ? 'text-card-copy' : 'text-body'}`}>
+                <p className={`line-clamp-4 min-w-0 break-words font-sans text-ink max-xl:text-base! max-xl:leading-[1.375rem]! ${card.featured ? 'text-card-copy' : 'text-body'}`}>
                   {stripHtml(card.description)}
                 </p>
                 <a

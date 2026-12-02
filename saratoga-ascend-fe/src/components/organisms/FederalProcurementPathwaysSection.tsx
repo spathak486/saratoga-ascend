@@ -76,7 +76,7 @@ export function FederalProcurementPathwaysSection({
         <div className="mx-auto mb-10 flex w-full max-w-[105rem] flex-col items-start xl:mb-14">
           {cleanTitle ? (
             <div
-              className="ck-content max-w-[94.5rem] font-serif text-section font-normal tracking-tight text-[#000000] [&_p]:m-0 [&_p]:font-inherit [&_p]:text-inherit [&_h1]:m-0 [&_h1]:font-inherit [&_h1]:text-inherit [&_h2]:m-0 [&_h2]:font-inherit [&_h2]:text-inherit [&_h3]:m-0 [&_h3]:font-inherit [&_h3]:text-inherit max-xl:text-[2rem] max-xl:leading-[2.5rem]"
+              className="ck-content max-w-[94.5rem] font-serif text-section font-normal tracking-tight text-[#000000] [&_p]:m-0 [&_p]:font-inherit [&_p]:text-inherit [&_h1]:m-0 [&_h1]:font-inherit [&_h1]:text-inherit [&_h2]:m-0 [&_h2]:font-inherit [&_h2]:text-inherit [&_h3]:m-0 [&_h3]:font-inherit [&_h3]:text-inherit max-xl:text-[2rem]! max-xl:leading-[2.5rem]!"
               style={{ fontFamily: "'DM Serif Text', serif" }}
               dangerouslySetInnerHTML={{ __html: cleanHeadingHtml(cleanTitle) }}
             />
@@ -84,7 +84,7 @@ export function FederalProcurementPathwaysSection({
 
           {cleanDesc ? (
             <div
-              className="ck-content mt-6 max-w-[90.5625rem] font-sans text-[clamp(1.125rem,1rem+0.5vw,1.5rem)] font-normal text-[#000000] xl:mt-7 [&_p]:m-0 [&_p]:font-inherit [&_p]:text-inherit"
+              className="ck-content mt-6 max-w-[90.5625rem] font-sans text-[clamp(1.125rem,1rem+0.5vw,1.5rem)] font-normal text-[#000000] max-xl:text-base! max-xl:leading-[1.375rem]! xl:mt-7 [&_p]:m-0 [&_p]:font-inherit [&_p]:text-inherit [&_p]:max-xl:text-base [&_p]:max-xl:leading-[1.375rem]"
               style={{ fontFamily: "'Google Sans Flex', sans-serif" }}
               dangerouslySetInnerHTML={{ __html: cleanHeadingHtml(cleanDesc) }}
             />
@@ -125,7 +125,7 @@ export function FederalProcurementPathwaysSection({
 
                     {card.cardSubtitle ? (
                       <p
-                        className="mt-2 font-sans text-body font-light text-[#616161]"
+                        className="mt-2 font-sans text-body font-light text-[#616161] max-xl:text-base! max-xl:leading-[1.375rem]!"
                         style={{ fontFamily: "'Google Sans Flex', sans-serif" }}
                       >
                         {card.cardSubtitle}
@@ -158,7 +158,7 @@ export function FederalProcurementPathwaysSection({
                       <div className="flex w-full flex-col items-start justify-between gap-6 pt-2 lg:flex-row lg:items-center">
                         {card.description ? (
                           <div
-                            className="ck-content max-w-[65.5625rem] font-sans text-body font-light text-[#212121] [&_p]:m-0 [&_p]:font-inherit [&_p]:text-inherit [&_p]:leading-inherit"
+                            className="ck-content max-w-[65.5625rem] font-sans text-body font-light text-[#212121] max-xl:text-base! max-xl:leading-[1.375rem]! [&_p]:m-0 [&_p]:font-inherit [&_p]:text-inherit [&_p]:leading-inherit [&_p]:max-xl:text-base [&_p]:max-xl:leading-[1.375rem]"
                             style={{ fontFamily: "'Google Sans Flex', sans-serif" }}
                             dangerouslySetInnerHTML={{ __html: cleanHeadingHtml(card.description) }}
                           />
@@ -227,7 +227,7 @@ export function FederalProcurementPathwaysSection({
 
                                   {item.subtitle || item.contractNumber ? (
                                     <p
-                                      className="mt-2 font-sans text-body font-light text-[#212121]"
+                                      className="mt-2 font-sans text-body font-light text-[#212121] max-xl:text-base! max-xl:leading-[1.375rem]!"
                                       style={{ fontFamily: "'Google Sans Flex', sans-serif" }}
                                     >
                                       {item.subtitle || `Contract Number: ${item.contractNumber}`}
@@ -251,11 +251,11 @@ export function FederalProcurementPathwaysSection({
                                       {/* If categories is CKEditor HTML */}
                                       {isHtml ? (
                                         <div
-                                          className="ck-content mt-4 font-sans text-body font-light text-[#212121] [&_ul]:list-disc [&_ul]:pl-5 [&_p]:m-0"
+                                          className="ck-content mt-4 font-sans text-body font-light text-[#212121] max-xl:text-base! max-xl:leading-[1.375rem]! [&_ul]:list-disc [&_ul]:pl-5 [&_p]:m-0 [&_p]:max-xl:text-base [&_p]:max-xl:leading-[1.375rem]"
                                           dangerouslySetInnerHTML={{ __html: cleanHeadingHtml(categoriesRaw) }}
                                         />
                                       ) : categoryLines.length > 0 ? (
-                                        <ul className="mt-4 flex flex-col gap-2 font-sans text-body font-light text-[#212121]">
+                                        <ul className="mt-4 flex flex-col gap-2 font-sans text-body font-light text-[#212121] max-xl:text-base! max-xl:leading-[1.375rem]!">
                                           {categoryLines.map((line, lIdx) => (
                                             <li key={lIdx} className="flex items-start gap-2.5">
                                               <span className="mt-2.5 size-1.5 shrink-0 rounded-full bg-[#2B88D9]" />
@@ -264,7 +264,7 @@ export function FederalProcurementPathwaysSection({
                                           ))}
                                         </ul>
                                       ) : item.description ? (
-                                        <p className="mt-4 font-sans text-body font-light text-[#212121]">
+                                        <p className="mt-4 font-sans text-body font-light text-[#212121] max-xl:text-base! max-xl:leading-[1.375rem]!">
                                           {item.description}
                                         </p>
                                       ) : null}

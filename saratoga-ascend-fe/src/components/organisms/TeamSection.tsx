@@ -48,18 +48,18 @@ export const TeamSection: React.FC<TeamSectionProps> = ({
     <section
       id={id}
       aria-label="Leadership & Team"
-      className={`relative mx-auto my-0 flex w-full max-w-[120rem] flex-col justify-center overflow-hidden py-5 xl:py-20 scroll-mt-28 ${className}`.trim()}
+      className={`relative mx-auto my-0 flex w-full max-w-[120rem] flex-col justify-center overflow-hidden py-12 sm:py-16 xl:py-20 scroll-mt-28 ${className}`.trim()}
     >
       <div className="relative z-10 w-full px-6 sm:px-10 lg:px-16 xl:px-[7.5rem]">
         {/* Main Heading (CKEditor Rich Text Supported) */}
         {sectionTitle && (
-          <div className="mb-10 sm:mb-12 xl:mb-14 max-w-[87.5rem]">
+          <div className="mb-10 max-w-[87.5rem] xl:mb-[3.75rem]">
             <h2
               className="font-serif font-normal text-section text-[#000000] tracking-tight max-xl:text-[2rem] max-xl:leading-[2.5rem]"
               dangerouslySetInnerHTML={{ __html: cleanHeadingHtml(sectionTitle) }}
             />
             {description && (
-              <p className="mt-4 max-w-[56.25rem] font-sans text-section-lead font-normal text-[#5A5A5A] max-xl:text-base max-xl:leading-[1.375rem]">
+              <p className="mt-3 max-w-[56.25rem] font-sans text-[1.5rem] font-normal leading-[2.5rem] text-[#5A5A5A] max-xl:text-base max-xl:leading-[1.375rem]">
                 {description}
               </p>
             )}

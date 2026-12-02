@@ -135,12 +135,12 @@ export const JobSearchHero: React.FC<JobSearchHeroProps> = ({
       <Container className="relative z-10 py-12 sm:py-16 xl:py-20 w-full">
         <div className="flex flex-col max-w-[61.9375rem]">
           {/* Main Title: DM Serif Text, 90px */}
-          <h1 className="font-serif text-[2.75rem] sm:text-[4rem] lg:text-[5rem] xl:text-[5.625rem] leading-[115%] text-[#0A0A0A] tracking-[-0.01em]">
+          <h1 className="font-serif text-[2rem] leading-[2.5rem] text-[#0A0A0A] tracking-[-0.01em] xl:text-[5.625rem] xl:leading-[115%]">
             {stripHtml(title)}
           </h1>
 
-          {/* Subtitle / Lede: Google Sans Flex, 24px */}
-          <p className="mt-4 sm:mt-6 font-sans text-lg sm:text-xl lg:text-[1.5rem] leading-[160%] font-medium text-[#022E4C] max-w-[37.4375rem]">
+          {/* Subtitle / Lede: Google Sans Flex, 24px on desktop, 16/22 below xl */}
+          <p className="mt-4 max-w-[37.4375rem] font-sans text-base font-normal leading-[1.375rem] text-[#022E4C] sm:mt-6 xl:text-[1.5rem] xl:font-medium xl:leading-[160%]">
             {stripHtml(description)}
           </p>
 

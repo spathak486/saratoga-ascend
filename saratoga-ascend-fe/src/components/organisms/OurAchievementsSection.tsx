@@ -388,7 +388,7 @@ export const OurAchievementsSection: React.FC<OurAchievementsSectionProps> = ({
             >
               {headingText}
             </p>
-            <Text as="p" size="body" tone="inherit" className="text-base leading-[1.375rem] text-[#ebebeb]">
+            <Text as="p" size="body" tone="inherit" className="text-base leading-5 text-[#ebebeb] max-xl:leading-[1.375rem]">
               {INTRO_COPY}
             </Text>
           </div>

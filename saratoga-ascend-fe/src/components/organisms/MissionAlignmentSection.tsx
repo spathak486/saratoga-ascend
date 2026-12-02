@@ -100,7 +100,7 @@ export function MissionAlignmentSection({ cards }: MissionAlignmentSectionProps)
                 {/* Card Body (Figma: bg #F9F9F9, border 1.275px solid #2B88D9, rounded-[15.296px]) */}
                 <div className="box-border w-full flex-1 min-h-[24rem] 2xl:min-h-[26.375rem] bg-[#F9F9F9] border-[1.275px] border-[#2B88D9] rounded-[0.956rem] pt-[5.5rem] pb-8 px-6 flex flex-col items-center text-center">
                   {cardTitle ? (
-                    <h3 className="font-serif text-[1.75rem] sm:text-[2rem] 2xl:text-[2.375rem] font-normal text-black max-w-[15.625rem]">
+                    <h3 className="max-w-[15.625rem] font-serif text-[1.75rem] font-normal leading-[1.4088] text-black sm:text-[2rem] 2xl:text-[2.375rem]">
                       {cardTitle}
                     </h3>
                   ) : null}
@@ -108,7 +108,7 @@ export function MissionAlignmentSection({ cards }: MissionAlignmentSectionProps)
                   <div className="my-5 w-[10rem] 2xl:w-[12.8125rem] h-[2px] bg-[#2B88D9]" aria-hidden="true" />
 
                   {cardDesc ? (
-                    <p className="font-sans text-[1.125rem] sm:text-[1.25rem] 2xl:text-[1.5rem] font-normal text-black max-w-[17.9375rem]">
+                    <p className="max-w-[17.9375rem] font-sans text-[1.125rem] font-normal text-black sm:text-[1.25rem] 2xl:text-[1.5rem] 2xl:leading-[2.5rem]">
                       {cardDesc}
                     </p>
                   ) : null}

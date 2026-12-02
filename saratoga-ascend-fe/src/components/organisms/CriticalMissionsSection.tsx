@@ -170,14 +170,14 @@ export function CriticalMissionsSection({
       aria-label={title || 'Critical Healthcare Missions'}
       className="isolate relative mx-auto w-full max-w-[120rem] bg-white"
     >
-      <div className="px-6 py-5 xl:py-20 sm:px-6 lg:px-10 2xl:px-[7.5rem]">
+      <div className="px-6 py-5 sm:px-6 lg:px-10 xl:pt-[7.375rem] xl:pb-20 2xl:px-[7.5rem]">
         <div className="mx-auto flex w-full max-w-[105rem] flex-col items-start justify-between gap-8 sm:gap-10 xl:flex-row xl:gap-8 2xl:gap-[3.75rem]">
           <div className="w-full min-w-0 xl:sticky xl:top-[calc(var(--spacing-nav-h)+1.5rem)] xl:max-w-[53.125rem] xl:flex-1 xl:self-start 2xl:max-w-[56.5rem]">
             <h2 className="font-serif text-section font-normal tracking-tight text-[#000000] max-xl:text-[2rem] max-xl:leading-[2.5rem]">
               {renderTitle()}
             </h2>
             {description && (
-              <p className="mt-5 max-w-[51.25rem] font-sans text-[clamp(1.05rem,0.95rem+0.45vw,1.5rem)] font-normal text-[#000000] sm:mt-6 xl:mt-8 ">
+              <p className="mt-3 max-w-[51.25rem] font-sans text-[1.5rem] font-normal leading-[2.5rem] text-[#000000] max-xl:text-base max-xl:leading-[1.375rem]">
                 {description}
               </p>
             )}
@@ -207,10 +207,10 @@ export function CriticalMissionsSection({
                     </div>
 
                     <div className="relative z-10 mt-5 xl:mt-auto">
-                      <h3 className="mb-2 font-serif text-[clamp(1.35rem,1.15rem+0.7vw,1.75rem)] font-normal text-[#2F2F2F]">
+                      <h3 className="mb-2 font-serif text-[1.125rem] font-normal leading-6 text-[#2F2F2F] xl:text-[1.75rem] xl:leading-[1.75rem]">
                         <span dangerouslySetInnerHTML={{ __html: cleanHeadingHtml(card.title) }} />
                       </h3>
-                      <p className="line-clamp-4 max-w-[31.25rem] min-w-0 break-words font-sans text-[clamp(0.95rem,0.88rem+0.3vw,1.1875rem)] font-light text-[#212121]">
+                      <p className="line-clamp-4 max-w-[31.25rem] min-w-0 break-words font-sans text-base font-normal leading-[1.375rem] text-[#212121] xl:leading-7">
                         {stripHtml(card.description)}
                       </p>
                     </div>

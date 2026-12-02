@@ -126,10 +126,7 @@ export const RelatedPostsSection: React.FC<RelatedPostsSectionProps> = ({
       <Container>
         {/* Header Row */}
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <h2
-            className="font-serif text-[2.5rem] font-normal text-[#D31E2D] sm:text-[3.375rem] xl:text-[4.5rem]"
-            style={{ fontFamily: "'DM Serif Text', serif" }}
-          >
+          <h2 className="font-serif text-section font-normal text-[#D31E2D] max-xl:text-[2rem]! max-xl:leading-[2.5rem]!">
             {defaultTitle}
           </h2>
 

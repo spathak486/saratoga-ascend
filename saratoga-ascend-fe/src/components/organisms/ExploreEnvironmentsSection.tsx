@@ -65,7 +65,7 @@ export function ExploreEnvironmentsSection({
           )}
 
           {desc && (
-            <p className="mt-5 max-w-[80.625rem] font-sans text-body-lg font-normal text-black">
+            <p className="mt-3 max-w-[80.625rem] font-sans text-[1.5rem] font-normal leading-[2.5rem] text-black max-xl:text-base max-xl:leading-[1.375rem]">
               {desc}
             </p>
           )}
@@ -106,7 +106,7 @@ export function ExploreEnvironmentsSection({
                       level={3}
                       size="subtitle"
                       tone="inherit"
-                      className="min-w-0 font-normal text-black"
+                      className="min-w-0 font-normal text-black xl:text-[2.375rem]! xl:leading-[normal]!"
                     >
                       <span dangerouslySetInnerHTML={{ __html: cleanHeadingHtml(card.title) }} />
                     </Heading>
@@ -114,7 +114,7 @@ export function ExploreEnvironmentsSection({
                 </div>
 
                 {card.description && (
-                  <p className="mt-[1.625rem] max-w-[43.75rem] pl-[calc(1.2895rem+1.75rem)] font-sans text-card-copy font-normal text-black">
+                  <p className="mt-[1.625rem] max-w-[43.75rem] pl-[calc(1.2895rem+1.75rem)] font-sans text-card-copy font-normal text-black max-xl:text-base! max-xl:leading-[1.375rem]! xl:leading-[2.5rem]!">
                     {stripHtml(card.description)}
                   </p>
                 )}

@@ -28,7 +28,7 @@ function normalizeImageSrc(url?: string | null): string {
 
 /**
  * Figma 2310:5618 / gradient 2310:5619 / photo 2310:5626 (About Us).
- * Band 1920×852. White gap above + below section: 80px.
+ * Band 1920×852. White gap above + below the band: 80px (xl:my-20).
  * Gradient (40130): equal 70px top + bottom inset within the band (713px tall).
  * Title 160px from band top. Gap image→copy 74px. CMS props unchanged.
  */
@@ -45,7 +45,7 @@ export const SupportingMissionSection: React.FC<SupportingMissionSectionProps> =
   return (
     <section
       aria-label="Supporting the Missions"
-      className="relative isolate w-full overflow-hidden bg-white"
+      className="relative isolate w-full overflow-hidden bg-white xl:my-20"
     >
       <div className="relative w-full xl:min-h-[clamp(32rem,44.375vw,53.25rem)]">
         {/*
@@ -59,9 +59,11 @@ export const SupportingMissionSection: React.FC<SupportingMissionSectionProps> =
 
         {/*
           Content column = gutter + 1680 (max-w-home + px-page).
-          689 + 74 + 917 = 1680 at the 1920 artboard.
+          120px side inset, then 689 + 74 + 917 = 1680 at the 1920 artboard.
+          Use the px-page class directly. lg:px-page is not a generated utility,
+          so the old sm:px-10 left the photo 40px from the edge.
         */}
-        <div className="relative z-10 mx-auto flex w-full max-w-home flex-col items-center gap-8 px-6 py-5 sm:px-10 lg:px-page xl:min-h-[clamp(32rem,44.375vw,53.25rem)] xl:flex-row xl:items-stretch xl:gap-[4.625rem] xl:py-0">
+        <div className="relative z-10 mx-auto flex w-full max-w-home flex-col items-center gap-8 px-page py-5 xl:min-h-[clamp(32rem,44.375vw,53.25rem)] xl:flex-row xl:items-stretch xl:gap-[4.625rem] xl:py-0">
           {/* Frame 2147226432 — 689×852 photo, 24px radius; full band height on desktop */}
           <div className="relative aspect-[4/5] sm:aspect-[689/852] w-full max-w-[28rem] sm:max-w-[34rem] xl:max-w-[43.0625rem] shrink-0 overflow-hidden rounded-[1.5rem] select-none shadow-md xl:shadow-none xl:aspect-auto xl:h-auto xl:min-h-[clamp(32rem,44.375vw,53.25rem)] xl:w-[clamp(18rem,35.885vw,43.0625rem)]">
             <GlobalImage
@@ -96,7 +98,7 @@ export const SupportingMissionSection: React.FC<SupportingMissionSectionProps> =
           {description ? (
             description.includes('<') ? (
               <div
-                className="mt-10 font-sans text-section-lead font-normal tracking-normal text-white max-xl:text-base max-xl:leading-[1.375rem] [&_p]:mb-[1.875rem] [&_p]:max-xl:text-base [&_p]:max-xl:leading-[1.375rem] [&_p:last-child]:mb-0"
+                className="mt-10 font-sans text-[1.875rem] font-normal leading-[2.5rem] tracking-normal text-white max-xl:text-base max-xl:leading-[1.375rem] [&_p]:mb-[1.875rem] [&_p]:max-xl:text-base [&_p]:max-xl:leading-[1.375rem] [&_p]:xl:text-[1.875rem] [&_p]:xl:leading-[2.5rem] [&_p:last-child]:mb-0"
                 dangerouslySetInnerHTML={{ __html: description }}
               />
             ) : (
@@ -108,7 +110,7 @@ export const SupportingMissionSection: React.FC<SupportingMissionSectionProps> =
                   .map((para, idx) => (
                     <p
                       key={idx}
-                      className="font-sans text-section-lead font-normal tracking-normal text-white max-xl:text-base max-xl:leading-[1.375rem]"
+                      className="font-sans text-[1.875rem] font-normal leading-[2.5rem] tracking-normal text-white max-xl:text-base max-xl:leading-[1.375rem]"
                     >
                       {para}
                     </p>

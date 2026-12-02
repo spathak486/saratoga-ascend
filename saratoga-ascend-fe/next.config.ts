@@ -11,6 +11,7 @@ const nextConfig: NextConfig = {
       { source: '/terms', destination: '/terms-of-service', permanent: true },
       { source: '/privacy', destination: '/privacy-policy', permanent: true },
       { source: '/blog', destination: '/blogs', permanent: true },
+      { source: '/careers', destination: '/careers/search-jobs', permanent: false },
     ];
   },
   images: {

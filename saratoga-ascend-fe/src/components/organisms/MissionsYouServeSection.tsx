@@ -224,7 +224,7 @@ export function MissionsYouServeSection({
                   as="p"
                   size="lead"
                   tone="inherit"
-                  className="mt-3 max-w-[40.25rem] font-normal text-black leading-[2.5rem]! max-xl:text-base! max-xl:leading-[1.25rem]!"
+                  className="mt-3 max-w-[40.25rem] font-normal text-black leading-[2.5rem]! max-xl:text-base! max-xl:leading-[1.375rem]!"
                 >
                   {stripHtml(description)}
                 </Text>

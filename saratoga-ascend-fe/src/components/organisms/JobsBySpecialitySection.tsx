@@ -258,12 +258,12 @@ export const JobsBySpecialitySection: React.FC<JobsBySpecialitySectionProps> = (
         {(displayTitle || displayDescription) && (
           <div className="flex w-full flex-col gap-[0.75rem] items-start justify-center">
             {displayTitle && (
-              <h2 className="font-serif text-[2rem] leading-[2.5rem] lg:text-[4.5rem] lg:leading-[1.2] font-normal text-[#D31E2D]">
+              <h2 className="font-serif text-[2rem] leading-[2.5rem] font-normal text-[#D31E2D] xl:text-[4.5rem] xl:leading-[1.2]">
                 {stripHtml(displayTitle)}
               </h2>
             )}
             {displayDescription && (
-              <p className="max-w-[93.75rem] font-sans text-base leading-[1.375rem] lg:text-[1.875rem] lg:leading-[1.3334] font-normal text-[#0A0A0A]">
+              <p className="max-w-[93.75rem] font-sans text-base font-normal leading-[1.375rem] text-[#0A0A0A] xl:text-[1.875rem] xl:leading-[1.3334]">
                 {stripHtml(displayDescription)}
               </p>
             )}
@@ -301,7 +301,7 @@ export const JobsBySpecialitySection: React.FC<JobsBySpecialitySectionProps> = (
               >
                 {/* Frame 768: Title + Role Subtitle */}
                 <div className="flex flex-col gap-3 sm:gap-4 lg:gap-[1.875rem]">
-                  <h3 className="font-serif text-[clamp(2.25rem,1.8rem+3vw,5.625rem)] font-normal text-[#FFFEFE] break-words">
+                  <h3 className="font-serif text-[clamp(2.25rem,1.8rem+3vw,5.625rem)] font-normal text-[#FFFEFE] break-words max-xl:text-[2rem]! max-xl:leading-[2.5rem]!">
                     {currentSlide.name}
                   </h3>
                   {currentSlide.roleTitle && (
@@ -312,7 +312,7 @@ export const JobsBySpecialitySection: React.FC<JobsBySpecialitySectionProps> = (
                 </div>
 
                 {currentSlide.description && (
-                  <p className="font-sans text-[clamp(1rem,0.9rem+0.4vw,1.75rem)] font-normal text-white">
+                  <p className="font-sans text-[clamp(1rem,0.9rem+0.4vw,1.75rem)] font-normal text-white max-xl:text-base! max-xl:leading-[1.375rem]!">
                     {currentSlide.description}
                   </p>
                 )}

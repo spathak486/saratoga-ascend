@@ -68,7 +68,7 @@ export function ProcurementAccessSection({
   }
 
   return (
-    <section className="relative w-full max-w-[120rem] mx-auto py-5 xl:py-20 px-4 sm:px-6 md:px-8 xl:px-12 2xl:px-[7.5rem] overflow-hidden">
+    <section className="relative w-full max-w-[120rem] mx-auto py-5 xl:pt-28 xl:pb-20 px-4 sm:px-6 md:px-8 xl:px-12 2xl:px-[7.5rem] overflow-hidden">
       {/* Outer Banner Card: Figma Group 2085665798 & Rectangle 40171 (1680px x 654px, bg #F1F8FF, border-radius 50px) */}
       <div className="box-border relative w-full max-w-[105rem] mx-auto min-h-[30rem] xl:min-h-[37.5rem] 2xl:min-h-[40.875rem] bg-[#F1F8FF] rounded-[2rem] sm:rounded-[2.5rem] 2xl:rounded-[3.125rem] overflow-hidden p-6 sm:p-10 md:p-12 xl:p-14 2xl:py-[3.75rem] 2xl:px-[4.625rem] flex flex-col justify-center items-center">
         
@@ -114,7 +114,7 @@ export function ProcurementAccessSection({
           {/* CKEditor Description HTML: supports multiple paragraphs with Figma spacing */}
           {cleanDesc ? (
             <div
-              className="font-sans font-normal text-[1rem] sm:text-[1.1875rem] md:text-[1.3125rem] xl:text-[1.375rem] 2xl:text-[1.5rem] text-[#000000] max-w-[95.5rem] [&_p]:mb-6 sm:[&_p]:mb-8 2xl:[&_p]:mb-[2.5rem] last:[&_p]:mb-0 [&_span[style*='color']]:font-semibold"
+              className="max-w-[95.5rem] font-sans text-[1.5rem] font-normal leading-[2.25rem] text-[#000000] max-xl:text-base! max-xl:leading-[1.375rem]! [&_h1]:mb-5 [&_h1]:font-serif [&_h1]:text-section [&_h1]:font-normal [&_h1]:leading-[1.2] [&_h1]:max-xl:text-[2rem]! [&_h1]:max-xl:leading-[2.5rem]! [&_h2]:mb-5 [&_h2]:font-serif [&_h2]:text-section [&_h2]:font-normal [&_h2]:leading-[1.2] [&_h2]:max-xl:text-[2rem]! [&_h2]:max-xl:leading-[2.5rem]! [&_h3]:mb-5 [&_h3]:font-serif [&_h3]:text-section [&_h3]:font-normal [&_h3]:leading-[1.2] [&_h3]:max-xl:text-[2rem]! [&_h3]:max-xl:leading-[2.5rem]! [&_p]:mb-0 [&_p]:text-[1.5rem] [&_p]:leading-[2.25rem] [&_p]:max-xl:text-base! [&_p]:max-xl:leading-[1.375rem]! [&_span[style*='color']]:font-semibold"
               style={{ fontFamily: "'Google Sans Flex', sans-serif" }}
               dangerouslySetInnerHTML={{ __html: cleanDesc }}
             />

@@ -15,8 +15,8 @@ export interface FaqSectionProps {
 }
 
 /**
- * Any Questions? — Figma 2243:3605.
- * Desktop: 680 left / 954 accordion, ~40px column gap, CTA low on the left.
+ * Any Questions? — Figma 2633:9440.
+ * Desktop inset is 80px. Title starts at that edge; accordion and CTA end 80px above the band bottom.
  */
 export const FaqSection: React.FC<FaqSectionProps> = ({
   title,
@@ -32,10 +32,10 @@ export const FaqSection: React.FC<FaqSectionProps> = ({
   return (
     <section
       aria-labelledby="faq-heading"
-      className="w-full bg-brand-surface py-5 xl:py-[7.75rem]"
+      className="w-full bg-brand-surface py-5 xl:py-20"
     >
       <Container size="home" className="max-sm:px-6!">
-        <div className="flex flex-col items-stretch gap-10 xl:flex-row xl:items-stretch xl:gap-10 xl:pt-10">
+        <div className="flex flex-col items-stretch gap-10 xl:flex-row xl:items-stretch xl:gap-10">
           {/* Left — title + support CTA (Figma left 680 / CTA 597) */}
           <div className="flex w-full max-w-[42.5rem] flex-col gap-10 xl:w-[40.476%] xl:max-w-[42.5rem] xl:justify-between xl:gap-16">
             <div className="flex flex-col gap-6 xl:gap-10">

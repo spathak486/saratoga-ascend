@@ -161,7 +161,7 @@ export function WorkforceSupportSection({
                           level={3}
                           size="subtitle"
                           tone="inherit"
-                          className="flex-1 font-normal text-[2.375rem]! text-[#000000] [line-height:normal]"
+                          className="flex-1 font-normal text-[1.25rem]! leading-[1.625rem]! text-[#000000] xl:text-[2.375rem]! xl:leading-[normal]!"
                         >
                           <span dangerouslySetInnerHTML={{ __html: cleanHeadingHtml(card.title) }} />
                         </Heading>
@@ -174,7 +174,7 @@ export function WorkforceSupportSection({
                       </div>
 
                       {/* Description Text */}
-                      <Text size="lead" tone="inherit" className="mb-5 line-clamp-4 min-w-0 break-words font-normal text-[#000000]">
+                      <Text size="lead" tone="inherit" className="mb-5 line-clamp-4 min-w-0 break-words font-normal text-[#000000] max-xl:text-base max-xl:leading-[1.375rem]">
                         {stripHtml(card.description)}
                       </Text>
                     </div>
@@ -213,7 +213,7 @@ export function WorkforceSupportSection({
                           level={3}
                           size="subtitle"
                           tone="inherit"
-                          className="flex-1 font-normal text-[2.375rem]! text-[#000000] [line-height:normal]"
+                          className="flex-1 font-normal text-[1.25rem]! leading-[1.625rem]! text-[#000000] xl:text-[2.375rem]! xl:leading-[normal]!"
                         >
                           <span dangerouslySetInnerHTML={{ __html: cleanHeadingHtml(card.title) }} />
                         </Heading>
@@ -226,7 +226,7 @@ export function WorkforceSupportSection({
                       </div>
 
                       {/* Description Text */}
-                      <Text size="lead" tone="inherit" className="line-clamp-4 min-w-0 break-words font-normal text-[#000000]">
+                      <Text size="lead" tone="inherit" className="line-clamp-4 min-w-0 break-words font-normal text-[#000000] max-xl:text-base max-xl:leading-[1.375rem]">
                         {stripHtml(card.description)}
                       </Text>
                     </div>

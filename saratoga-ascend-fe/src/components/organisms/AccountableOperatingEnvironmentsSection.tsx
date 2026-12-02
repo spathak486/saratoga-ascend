@@ -435,11 +435,11 @@ export function AccountableOperatingEnvironmentsSection({
                   }`}
                 >
                   {/* Title: DM Serif Text 32 / Primary-Blue #022E4C */}
-                  <Heading level={3} size="statLabel" tone="inherit" className="mb-3 text-[#022E4C] md:mb-4">
+                  <Heading level={3} size="statLabel" font="sans" tone="inherit" className="mb-3 font-bold text-[#022E4C] md:mb-4 max-xl:text-[1.25rem]! max-xl:leading-[1.625rem]! xl:text-[1.5rem]! xl:leading-7!">
                     <span dangerouslySetInnerHTML={{ __html: cleanHeadingHtml(card.title) }} />
                   </Heading>
 
-                  <Text size="body" tone="inherit" className="line-clamp-4 min-w-0 break-words text-[1.25rem]! leading-[2.1875rem]! text-black">
+                  <Text size="body" tone="inherit" className="line-clamp-4 min-w-0 break-words font-light text-[1.25rem]! leading-7! text-black max-xl:text-base! max-xl:leading-[1.375rem]! xl:font-normal xl:leading-[2.1875rem]!">
                     {stripHtml(card.description)}
                   </Text>
                 </div>

@@ -125,7 +125,7 @@ export function IntegratedCapabilitiesSection({
             <Text
               size="lead"
               tone="inherit"
-              className="mt-[clamp(1.25rem,0.795rem+1.942vw,3.125rem)] max-w-[min(100%,54.5rem)] font-normal text-black leading-[2.5rem]! max-xl:text-base! max-xl:leading-[1.25rem]!"
+              className="mt-3 max-w-[min(100%,54.5rem)] font-normal text-black leading-[2.5rem]! max-xl:text-base! max-xl:leading-[1.375rem]!"
             >
               {stripHtml(description)}
             </Text>
@@ -141,7 +141,7 @@ export function IntegratedCapabilitiesSection({
             <Text
               size="lead"
               tone="inherit"
-              className="mt-[clamp(0.75rem,0.598rem+0.647vw,1.375rem)] max-w-[min(100%,58.3125rem)] font-normal text-black leading-[2.5rem]! max-xl:text-base! max-xl:leading-[1.25rem]!"
+              className="mt-[clamp(0.75rem,0.598rem+0.647vw,1.375rem)] max-w-[min(100%,58.3125rem)] font-normal text-black leading-[2.5rem]! max-xl:text-base! max-xl:leading-[1.375rem]!"
             >
               {stripHtml(subdescription)}
             </Text>

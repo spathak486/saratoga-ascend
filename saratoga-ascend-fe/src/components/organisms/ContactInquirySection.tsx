@@ -27,10 +27,15 @@ export interface ContactInquirySectionProps {
 }
 
 const DETAIL_ICONS: Record<DetailIcon, { src: string; width: number; height: number }> = {
-  location: { src: '/images/contact/location-v2.svg', width: 56, height: 56 },
-  mail: { src: '/images/contact/mail-v2.svg', width: 56, height: 56 },
-  phone: { src: '/images/contact/headphones-v2.svg', width: 56, height: 56 },
+  location: { src: '/images/contact/location-v2.svg', width: 35, height: 35 },
+  mail: { src: '/images/contact/mail-v2.svg', width: 35, height: 35 },
+  phone: { src: '/images/contact/headphones-v2.svg', width: 35, height: 35 },
 };
+
+const DEFAULT_STATEMENT_LABEL = 'DOWNLOAD SMC CAPABILITY STATEMENT';
+
+const statementButtonClass =
+  'inline-flex min-h-[3.75rem] w-full max-w-[70.625rem] cursor-pointer items-center justify-center gap-3 rounded-[0.5rem] bg-cta-gradient px-6 py-3 text-center font-sans text-base font-bold leading-normal text-white shadow-button transition-opacity duration-200 hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-navy xl:h-[3.75rem] xl:py-0 xl:text-2xl xl:leading-[1.5]';
 
 const DEFAULT_DETAILS: ContactDetail[] = [
   {
@@ -53,10 +58,9 @@ const DEFAULT_DETAILS: ContactDetail[] = [
 ];
 
 /**
- * Contact inquiry section (Figma 2448:6844).
- * Layout: 2-column grid.
- * Left: Heading ("Let's Start a <Conversation> About Your Mission."), description, and 3 contact pills.
- * Right: Inquiry Form card + Submit CTA button.
+ * Contact inquiry (Figma 2393:5709).
+ * Left: 90px title, 24px lede, then address, email, and phone as plain rows.
+ * Right: inquiry form. The capability-statement button sits in the 120px gap below.
  */
 export const ContactInquirySection: React.FC<ContactInquirySectionProps> = ({
   titleLead = 'Let’s Start a',
@@ -67,20 +71,20 @@ export const ContactInquirySection: React.FC<ContactInquirySectionProps> = ({
   options,
   submitLabel = 'Submit',
   statementHref,
-  statementLabel,
+  statementLabel = DEFAULT_STATEMENT_LABEL,
 }) => (
   <Section
     aria-labelledby="contact-inquiry-heading"
     tone="surface"
     spacing="none"
     bleed
-    className="bg-white py-5 xl:py-20"
+    className="bg-white py-5 xl:mb-[7.5rem] xl:pt-[9.0625rem] xl:pb-[3.75rem]"
   >
     <Container>
       <div className="grid items-start gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,44rem)] lg:gap-16 xl:gap-24">
-        {/* Left Column: Heading + Description + 3 Contact Pills */}
-        <div className="flex flex-col gap-8 md:gap-10">
-          <div className="flex flex-col gap-5 md:gap-6">
+        {/* Left column: title, lede, then address, email, and phone. */}
+        <div className="flex flex-col gap-8 xl:gap-[3.75rem]">
+          <div className="flex flex-col gap-5">
             <Heading
               id="contact-inquiry-heading"
               level={2}
@@ -95,47 +99,45 @@ export const ContactInquirySection: React.FC<ContactInquirySectionProps> = ({
               {titleClose}
             </Heading>
             {description ? (
-              <p className="max-w-[40.625rem] font-sans text-section-lead font-normal text-ink/90 max-xl:text-base max-xl:leading-[1.375rem]">
+              <p className="max-w-[40.625rem] font-sans text-[1.5rem] font-normal leading-[2.5rem] text-ink/90 max-xl:text-base! max-xl:leading-[1.375rem]!">
                 {stripHtml(description)}
               </p>
             ) : null}
           </div>
 
-          {/* 3 Contact Pills matching Figma node 2448:6844 */}
-          <ul className="flex flex-col gap-5 max-w-[40.625rem]">
+          <ul className="flex max-w-[32.5625rem] flex-col gap-5 xl:gap-10">
             {details.map((detail) => {
               const icon = DETAIL_ICONS[detail.icon];
+              const valueClass =
+                'font-sans text-base font-normal leading-[1.375rem] text-ink xl:text-2xl xl:font-light xl:leading-normal';
               const valueContent = detail.href ? (
                 <a
                   href={detail.href}
-                  className="font-sans text-[1.125rem] font-normal text-ink transition-colors hover:text-brand-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-navy"
+                  className={`${valueClass} rounded-sm transition-colors hover:text-brand-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-navy`}
                 >
                   {detail.value}
                 </a>
               ) : (
-                <span className="font-sans text-[1.125rem] font-normal text-ink">{detail.value}</span>
+                <span className={valueClass}>{detail.value}</span>
               );
 
               return (
-                <li
-                  key={detail.label}
-                  className="flex items-center gap-5 rounded-[0.9688rem] border border-[#E0E0E0] bg-[#E4EBF1]/50 px-6 py-4 shadow-[0_0_15px_rgba(0,0,0,0.09)] transition-transform duration-200 hover:shadow-md"
-                >
-                  <div className="relative flex size-14 shrink-0 items-center justify-center">
+                <li key={detail.label} className="flex flex-col gap-2.5">
+                  <div className="flex items-center gap-[0.8125rem]">
                     <GlobalImage
                       src={icon.src}
-                      alt={detail.label}
+                      alt=""
                       width={icon.width}
                       height={icon.height}
                       unoptimized
-                      className="size-14 shrink-0 object-contain drop-shadow-[0_0_11px_rgba(0,0,0,0.29)]"
-                      containerClassName="size-14 shrink-0 overflow-visible bg-transparent"
+                      className="size-[2.1875rem] shrink-0 object-contain"
+                      containerClassName="size-[2.1875rem] shrink-0 overflow-visible bg-transparent"
                     />
+                    <h3 className="font-serif text-xl font-normal leading-normal text-ink xl:text-[1.75rem]">
+                      {detail.label}
+                    </h3>
                   </div>
-                  <div className="flex flex-col justify-center">
-                    <h3 className="font-serif text-[1.25rem] font-medium text-ink">{detail.label}</h3>
-                    {valueContent}
-                  </div>
+                  {valueContent}
                 </li>
               );
             })}
@@ -148,27 +150,19 @@ export const ContactInquirySection: React.FC<ContactInquirySectionProps> = ({
         </div>
       </div>
 
-      {statementLabel ? (
-        <div className="mt-12 flex justify-center">
-          {statementHref ? (
-            <a
-              href={statementHref}
-              className="inline-flex min-h-[3.75rem] w-full max-w-[44rem] cursor-pointer items-center justify-center gap-3 rounded-[0.5rem] bg-cta-gradient px-6 py-3 text-center font-sans text-[1.125rem] font-bold text-white uppercase shadow-button transition-opacity duration-200 hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-navy"
-            >
-              {statementLabel}
-              <ArrowUpRightIcon className="size-5 shrink-0" />
-            </a>
-          ) : (
-            <button
-              type="button"
-              className="inline-flex min-h-[3.75rem] w-full max-w-[44rem] cursor-pointer items-center justify-center gap-3 rounded-[0.5rem] bg-cta-gradient px-6 py-3 text-center font-sans text-[1.125rem] font-bold text-white uppercase shadow-button transition-opacity duration-200 hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-navy"
-            >
-              {statementLabel}
-              <ArrowUpRightIcon className="size-5 shrink-0" />
-            </button>
-          )}
-        </div>
-      ) : null}
+      <div className="mt-8 flex justify-center xl:absolute xl:inset-x-0 xl:top-full xl:z-10 xl:mt-0 xl:px-page">
+        {statementHref ? (
+          <a href={statementHref} className={statementButtonClass}>
+            {statementLabel}
+            <ArrowUpRightIcon className="size-6 shrink-0" />
+          </a>
+        ) : (
+          <button type="button" className={statementButtonClass}>
+            {statementLabel}
+            <ArrowUpRightIcon className="size-6 shrink-0" />
+          </button>
+        )}
+      </div>
     </Container>
   </Section>
 );

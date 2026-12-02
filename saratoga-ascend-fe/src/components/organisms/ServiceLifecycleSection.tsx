@@ -131,7 +131,7 @@ export function ServiceLifecycleSection({
             as="p"
             size="body"
             tone="inherit"
-            className="mt-5 max-w-[71.3125rem] text-[#212121] xl:mt-6"
+            className="mt-3 max-w-[71.3125rem] text-[1.5rem] leading-[2.5rem] text-[#212121] max-xl:text-base max-xl:leading-[1.375rem]"
             style={{ fontFamily: "'Google Sans Flex', sans-serif" }}
           >
             {stripHtml(description)}
