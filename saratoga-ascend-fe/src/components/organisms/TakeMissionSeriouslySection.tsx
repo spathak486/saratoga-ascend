@@ -311,8 +311,8 @@ export const TakeMissionSeriouslySection: React.FC<TakeMissionSeriouslySectionPr
     >
       <div className="mx-auto flex w-full max-w-home flex-col gap-8 sm:gap-10 xl:gap-[3.75rem]">
         {hasHeading ? (
-          <h2 className="max-w-[87.625rem] font-serif text-section font-normal tracking-normal text-black max-xl:text-[2rem] max-xl:leading-[2.5rem]">
-            {renderTitle()}
+          <h2 className="max-w-[87.625rem] font-serif text-section font-normal tracking-normal text-brand-navy max-xl:text-[2rem] max-xl:leading-[2.5rem] [&_p]:m-0 [&_p]:font-[inherit] [&_p]:leading-[inherit] [&_p]:text-inherit">
+            <span dangerouslySetInnerHTML={{ __html: cleanHeadingHtml(title ?? '') }} />
           </h2>
         ) : null}
 

@@ -290,8 +290,8 @@ export function AccountableOperatingEnvironmentsSection({
         <div className="flex w-full flex-col justify-between gap-8 pb-[5rem] lg:flex-row lg:items-end">
           <div className="max-w-[60rem]">
             {/* Title: DM Serif Text, 72px, line-height: 1.2, #0A0A0A */}
-            <Heading level={2} size="section" tone="inherit" className="font-normal tracking-normal text-ink max-xl:text-[2rem] max-xl:leading-[2.5rem]">
-              {renderTitle()}
+            <Heading level={2} size="section" tone="navy" className="font-normal tracking-normal max-xl:text-[2rem] max-xl:leading-[2.5rem] [&_p]:m-0 [&_p]:font-[inherit] [&_p]:leading-[inherit] [&_p]:text-inherit">
+              <span dangerouslySetInnerHTML={{ __html: cleanHeadingHtml(title ?? 'Built for accountable operating environments') }} />
             </Heading>
           </div>
 

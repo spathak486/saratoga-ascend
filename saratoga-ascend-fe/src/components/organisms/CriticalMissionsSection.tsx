@@ -173,8 +173,8 @@ export function CriticalMissionsSection({
       <div className="px-6 py-5 sm:px-6 lg:px-10 xl:pt-[7.375rem] xl:pb-20 2xl:px-[7.5rem]">
         <div className="mx-auto flex w-full max-w-[105rem] flex-col items-start justify-between gap-8 sm:gap-10 xl:flex-row xl:gap-8 2xl:gap-[3.75rem]">
           <div className="w-full min-w-0 xl:sticky xl:top-[calc(var(--spacing-nav-h)+1.5rem)] xl:max-w-[53.125rem] xl:flex-1 xl:self-start 2xl:max-w-[56.5rem]">
-            <h2 className="font-serif text-section font-normal tracking-tight text-[#000000] max-xl:text-[2rem] max-xl:leading-[2.5rem]">
-              {renderTitle()}
+            <h2 className="font-serif text-section font-normal tracking-tight text-brand-navy max-xl:text-[2rem] max-xl:leading-[2.5rem] [&_p]:m-0 [&_p]:font-[inherit] [&_p]:leading-[inherit] [&_p]:text-inherit">
+              <span dangerouslySetInnerHTML={{ __html: cleanHeadingHtml(title ?? '') }} />
             </h2>
             {description && (
               <p className="mt-3 max-w-[51.25rem] font-sans text-[1.5rem] font-normal leading-[2.5rem] text-[#000000] max-xl:text-base max-xl:leading-[1.375rem]">

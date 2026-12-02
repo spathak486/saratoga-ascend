@@ -16,13 +16,12 @@
       "type": "string"
     },
     "title": {
-      "type": "string",
-      "required": true,
-      "default": "From Workforce Planning to Ongoing Support"
-    },
-    "highlightTitle": {
-      "type": "string",
-      "default": "From Workforce Planning"
+      "type": "customField",
+      "customField": "plugin::ckeditor5.CKEditor",
+      "options": {
+        "preset": "defaultHtml"
+      },
+      "required": true
     },
     "centerImage": {
       "type": "media",

@@ -16,13 +16,12 @@
       "type": "string"
     },
     "title": {
-      "type": "string",
-      "required": true,
-      "default": "Supporting the people behind critical healthcare missions."
-    },
-    "highlightTitle": {
-      "type": "string",
-      "default": "critical healthcare missions."
+      "type": "customField",
+      "customField": "plugin::ckeditor5.CKEditor",
+      "options": {
+        "preset": "defaultHtml"
+      },
+      "required": true
     },
     "description": {
       "type": "text",

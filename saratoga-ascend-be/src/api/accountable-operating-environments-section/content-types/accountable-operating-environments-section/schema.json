@@ -16,13 +16,12 @@
       "type": "string"
     },
     "title": {
-      "type": "string",
-      "required": true,
-      "default": "Built for accountable operating environments"
-    },
-    "highlightTitle": {
-      "type": "string",
-      "default": "operating environments"
+      "type": "customField",
+      "customField": "plugin::ckeditor5.CKEditor",
+      "options": {
+        "preset": "defaultHtml"
+      },
+      "required": true
     },
     "cards": {
       "type": "relation",

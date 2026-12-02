@@ -204,8 +204,8 @@ export function ClearPathSection({
       className="relative mx-auto w-full max-w-home overflow-visible bg-white px-[var(--spacing-gutter)] py-5 xl:py-20"
     >
       <div>
-        <Heading level={2} size="section" tone="inherit" className="max-w-full font-normal text-black max-xl:text-[2rem]! max-xl:leading-[2.5rem]!">
-          {renderTitle(title || 'A Clear Path from Need to Delivery', highlightTitle)}
+        <Heading level={2} size="section" tone="navy" className="max-w-full font-normal max-xl:text-[2rem]! max-xl:leading-[2.5rem]! [&_p]:m-0 [&_p]:font-[inherit] [&_p]:leading-[inherit] [&_p]:text-inherit">
+          <span dangerouslySetInnerHTML={{ __html: cleanHeadingHtml(title || 'A Clear Path from Need to Delivery') }} />
         </Heading>
         {description ? (
           <Text size="lead" tone="inherit" className="mt-3 max-w-[80.625rem] text-black leading-[2.5rem]! max-xl:text-base! max-xl:font-normal! max-xl:leading-[1.375rem]!">

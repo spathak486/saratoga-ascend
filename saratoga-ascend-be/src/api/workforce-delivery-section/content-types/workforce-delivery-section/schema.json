@@ -16,13 +16,12 @@
       "type": "string"
     },
     "title": {
-      "type": "string",
-      "required": true,
-      "default": "Workforce delivery built on accountability."
-    },
-    "highlightTitle": {
-      "type": "string",
-      "default": "Workforce delivery"
+      "type": "customField",
+      "customField": "plugin::ckeditor5.CKEditor",
+      "options": {
+        "preset": "defaultHtml"
+      },
+      "required": true
     },
     "cards": {
       "type": "relation",
