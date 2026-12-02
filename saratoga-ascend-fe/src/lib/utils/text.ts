@@ -39,5 +39,7 @@ export function cleanHeadingHtml(html?: any): string {
   str = str.replace(/^<\s*(p|div|h[1-6])(\s+[^>]*)?>/i, '');
   // Strip closing outer block tag
   str = str.replace(/<\/\s*(p|div|h[1-6])\s*>$/i, '');
+  // Support {{highlighted}} marker syntax alongside CKEditor rich text
+  str = str.replace(/\{\{(.*?)\}\}/g, '<span style="color:#D31E2D;">$1</span>');
   return str.trim();
 }
