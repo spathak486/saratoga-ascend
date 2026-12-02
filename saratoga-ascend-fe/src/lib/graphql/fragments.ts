@@ -805,9 +805,7 @@ export const CONTACT_INQUIRY_REFERENCE_FIELDS = `
     contactInquirySection {
       documentId
       referenceTitle
-      titleLead
-      titleAccent
-      titleClose
+      title
       description
       address
       email
@@ -824,8 +822,7 @@ export const CONTACT_PATHWAYS_REFERENCE_FIELDS = `
     contactPathwaysSection {
       documentId
       referenceTitle
-      titleLead
-      titleClose
+      title
       description
       cards {
         documentId
@@ -849,8 +846,7 @@ export const CONTACT_LEARN_REFERENCE_FIELDS = `
     contactLearnSection {
       documentId
       referenceTitle
-      titleLead
-      titleClose
+      title
       description
       defaultImage { ${IMAGE_FIELDS} }
       cards {

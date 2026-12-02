@@ -1,4 +1,4 @@
-import { stripHtml } from '@/lib/utils/text';
+import { cleanHeadingHtml, stripHtml } from '@/lib/utils/text';
 import React from 'react';
 import { Container, GlobalImage, Heading, Section } from '../atoms';
 import { CaretDownIcon } from '../atoms/icons';
@@ -16,6 +16,7 @@ export interface ContactPathway {
 }
 
 export interface ContactPathwaysSectionProps {
+  title?: string;
   titleLead?: string;
   titleClose?: string;
   description?: string;
@@ -64,6 +65,7 @@ const toneClass: Record<ActionTone, string> = {
  * fallback. The middle card body is the placeholder text in the file.
  */
 export const ContactPathwaysSection: React.FC<ContactPathwaysSectionProps> = ({
+  title,
   titleLead = 'Connect with the right part',
   titleClose = 'of Saratoga Ascend.',
   description = 'Different needs call for different conversations. Use these pathways to reach the information or team most relevant to your objective.',
@@ -82,12 +84,18 @@ export const ContactPathwaysSection: React.FC<ContactPathwaysSectionProps> = ({
           id="contact-pathways-heading"
           level={2}
           size="section"
-          tone="ink"
-          className="max-xl:text-[2rem]! max-xl:leading-[2.5rem]!"
+          tone="navy"
+          className="max-xl:text-[2rem]! max-xl:leading-[2.5rem]! [&_p]:m-0 [&_p]:font-[inherit] [&_p]:leading-[inherit] [&_p]:text-inherit"
         >
-          <span className="text-brand-red">{titleLead}</span>
-          <br />
-          {titleClose}
+          {title ? (
+            <span dangerouslySetInnerHTML={{ __html: cleanHeadingHtml(title) }} />
+          ) : (
+            <>
+              <span className="text-brand-red">{titleLead}</span>
+              <br />
+              {titleClose}
+            </>
+          )}
         </Heading>
         {description ? (
           <p className="font-sans text-section-lead font-normal text-ink max-xl:text-base! max-xl:leading-[1.375rem]!">{stripHtml(description)}</p>
