@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import { cleanHeadingHtml } from '@/lib/utils/text';
 import { GlobalImage, Heading, Section } from '../atoms';
 import { GeneralLink } from '../atoms/GeneralLink';
 import { ArrowUpRightIcon } from '../atoms/icons';
@@ -150,9 +151,9 @@ export const MissionSection: React.FC<MissionSectionProps> = ({
               level={2}
               size="section"
               tone="ink"
-              className="max-xl:text-[2rem] max-xl:leading-[2.5rem]"
+              className="max-xl:text-[2rem] max-xl:leading-[2.5rem] [&_p]:m-0 [&_p]:font-[inherit] [&_p]:leading-[inherit] [&_p]:text-inherit"
             >
-              {titleWithAccent(title)}
+              <span dangerouslySetInnerHTML={{ __html: cleanHeadingHtml(title) }} />
             </Heading>
           ) : null}
 

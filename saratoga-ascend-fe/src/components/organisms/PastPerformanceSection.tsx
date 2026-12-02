@@ -1,6 +1,6 @@
 'use client';
 
-import { stripHtml } from '@/lib/utils/text';
+import { cleanHeadingHtml, stripHtml } from '@/lib/utils/text';
 import React, { useEffect, useState } from 'react';
 import { Heading, Section, Text } from '../atoms';
 import {
@@ -122,9 +122,9 @@ export const PastPerformanceSection: React.FC<PastPerformanceSectionProps> = ({
                 level={2}
                 size="section"
                 tone="inherit"
-                className="text-brand-cta-from max-xl:text-[2rem] max-xl:leading-[2.5rem]"
+                className="text-brand-cta-from max-xl:text-[2rem] max-xl:leading-[2.5rem] [&_p]:m-0 [&_p]:font-[inherit] [&_p]:leading-[inherit] [&_p]:text-inherit"
               >
-                {stripHtml(heading)}
+                <span dangerouslySetInnerHTML={{ __html: cleanHeadingHtml(heading) }} />
               </Heading>
             )}
             {subheading && (

@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { cleanHeadingHtml } from '@/lib/utils/text';
 import { Container, Heading, Text } from '../atoms';
 import { ClientLogoCard } from '../molecules/ClientLogoCard';
 import type { StrapiImage } from '@/lib/schemas';
@@ -149,9 +150,9 @@ export const ClientLogosSection: React.FC<ClientLogosectionProps> = ({
                   level={2}
                   size="section"
                   tone="inherit"
-                  className="text-brand-cta-from max-xl:text-[2rem] max-xl:leading-[2.5rem]"
+                  className="text-brand-cta-from max-xl:text-[2rem] max-xl:leading-[2.5rem] [&_p]:m-0 [&_p]:font-[inherit] [&_p]:leading-[inherit] [&_p]:text-inherit"
                 >
-                  {heading}
+                  <span dangerouslySetInnerHTML={{ __html: cleanHeadingHtml(heading) }} />
                 </Heading>
               ) : null}
               {lede ? (

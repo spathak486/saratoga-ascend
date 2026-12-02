@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import { cleanHeadingHtml, stripHtml } from '@/lib/utils/text';
 import { Container, GlobalImage, Text } from '../atoms';
 import {
   AchievementGlassCard,
@@ -310,7 +311,7 @@ export const OurAchievementsSection: React.FC<OurAchievementsSectionProps> = ({
       className="relative isolate xl:mb-10"
     >
       <h2 id="our-achievements-heading" className="sr-only">
-        {headingText}
+        {stripHtml(headingText)}
       </h2>
 
       <div className="relative hidden w-full xl:flex xl:justify-center">
@@ -324,10 +325,9 @@ export const OurAchievementsSection: React.FC<OurAchievementsSectionProps> = ({
         >
           <p
             aria-hidden="true"
-            className="absolute top-[8.22%] left-1/2 -translate-x-1/2 font-serif text-section whitespace-nowrap text-white"
-          >
-            {headingText}
-          </p>
+            className="absolute top-[8.22%] left-1/2 -translate-x-1/2 font-serif text-section whitespace-nowrap text-white [&_p]:m-0 [&_p]:font-[inherit] [&_p]:leading-[inherit] [&_p]:text-inherit"
+            dangerouslySetInnerHTML={{ __html: cleanHeadingHtml(headingText) }}
+          />
 
         <div className="absolute top-[23.43%] left-[6.406%] w-[87.656%] overflow-visible">
           <AwardsTrack
@@ -384,10 +384,9 @@ export const OurAchievementsSection: React.FC<OurAchievementsSectionProps> = ({
           <div className="flex flex-col gap-3">
             <p
               aria-hidden="true"
-              className="font-serif text-[2rem] leading-[2.5rem] text-white"
-            >
-              {headingText}
-            </p>
+              className="font-serif text-[2rem] leading-[2.5rem] text-white [&_p]:m-0 [&_p]:font-[inherit] [&_p]:leading-[inherit] [&_p]:text-inherit"
+              dangerouslySetInnerHTML={{ __html: cleanHeadingHtml(headingText) }}
+            />
             <Text as="p" size="body" tone="inherit" className="text-base leading-5 text-[#ebebeb] max-xl:leading-[1.375rem]">
               {INTRO_COPY}
             </Text>
