@@ -1249,13 +1249,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 level={1}
                 size="hero"
                 tone="inherit"
-                className="min-w-0 max-w-full tracking-normal max-xl:text-[2rem]! max-xl:leading-[2.5rem]!"
+                className="min-w-0 max-w-full tracking-normal max-xl:text-[2rem]! max-xl:leading-[2.5rem]! [&_p]:m-0 [&_p]:font-[inherit] [&_p]:leading-[inherit] [&_p]:text-inherit"
                 style={headingStyle}
               >
-                <span className="block text-ink">{heading.line1}</span>
-                {heading.line2 ? (
-                  <span className="block text-brand-cta-from">{heading.line2}</span>
-                ) : null}
+                <span dangerouslySetInnerHTML={{ __html: cleanHeadingHtml(title ?? '') }} />
               </Heading>
             ) : null}
 
