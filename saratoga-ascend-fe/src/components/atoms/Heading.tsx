@@ -65,7 +65,7 @@ export const Heading: React.FC<HeadingProps> = ({
   level = 2,
   size,
   font = 'serif',
-  tone = 'ink',
+  tone = 'navy',
   children,
   className = '',
   ...props
