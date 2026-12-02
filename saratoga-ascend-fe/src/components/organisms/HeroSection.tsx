@@ -1,6 +1,6 @@
 import React, { Suspense } from 'react';
 import Link from 'next/link';
-import { Container, Heading, Section, Text } from '../atoms';
+import { Container, GlobalImage, Heading, Section, Text } from '../atoms';
 import { GeneralLink } from '../atoms/GeneralLink';
 import { CtaButton } from '../molecules/CtaButton';
 import { JobSearchHero } from './JobSearchHero';
@@ -143,20 +143,26 @@ export interface HeroSectionProps {
    * (homebanner markup, 1920×723 band below sticky nav, top/bottom insets via
    * aboutCopyStyle, no contact wash). `who-we-serve` is Figma 2:1015.
    */
-  layout?: 'contact' | 'about' | 'who-we-serve' | 'solutions';
+  layout?: 'contact' | 'about' | 'who-we-serve' | 'solutions' | 'federal';
   /** CMS page title for the Who We Serve breadcrumb. */
   breadcrumbLabel?: string;
 }
 
 /**
  * Homepage hero copy (Figma 1899:2103, 1920×900).
- * Vertical centering is handled by the hero flex container; keep equal
- * top/bottom padding so space above and below the text block stays balanced.
+ * Title is DM Serif 90 / 1.15 (`size="hero"`). Lede is Google Sans Flex
+ * Medium 24 / 1.6 (`size="lead"`). Title starts 340px from the page top;
+ * the 60px utility band sits above this hero, so the copy inset is 280px.
+ * The lede starts 47px below the two-line title (see `ledeStyle`).
  */
 const copyStyle: React.CSSProperties = {
   paddingTop: 'clamp(1.5rem, 2.5vw, 2.5rem)',
   paddingBottom: 'clamp(1.5rem, 2.5vw, 2.5rem)',
 };
+
+/** Desktop homepage only. Mobile keeps `copyStyle` until its frame is supplied. */
+const homeCopyClassName =
+  'min-[90rem]:pt-[clamp(2.5rem,14.5833vw,17.5rem)] min-[90rem]:pb-[clamp(1.5rem,10vw,12rem)]';
 
 /**
  * About banner copy (Figma 2310:5554 band inside 2310:5553).
@@ -366,12 +372,14 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 <source src={resolvedVideoSrc} type={mediaMime || 'video/mp4'} />
               </video>
             ) : helixSrc ? (
-              <img
+              <GlobalImage
                 src={helixSrc}
                 alt={photoAlt}
-                className="absolute inset-0 size-full object-contain object-right"
-                decoding="async"
-                fetchPriority="high"
+                fill
+                priority
+                sizes="100vw"
+                className="object-contain object-right"
+                containerClassName="absolute inset-0 bg-transparent"
               />
             ) : null}
           </div>
@@ -387,7 +395,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 level={1}
                 size="hero"
                 tone="ink"
-                className="max-w-[min(100%,64.5625rem)] tracking-normal"
+                className="max-w-[min(100%,64.5625rem)] tracking-normal max-xl:text-[2rem]! max-xl:leading-[2.5rem]!"
               >
                 {titleWithAccent(title ?? '', stripHtml(subTitle))}
               </Heading>
@@ -396,7 +404,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               <Text
                 size="lead"
                 tone="navy"
-                className="max-w-[min(100%,48.6875rem)] font-medium tracking-normal"
+                className="max-w-[min(100%,48.6875rem)] font-medium tracking-normal max-xl:text-base! max-xl:font-normal! max-xl:leading-[1.375rem]!"
               >
                 {lede}
               </Text>
@@ -463,12 +471,14 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 <source src={resolvedVideoSrc} type={mediaMime || 'video/mp4'} />
               </video>
             ) : helixSrc ? (
-              <img
+              <GlobalImage
                 src={helixSrc}
                 alt={photoAlt}
-                className="absolute inset-0 size-full object-cover object-right"
-                decoding="async"
-                fetchPriority="high"
+                fill
+                priority
+                sizes="100vw"
+                className="object-cover object-right"
+                containerClassName="absolute inset-0 bg-transparent"
               />
             ) : null}
             <div
@@ -477,14 +487,14 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             />
           </div>
 
-          <Container className="relative z-10 flex min-w-0 flex-col items-start py-8 sm:py-10 xl:py-[clamp(2.5rem,4.167vw,5rem)]">
+          <Container className="relative z-10 flex min-w-0 flex-col items-start py-5 xl:py-20">
             {serveTitle ? (
               <Heading
                 id="who-we-serve-hero-heading"
                 level={1}
                 size="hero"
                 tone="ink"
-                className="max-w-[min(100%,64.5625rem)] min-w-0 font-normal tracking-normal break-words"
+                className="max-w-[min(100%,64.5625rem)] min-w-0 font-normal tracking-normal break-words max-xl:text-[2rem] max-xl:leading-[2.5rem]"
               >
                 {titleWithAccent(title ?? '', accent)}
               </Heading>
@@ -493,7 +503,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               <Text
                 size="lead"
                 tone="navy"
-                className="mt-[clamp(1.25rem,2.005vw,2.40625rem)] max-w-[min(100%,48.6875rem)] min-w-0 font-medium tracking-normal break-words"
+                className="mt-5 max-w-[min(100%,48.6875rem)] min-w-0 font-medium tracking-normal break-words max-xl:text-base max-xl:font-normal max-xl:leading-[1.375rem] xl:mt-10"
               >
                 {lede}
               </Text>
@@ -587,25 +597,36 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               <source src={resolvedVideoSrc} type={mediaMime || 'video/mp4'} />
             </video>
           ) : (
-            <img
+            <GlobalImage
               src={bannerImgSrc}
               alt={mediaAlt || ''}
-              className="h-52 w-full object-cover object-right sm:h-64 md:h-80 xl:absolute xl:inset-0 xl:h-full xl:object-center"
+              fill
+              priority
+              sizes="100vw"
+              className="object-cover object-right xl:object-center"
+              containerClassName="h-52 w-full bg-transparent sm:h-64 md:h-80 xl:absolute xl:inset-0 xl:h-full"
             />
           )}
 
-          <div className="relative z-10 px-page py-12 max-sm:px-6! max-xl:py-10! xl:w-full xl:py-[clamp(3rem,5.46875vw,6.5625rem)]">
+          <div className="relative z-10 px-page py-5 max-sm:px-6! xl:w-full xl:py-[clamp(3rem,5.46875vw,6.5625rem)]">
             <div className="flex w-full max-w-[58.1875rem] flex-col">
-              <h2
+              <Heading
                 id="workforce-cta-heading"
-                className="font-serif text-[clamp(2.25rem,3.75vw,4.5rem)] font-normal leading-[1.15] tracking-tight text-black xl:leading-[1.375]"
+                level={2}
+                size="section"
+                tone="inherit"
+                className="tracking-tight text-black max-xl:text-[2rem] max-xl:leading-[2.5rem]"
               >
                 {renderCtaTitle()}
-              </h2>
+              </Heading>
 
-              <p className="mt-4 max-w-[58.1875rem] font-sans text-[clamp(1.125rem,1.25vw,1.5rem)] font-normal leading-[1.5] text-black xl:mt-3 xl:leading-[1.6667]">
+              <Text
+                size="lead"
+                tone="inherit"
+                className="mt-5 max-w-[58.1875rem] font-normal leading-[2.5rem] text-black max-xl:text-base max-xl:leading-[1.375rem] xl:mt-[1.875rem]"
+              >
                 {rawDesc}
-              </p>
+              </Text>
 
               <div className="mt-6 flex flex-col items-stretch gap-4 sm:flex-row sm:flex-wrap sm:items-center xl:mt-[clamp(1.5rem,2.083vw,2.5rem)] xl:gap-[clamp(1rem,1.5625vw,1.875rem)]">
                 <GeneralLink
@@ -672,10 +693,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         <section
           aria-labelledby={title ? 'service-hero-heading' : undefined}
           aria-label={title ? undefined : 'Healthcare workforce solutions'}
-          className={`relative flex w-full flex-col overflow-hidden bg-[#eaf4fb] px-page pb-12 max-xl:min-h-[28rem] max-sm:px-6! sm:pb-16 lg:pb-20 xl:min-h-[clamp(36rem,44.427vw,53.3125rem)] xl:pb-[clamp(4.5rem,6.5625vw,7.875rem)] ${
-            crumbLabel
-              ? 'pt-8 md:pt-10 xl:pt-[clamp(4.5rem,6.5625vw,7.875rem)]'
-              : 'pt-28 md:pt-32 xl:pt-[clamp(4.5rem,6.5625vw,7.875rem)]'
+          className={`relative flex w-full flex-col overflow-hidden bg-[#eaf4fb] px-page py-5 max-xl:min-h-[28rem] max-sm:px-6! xl:min-h-[clamp(36rem,44.427vw,53.3125rem)] ${
+            layout === 'federal' ? 'xl:pt-20 xl:pb-[11.75rem]' : 'xl:pt-[7.875rem] xl:pb-20'
           }`}
         >
           <div
@@ -687,20 +706,20 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             aria-label={mediaAlt || undefined}
             aria-hidden={mediaAlt ? undefined : true}
           />
-          <div className="relative z-10 mx-auto flex w-full min-w-0 max-w-[105rem] flex-col items-start gap-6 md:gap-8 xl:gap-10">
+          <div className="relative z-10 mx-auto flex w-full min-w-0 max-w-[105rem] flex-col items-start gap-5 xl:gap-10">
             {title ? (
               <Heading
                 id="service-hero-heading"
                 level={1}
                 size="hero"
                 tone="ink"
-                className="max-w-[min(100%,64.5625rem)] font-normal tracking-normal"
+                className="max-w-[min(100%,64.5625rem)] font-normal tracking-normal max-xl:text-[2rem]! max-xl:leading-[2.5rem]!"
               >
                 {titleWithAccent(title, stripHtml(subTitle))}
               </Heading>
             ) : null}
             {lede || subTitle ? (
-              <p className="max-w-[min(100%,48.6875rem)] min-w-0 font-sans text-body-lg font-medium text-brand-navy">
+              <p className="max-w-[min(100%,48.6875rem)] min-w-0 font-sans text-body-lg font-medium text-brand-navy max-xl:text-base! max-xl:font-normal! max-xl:leading-[1.375rem]!">
                 {lede || stripHtml(subTitle)}
               </p>
             ) : null}
@@ -730,9 +749,38 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       copy; fixed title width + missing min-w-0 caused horizontal overflow in
       the xl row at 125–150%. Media stays clipped to the radius; copy can grow.
     */
+    // Figma 2633:8906 — 14px medium, 16px under the header, 20px before the hero.
+    // get_motion_context returned no tracks for this text node.
+    const crumbLabel =
+      layout === 'solutions'
+        ? breadcrumbLabel || stripHtml(title) || 'Solutions'
+        : undefined;
+
     return (
+      <>
+        {crumbLabel ? (
+          <Container className="pt-[calc(6rem+env(safe-area-inset-top,0px))] pb-5 xl:pt-4">
+            <nav aria-label="Breadcrumb">
+              <p className="font-sans text-sm font-medium leading-normal text-black">
+                <GeneralLink
+                  href="/"
+                  variant="unstyled"
+                  className="rounded-sm hover:text-brand-red focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-navy"
+                >
+                  Home
+                </GeneralLink>
+                <span aria-hidden="true"> / </span>
+                <span aria-current="page">{crumbLabel}</span>
+              </p>
+            </nav>
+          </Container>
+        ) : null}
       <section className="w-full">
-        <div className="mx-auto w-full max-w-home px-page pt-28 pb-[40px] xl:pt-4 xl:pb-10">
+        <div
+          className={`mx-auto w-full max-w-home px-page pb-5 xl:pb-[3.1875rem] ${
+            crumbLabel ? 'pt-0' : 'py-5 xl:pt-0'
+          }`}
+        >
           {/* Figma 1899:2241 Group 262: 1680×868, radius 26px; text frame bottom inset ~30.5px.
               xl min-height is Figma 868px (54.25rem) — do not cap with dvh (that made local shorter). */}
           <div className="relative isolate flex w-full flex-col justify-end rounded-[1.25rem] bg-neutral-900 shadow-lg sm:rounded-[1.625rem] min-h-[min(22rem,70dvh)] md:min-h-[min(32rem,75dvh)] xl:min-h-[54.25rem]">
@@ -747,10 +795,14 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   className="absolute inset-0 size-full object-cover object-center"
                 />
               ) : helixSrc ? (
-                <img
+                <GlobalImage
                   src={helixSrc}
                   alt=""
-                  className="absolute inset-0 size-full object-cover object-center"
+                  fill
+                  priority
+                  sizes="100vw"
+                  className="object-cover object-center"
+                  containerClassName="absolute inset-0"
                 />
               ) : null}
               <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0)_46.5%,#000000_106.95%)]" />
@@ -759,9 +811,14 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             {/* Figma Frame 2147226373: Auto layout, row, align-center, gap 54px (3.375rem), w 1338px (83.625rem), min-h 122.5px */}
             <div className="relative z-10 mx-auto flex w-full min-w-0 max-w-[83.625rem] flex-col gap-5 px-5 pt-5 pb-10 text-white sm:gap-6 md:px-12 xl:flex-row xl:items-center xl:gap-[3.375rem] xl:px-0 xl:pt-8 xl:pb-[1.90625rem]">
               {title ? (
-                <h2 className="min-w-0 break-words font-serif text-[2.25rem] sm:text-[2.75rem] md:text-[3.25rem] xl:text-[3.75rem] font-normal leading-[1.2] xl:leading-[4.5rem] text-white xl:w-[21.75rem] xl:shrink-0">
+                <Heading
+                  level={2}
+                  size="feature"
+                  tone="onDark"
+                  className="min-w-0 break-words xl:w-[21.75rem] xl:shrink-0"
+                >
                   {title}
-                </h2>
+                </Heading>
               ) : null}
               {title && lede ? (
                 <div
@@ -769,15 +826,21 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   aria-hidden="true"
                 />
               ) : null}
+              {/* Figma 1899:2246 — 28px / 38px, the cardCopy step. */}
               {lede ? (
-                <p className="min-w-0 break-words font-sans text-[1.125rem] sm:text-[1.375rem] xl:text-[1.75rem] font-normal leading-[1.4] xl:leading-[2.375rem] text-white xl:max-w-[55.125rem] xl:flex-1">
+                <Text
+                  size="cardCopy"
+                  tone="onDark"
+                  className="min-w-0 break-words xl:max-w-[55.125rem] xl:flex-1"
+                >
                   {lede}
-                </p>
+                </Text>
               ) : null}
             </div>
           </div>
         </div>
       </section>
+      </>
     );
   }
 
@@ -798,7 +861,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-navy';
 
     return (
-      <section className="relative flex w-full justify-center overflow-hidden bg-white px-page py-6 sm:py-8 xl:py-12">
+      <section className="relative flex w-full justify-center overflow-hidden bg-white px-page py-section">
         {/* Figma 563:1383 Frame 2147225834: 1680×654, radius 40, inset ~54. Stack meta under title through tablet. */}
         <div className="relative flex min-h-[20rem] w-full max-w-[105rem] flex-col justify-end overflow-hidden rounded-[1.5rem] p-5 shadow-sm sm:min-h-[26rem] sm:rounded-[2rem] sm:p-8 md:min-h-[34rem] md:p-10 xl:min-h-[40.875rem] xl:rounded-[2.5rem] xl:p-[3.375rem]">
           {/* Background image & Fallback */}
@@ -813,10 +876,14 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               className="absolute inset-0 size-full object-cover object-center"
             />
           ) : (
-            <img
+            <GlobalImage
               src={helixSrc || '/images/healthcare-team.png'}
               alt={mediaAlt || title || 'Blog Banner'}
-              className="absolute inset-0 size-full object-cover object-center"
+              fill
+              priority
+              sizes="100vw"
+              className="object-cover object-center"
+              containerClassName="absolute inset-0"
             />
           )}
 
@@ -834,9 +901,14 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           <div className="relative z-10 flex w-full flex-col justify-between gap-5 sm:gap-6 xl:flex-row xl:items-end xl:gap-8">
             {/* Left: How we support state and local agencies / Title */}
             <div className="max-w-[55.5rem] flex-1">
-              <h1 className="font-serif text-[1.75rem] font-normal leading-[1.2] tracking-tight text-[#000000] sm:text-[2.25rem] md:text-[2.75rem] xl:text-[3.125rem] xl:leading-[4.3125rem]">
+              <Heading
+                level={1}
+                size="section"
+                tone="inherit"
+                className="tracking-tight text-[#000000]"
+              >
                 {title || 'How we support state and local agencies'}
-              </h1>
+              </Heading>
             </div>
 
             {/* Divider (Figma: Rectangle 40129: width: 3px, height: 110px, background: #8C8C8C) */}
@@ -964,10 +1036,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                           className={`flex h-10 w-10 items-center justify-center overflow-hidden rounded-full border border-gray-300 bg-white/70 shadow-sm transition-colors hover:bg-white sm:h-11 sm:w-11 ${shareFocusClass}`}
                         >
                           {iconUrl ? (
-                            <img
+                            <GlobalImage
                               src={normalizeImageSrc(iconUrl)}
                               alt={item.title || item.platform || 'social icon'}
-                              className="w-5 h-5 object-contain"
+                              width={20}
+                              height={20}
+                              className="h-5 w-5 object-contain"
+                              containerClassName="h-5 w-5 bg-transparent"
                             />
                           ) : platform.includes('twitter') || platform.includes('x') ? (
                             <svg className="w-4 h-4 fill-black" viewBox="0 0 24 24">
@@ -1075,29 +1150,59 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
   /* About keeps homebanner CMS title/lede/CTA; only band height/centering differs. */
   const isAboutHero = layout === 'about';
+  const isSolutionsHero = layout === 'solutions';
+  const isHomeHero = !layout;
+  // Figma 2633:8906 — 14px medium, 16px under the header, 20px before the hero.
+  // get_motion_context returned no tracks for this text node.
+  const crumbLabel = isSolutionsHero
+    ? breadcrumbLabel || 'Solutions'
+    : undefined;
 
   return (
+    <>
+      {crumbLabel ? (
+        <Container className="bg-white pt-[calc(6rem+env(safe-area-inset-top,0px))] pb-5 xl:pt-4">
+          <nav aria-label="Breadcrumb">
+            <p className="font-sans text-sm font-medium leading-normal text-black">
+              <GeneralLink
+                href="/"
+                variant="unstyled"
+                className="rounded-sm hover:text-brand-red focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-navy"
+              >
+                Home
+              </GeneralLink>
+              <span aria-hidden="true"> / </span>
+              <span aria-current="page">{crumbLabel}</span>
+            </p>
+          </nav>
+        </Container>
+      ) : null}
     <Section
       id="overview"
       aria-labelledby="hero-heading"
       tone="surface"
       spacing="none"
       bleed
-      className={`overflow-hidden ${isAboutHero ? '' : 'min-[90rem]:-mt-nav-h'}`}
+      className={`overflow-hidden ${isAboutHero || isSolutionsHero ? '' : 'min-[90rem]:-mt-nav-h'}`}
     >
       {/*
-        Homepage: underlap nav and vertically center copy.
-        About: sits below the sticky header. Figma 2310:5553 is 899 including
-        nav; the photo band (2310:5554) is 1920×723. aboutCopyStyle pins the
-        164px / 153px insets at 1920. Mobile nav clearance stays on the outer
-        wrapper so it does not eat into the 723 min-height (border-box).
+        Homepage: underlap nav. At 90rem the title inset is 280px (Figma
+        1899:2108 at y=340, below the 60px utility band) and the band is
+        840px (900px frame minus that utility). About sits below the sticky
+        header. Figma 2310:5553 is 899 including nav; the photo band
+        (2310:5554) is 1920×723. aboutCopyStyle pins the 164px / 153px
+        insets at 1920. Mobile nav clearance stays on the outer wrapper.
       */}
-      <div className="max-xl:pt-28">
+      <div className={isSolutionsHero ? '' : 'max-xl:pt-28'}>
         <div
           className={
             isAboutHero
               ? 'relative flex min-h-[clamp(28rem,calc(100vw*723/1920),45.1875rem)] flex-col justify-start max-xl:justify-end max-xl:pb-10'
-              : 'relative flex min-h-hero-min flex-col justify-center max-xl:justify-end max-xl:pb-10 min-[90rem]:pt-nav-h'
+              : isHomeHero
+                ? 'relative flex min-h-hero-min flex-col justify-center max-xl:justify-end max-xl:pb-5 min-[90rem]:min-h-[clamp(32rem,43.75vw,52.5rem)] min-[90rem]:justify-start'
+                : isSolutionsHero
+                  ? 'relative flex min-h-hero-min flex-col justify-center max-xl:justify-end max-xl:pb-10'
+                  : 'relative flex min-h-hero-min flex-col justify-center max-xl:justify-end max-xl:pb-10 min-[90rem]:pt-nav-h'
           }
         >
           <div className="pointer-events-none absolute inset-0" aria-hidden="true">
@@ -1114,14 +1219,14 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 <source src={resolvedVideoSrc} type={mediaMime || 'video/mp4'} />
               </video>
             ) : (
-              <img
+              <GlobalImage
                 src={helixSrc || HERO_BG}
-                alt={mediaAlt || ""}
-                width={1920}
-                height={isAboutHero ? 723 : 900}
-                className="absolute inset-0 size-full object-cover object-right"
-                decoding="async"
-                fetchPriority="high"
+                alt={mediaAlt || ''}
+                fill
+                priority
+                sizes="100vw"
+                className="object-cover object-right"
+                containerClassName="absolute inset-0 bg-transparent"
               />
             )}
           </div>
@@ -1134,8 +1239,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           ) : null}
 
           <Container
-            className="relative z-10 flex w-full min-w-0 flex-col items-start"
-            style={isAboutHero ? aboutCopyStyle : copyStyle}
+            className={`relative z-10 flex w-full min-w-0 flex-col items-start ${isHomeHero ? homeCopyClassName : ''}`}
+            style={isAboutHero ? aboutCopyStyle : isHomeHero ? undefined : copyStyle}
           >
             {heading ? (
               <Heading
@@ -1143,7 +1248,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 level={1}
                 size="hero"
                 tone="inherit"
-                className="min-w-0 max-w-full tracking-normal"
+                className="min-w-0 max-w-full tracking-normal max-xl:text-[2rem]! max-xl:leading-[2.5rem]!"
                 style={headingStyle}
               >
                 <span className="block text-ink">{heading.line1}</span>
@@ -1157,7 +1262,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               <Text
                 size="lead"
                 tone="navy"
-                className="min-w-0 font-medium tracking-normal max-sm:leading-[1.5rem]!"
+                className={`min-w-0 font-medium tracking-normal ${isHomeHero ? 'max-xl:text-[1.5rem]! max-xl:leading-[1.6]!' : 'max-xl:text-base! max-xl:font-normal! max-xl:leading-[1.375rem]!'}`}
                 style={isAboutHero ? aboutLedeStyle : ledeStyle}
               >
                 {lede}
@@ -1202,5 +1307,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         </div>
       </div>
     </Section>
+    </>
   );
 };

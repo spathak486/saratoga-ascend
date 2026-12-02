@@ -1,6 +1,6 @@
 import { stripHtml } from '@/lib/utils/text';
 import React from 'react';
-import { Container, Heading, Section } from '../atoms';
+import { Container, GlobalImage, Heading, Section } from '../atoms';
 
 export interface ContactLearnCard {
   number: string;
@@ -78,21 +78,21 @@ export const ContactLearnSection: React.FC<ContactLearnSectionProps> = ({
     tone="surface"
     spacing="none"
     bleed
-    className="py-[clamp(2.5rem,4.167vw,5rem)]"
+    className="py-5 xl:py-20"
   >
-    <Container className="flex flex-col gap-10">
+    <Container className="flex flex-col gap-10 xl:gap-[3.75rem]">
       <div className="flex max-w-[70.75rem] flex-col gap-3">
         <Heading
           id="contact-learn-heading"
           level={2}
           size="section"
           tone="ink"
-          style={{ lineHeight: 1.2 }}
+          className="max-xl:text-[2rem]! max-xl:leading-[2.5rem]!"
         >
           <span className="text-brand-red">{titleLead}</span> {titleClose}
         </Heading>
         {description ? (
-          <p className="font-sans text-section-lead text-ink">{stripHtml(description)}</p>
+          <p className="font-sans text-section-lead font-normal text-ink max-xl:text-base! max-xl:leading-[1.375rem]!">{stripHtml(description)}</p>
         ) : null}
       </div>
 
@@ -105,24 +105,32 @@ export const ContactLearnSection: React.FC<ContactLearnSectionProps> = ({
               }`}
             >
               <div className={`relative overflow-hidden ${card.featured ? 'aspect-[5/4]' : 'aspect-[4/3]'}`}>
-                <img
+                <GlobalImage
                   src={card.imageSrc || imageSrc}
                   alt={index === 0 ? imageAlt : ''}
-                  className="absolute inset-0 size-full object-cover"
+                  fill
+                  priority={index === 0}
+                  sizes="(max-width: 1280px) 100vw, 34rem"
+                  className="object-cover"
+                  containerClassName="absolute inset-0"
                 />
-                <img
+                <GlobalImage
                   src="/images/contact/learn/wave-fill.svg"
                   alt=""
                   width={489.569}
                   height={32.454}
-                  className="pointer-events-none absolute inset-x-0 bottom-0 h-auto w-full"
+                  unoptimized
+                  className="pointer-events-none h-auto w-full object-fill"
+                  containerClassName="pointer-events-none absolute inset-x-0 bottom-0 h-auto w-full bg-transparent"
                 />
-                <img
+                <GlobalImage
                   src="/images/contact/learn/wave.svg"
                   alt=""
                   width={484.688}
                   height={26.842}
-                  className="pointer-events-none absolute inset-x-0 bottom-0 h-auto w-full"
+                  unoptimized
+                  className="pointer-events-none h-auto w-full object-fill"
+                  containerClassName="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-auto w-full bg-transparent"
                 />
                 <span
                   className={`absolute top-4 right-4 inline-flex items-center justify-center rounded-full bg-brand-red font-sans font-bold tracking-wide text-white ${
@@ -138,7 +146,7 @@ export const ContactLearnSection: React.FC<ContactLearnSectionProps> = ({
                 >
                   {stripHtml(card.title)}
                 </h3>
-                <p className={`line-clamp-4 min-w-0 break-words font-sans text-ink ${card.featured ? 'text-card-copy' : 'text-body'}`}>
+                <p className={`line-clamp-4 min-w-0 break-words font-sans text-ink max-xl:text-base! max-xl:leading-[1.375rem]! ${card.featured ? 'text-card-copy' : 'text-body'}`}>
                   {stripHtml(card.description)}
                 </p>
                 <a

@@ -1,6 +1,7 @@
 import { stripHtml } from '@/lib/utils/text';
 import React from 'react';
 import Link from 'next/link';
+import { GlobalImage } from '../atoms';
 
 export interface FeaturedBlogCardProps {
   title: string;
@@ -26,7 +27,15 @@ export const FeaturedBlogCard: React.FC<FeaturedBlogCardProps> = ({
       {/* Image */}
       <div className="w-full lg:w-[45%] aspect-[16/9] lg:aspect-auto lg:min-h-[25.9375rem] relative shrink-0 rounded-[1.5rem] overflow-hidden bg-gray-100">
         {imageSrc ? (
-          <img src={imageSrc} alt={stripHtml(title)} className="w-full h-full object-cover" />
+          <GlobalImage
+            src={imageSrc}
+            alt={stripHtml(title)}
+            fill
+            priority
+            sizes="(max-width: 1024px) 100vw, 45vw"
+            className="object-cover"
+            containerClassName="size-full"
+          />
         ) : (
           <div className="w-full h-full bg-gray-200" />
         )}

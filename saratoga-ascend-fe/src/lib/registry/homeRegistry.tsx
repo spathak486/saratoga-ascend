@@ -202,7 +202,7 @@ function renderFaqSection(faqsRef: FaqsReference, index: number) {
  */
 export type SectionRenderOptions = {
   /** Page-specific hero composition of the shared banner. */
-  heroLayout?: 'contact' | 'about' | 'who-we-serve' | 'solutions';
+  heroLayout?: 'contact' | 'about' | 'who-we-serve' | 'solutions' | 'federal';
   /** Page or Blog level data to fallback/bind if missing in banner */
   contextData?: {
     pageTitle?: string;

@@ -1,6 +1,7 @@
 'use client';
 
 import { cleanHeadingHtml, stripHtml } from '@/lib/utils/text';
+import { GlobalImage, Heading, Text } from '@/components/atoms';
 
 import React, { useEffect, useRef, useState } from 'react';
 
@@ -85,7 +86,16 @@ function orbitalColumns(cards: WorkflowCardItem[]) {
 
 function StepIcon({ number, tone, iconUrl, title }: { number: string; tone: 'sky' | 'red'; iconUrl?: string | null; title?: string }) {
   if (iconUrl) {
-    return <img src={iconUrl} alt={title || 'Icon'} className="size-full object-contain" />;
+    return (
+      <GlobalImage
+        src={iconUrl}
+        alt={title || 'Icon'}
+        fill
+        sizes="80px"
+        className="object-contain"
+        containerClassName="size-full bg-transparent"
+      />
+    );
   }
 
   const color = tone === 'red' ? '#F01424' : '#2B88D9';
@@ -228,7 +238,7 @@ function OrbitPill({
       >
         {/* Figma: Google Sans Flex Bold 24px; 20px gap to title at 1920 */}
         <span
-          className={`mb-2 block font-sans text-base font-bold leading-7 sm:text-lg xl:mb-3 xl:text-[1.5rem] ${
+          className={`mb-2 block font-sans text-base font-bold sm:text-lg xl:mb-3 xl:text-[1.5rem] ${
             isRed ? 'text-[#F01424]' : 'text-[#2B88D9]'
           }`}
         >
@@ -236,14 +246,14 @@ function OrbitPill({
         </span>
         {/* Figma: Google Sans Flex Bold 28px / 28px */}
         <h3
-          className={`min-w-0 break-words font-sans text-lg font-bold leading-7 sm:text-xl xl:text-[1.75rem] xl:leading-7 ${
+          className={`min-w-0 break-words font-sans text-lg font-bold leading-[1.75rem] sm:text-xl xl:text-[1.75rem] ${
             isRed ? 'text-[#F01424]' : 'text-[#2B88D9]'
           }`}
         >
           <span dangerouslySetInnerHTML={{ __html: cleanHeadingHtml(card.title) }} />
         </h3>
         {/* Figma: Google Sans Flex Regular 20px / 28px, Off Black #212121 */}
-        <p className="mt-1 line-clamp-3 min-w-0 break-words font-sans text-sm font-normal leading-5 text-[#212121] sm:text-base sm:leading-6 xl:mt-2 xl:text-[1.25rem] xl:leading-7">
+        <p className="mt-1 line-clamp-3 min-w-0 break-words font-sans text-sm font-normal leading-7 text-[#212121] sm:text-base xl:mt-2 xl:text-[1.25rem] xl:font-light">
           {stripHtml(card.description)}
         </p>
       </div>
@@ -313,11 +323,11 @@ export function WorkforcePlanningSection({
 
   if (variant === 'accordion') {
     return (
-      <section className="relative mx-auto flex w-full max-w-[120rem] flex-col justify-between overflow-hidden bg-white px-6 pb-12 pt-10 sm:px-8 sm:pb-14 sm:pt-12 lg:min-h-[43.125rem] lg:px-[7.5rem] lg:pb-[5.625rem] lg:pt-[5rem]">
+      <section className="relative mx-auto flex w-full max-w-[120rem] flex-col justify-between overflow-hidden bg-white px-6 py-5 xl:py-20 sm:px-8 lg:min-h-[43.125rem] lg:px-[7.5rem]">
         <div className="w-full">
           {/* Figma: DM Serif Text Regular 72 / 1.2 */}
           <div className="mb-14 max-w-[54.875rem] sm:mb-16 lg:mb-20">
-            <h2 className="font-serif text-section font-normal tracking-normal">
+            <h2 className="font-serif text-section font-normal tracking-normal max-xl:text-[2rem] max-xl:leading-[2.5rem]">
               {renderTitle()}
             </h2>
           </div>
@@ -343,16 +353,16 @@ export function WorkforcePlanningSection({
                       isRed ? 'border-l-brand-red' : 'border-l-[#2B88D9]'
                     }`}
                   >
-                    <h3 className="mb-1.5 font-serif text-xl font-normal text-[#0F172A] uppercase">
+                    <Heading level={3} size="subtitle" tone="inherit" className="mb-1.5 font-normal text-[#0F172A] uppercase">
                       <span
                         dangerouslySetInnerHTML={{
                           __html: cleanHeadingHtml(card.title),
                         }}
                       />
-                    </h3>
-                    <p className="font-sans text-sm font-normal leading-relaxed text-[#475569]">
+                    </Heading>
+                    <Text size="body" tone="inherit" className="text-[#475569]">
                       {stripHtml(card.description)}
-                    </p>
+                    </Text>
                   </div>
                 </div>
               );
@@ -384,14 +394,14 @@ export function WorkforcePlanningSection({
                     </span>
                     {isActive ? (
                       <div className="flex max-w-[24.875rem] flex-col justify-center">
-                        {/* Figma: DM Serif Text Regular 38 / normal, all caps */}
-                        <h3 className="mb-[2.125rem] font-serif text-[clamp(1.5rem,1.2rem+1.2vw,2.375rem)] leading-normal font-normal text-black uppercase">
+                        {/* Figma 2308:5399 — DM Serif Text 38px, line-height normal. */}
+                        <Heading level={3} size="subtitle" tone="inherit" className="mb-[2.125rem] font-normal text-black uppercase text-[2.375rem]! leading-normal!">
                           <span dangerouslySetInnerHTML={{ __html: cleanHeadingHtml(card.title) }} />
-                        </h3>
-                        {/* Figma: Google Sans Flex Medium 24 / 35 */}
-                        <p className="line-clamp-4 min-w-0 break-words font-sans text-[clamp(1rem,0.85rem+0.6vw,1.5rem)] font-medium leading-[1.4583] text-black">
+                        </Heading>
+                        {/* Figma 2308:5400 — Google Sans Flex 24px / 35px. */}
+                        <Text size="body" tone="inherit" className="line-clamp-4 min-w-0 break-words font-medium text-black text-[1.5rem]! leading-[2.1875rem]!">
                           {stripHtml(card.description)}
-                        </p>
+                        </Text>
                       </div>
                     ) : null}
                   </div>
@@ -414,13 +424,13 @@ export function WorkforcePlanningSection({
   return (
     <section
       aria-label={title || highlightTitle || 'From Workforce Planning to Ongoing Support'}
-      className="relative mx-auto w-full max-w-home overflow-x-clip bg-white px-page py-12 max-sm:px-6! xl:py-20"
+      className="relative mx-auto w-full max-w-home overflow-x-clip bg-white px-page py-5 xl:py-20 max-sm:px-6!"
     >
       {/* Title — Figma 72px DM Serif; 80px gap to orbital content */}
       <div className="mb-8 w-full text-center sm:mb-10 xl:mb-20">
-        <h2 className="mx-auto max-w-[90.125rem] font-serif text-section font-normal leading-[1.2]">
+        <Heading level={2} size="section" tone="ink" className="mx-auto max-w-[90.125rem] font-normal max-xl:text-[2rem] max-xl:leading-[2.5rem]">
           {renderTitle()}
-        </h2>
+        </Heading>
       </div>
 
       {/* Figma: ~608px pills + 422px portrait; cards meet the ring via negative column gap */}
@@ -443,10 +453,13 @@ export function WorkforcePlanningSection({
         <div className="relative mx-auto aspect-square w-full max-w-[26.375rem]">
           <OrbitRing />
           <div className="absolute left-1/2 top-1/2 aspect-square w-[78%] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-full border-[0.375rem] border-white shadow-md">
-            <img
+            <GlobalImage
               src={resolvedCenterImage}
               alt={centerImage?.alternativeText || 'Healthcare Team'}
-              className="size-full object-cover object-center"
+              fill
+              sizes="(max-width: 1280px) 26rem, 422px"
+              className="object-cover object-center"
+              containerClassName="size-full"
             />
           </div>
         </div>
@@ -465,10 +478,13 @@ export function WorkforcePlanningSection({
 
       <div className="mx-auto flex w-full min-w-0 max-w-[45rem] flex-col gap-4 sm:gap-5 xl:hidden">
         <div className="mx-auto my-2 size-40 overflow-hidden rounded-full border-4 border-white shadow-md sm:my-3 sm:size-56 md:size-64">
-          <img
+          <GlobalImage
             src={resolvedCenterImage}
             alt={centerImage?.alternativeText || 'Healthcare Team'}
-            className="size-full object-cover object-center"
+            fill
+            sizes="(max-width: 768px) 10rem, 16rem"
+            className="object-cover object-center"
+            containerClassName="size-full"
           />
         </div>
         <div className="grid min-w-0 grid-cols-1 gap-4 sm:gap-5 md:grid-cols-2">

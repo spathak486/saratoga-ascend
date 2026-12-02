@@ -36,7 +36,7 @@ export const MarketWeServeSection: React.FC<MarketWeServeSectionProps> = ({
       aria-labelledby="market-we-serve-heading"
       tone="surface"
       spacing="none"
-      className="mt-0 py-10 max-xl:pt-0"
+      className="mt-0 py-5 xl:mb-10 xl:py-10"
     >
       <div className="flex flex-col gap-10">
         {(title || description) ? (
@@ -46,10 +46,10 @@ export const MarketWeServeSection: React.FC<MarketWeServeSectionProps> = ({
             description={description ?? ''}
             wide
             titleTone="inherit"
-            titleClassName="text-brand-cta-from font-serif font-normal text-[clamp(2.5rem,4.5vw,72px)] leading-[1.2] tracking-[0%] max-sm:text-[32px]!"
+            titleClassName="text-brand-cta-from max-xl:text-[2rem] max-xl:leading-[2.5rem]"
             descriptionSize="sectionLead"
             descriptionStyle={{ color: 'var(--color-ink)' }}
-            descriptionClassName="max-[89.99rem]:text-base max-[89.99rem]:leading-6 mt-3 w-full max-w-none"
+            descriptionClassName="mt-3 w-full max-w-none max-xl:text-base max-xl:leading-[1.375rem]"
             className="gap-3"
           />
         ) : null}

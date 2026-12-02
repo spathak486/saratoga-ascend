@@ -109,13 +109,13 @@ export const AchievementGlassCard: React.FC<AchievementGlassCardProps> = ({
           level={3}
           size="feature"
           tone="onDark"
-          className="absolute top-[24%] left-[7.246%] hidden w-[53.5%] min-w-0 text-white xl:block! xl:line-clamp-2 xl:leading-[1.05]! xl:pb-[0.15em]"
+          className="absolute top-[24%] left-[7.246%] hidden w-[53.5%] min-w-0 text-white xl:block! xl:line-clamp-2"
         >
           {stripHtml(title)}
         </Heading>
 
         {/* Cap at 3 lines + bottom inset so body never spills the plate at 100%. */}
-        <p className="absolute top-[59.25%] bottom-[6.5%] left-[7.246%] hidden w-[53.5%] min-w-0 break-words font-sans text-body-lg font-medium leading-[1.45] text-white xl:line-clamp-3 xl:block">
+        <p className="absolute top-[59.25%] bottom-[6.5%] left-[7.246%] hidden w-[53.5%] min-w-0 break-words font-sans text-body-lg font-medium text-white xl:line-clamp-3 xl:block">
           {cleanBody}
         </p>
       </div>

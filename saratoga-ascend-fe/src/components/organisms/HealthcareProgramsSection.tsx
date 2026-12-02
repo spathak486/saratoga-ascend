@@ -67,8 +67,7 @@ export const HealthcareProgramsSection: React.FC<HealthcareProgramsSectionProps>
       aria-label={title ? undefined : 'Healthcare programs'}
       tone="surface"
       spacing="none"
-      /* Figma 567:1970: ~80px vertical rhythm; keep page gutters on all breakpoints */
-      className="bg-section-wash py-10 sm:py-12 xl:mt-10 xl:py-16"
+      className="bg-section-wash py-5 xl:py-20"
     >
       <div className="flex flex-col gap-8 sm:gap-10">
         {title || description ? (
@@ -78,8 +77,9 @@ export const HealthcareProgramsSection: React.FC<HealthcareProgramsSectionProps>
             description={description ?? ''}
             wide
             titleTone="inherit"
-            titleClassName="text-brand-cta-from max-xl:text-[clamp(1.75rem,1.2rem+2vw,2.5rem)]!"
+            titleClassName="text-brand-cta-from max-xl:text-[2rem]! max-xl:leading-[2.5rem]!"
             descriptionSize="sectionLead"
+            descriptionClassName="max-xl:text-base! max-xl:leading-[1.375rem]!"
             descriptionStyle={{ color: 'var(--color-ink)' }}
             className="gap-3"
           />

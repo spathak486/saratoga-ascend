@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { GeneralLink } from '../atoms';
+import { GeneralLink, GlobalImage, Text } from '../atoms';
 import { stripHtml } from '@/lib/utils/text';
 
 export interface ServiceLifecycleCategory {
@@ -109,30 +109,33 @@ export function ServiceLifecycleSection({
   return (
     <section
       aria-label={`${title || 'Healthcare Workforce Solutions'} ${subtitle || 'Across the Service Lifecycle'}`.trim()}
-      className="relative mx-auto flex w-full max-w-[120rem] flex-col items-center overflow-hidden bg-[#FAFAFA] px-6 py-12 sm:px-8 sm:py-16 xl:px-[7.5rem] xl:py-[6.25rem]"
+      className="relative mx-auto flex w-full max-w-[120rem] flex-col items-center overflow-hidden bg-[#FAFAFA] px-6 py-5 xl:py-20 sm:px-8 xl:px-[7.5rem]"
     >
       <div className="mx-auto mb-8 flex w-full max-w-[71.3125rem] flex-col items-center text-center xl:mb-12">
         <h2
-          className="max-w-[69.3125rem] font-serif text-section font-normal leading-[1.2] tracking-normal text-[#F01424]"
+          className="max-w-[69.3125rem] font-serif text-section font-normal tracking-normal text-[#F01424] max-xl:text-[2rem] max-xl:leading-[2.5rem]"
           style={{ fontFamily: "'DM Serif Text', serif" }}
         >
           {stripHtml(title)}
         </h2>
         {subtitle ? (
           <h3
-            className="mt-1 max-w-[69.3125rem] font-serif text-section font-normal leading-[1.2] tracking-normal text-[#000000]"
+            className="mt-1 max-w-[69.3125rem] font-serif text-section font-normal tracking-normal text-[#000000] max-xl:text-[2rem] max-xl:leading-[2.5rem]"
             style={{ fontFamily: "'DM Serif Text', serif" }}
           >
             {stripHtml(subtitle)}
           </h3>
         ) : null}
         {description ? (
-          <p
-            className="mt-5 max-w-[71.3125rem] font-sans text-[clamp(1rem,0.92rem+0.35vw,1.25rem)] font-normal leading-[1.6] text-[#212121] xl:mt-6 xl:text-[1.25rem] xl:leading-[2rem]"
+          <Text
+            as="p"
+            size="body"
+            tone="inherit"
+            className="mt-3 max-w-[71.3125rem] text-[1.5rem] leading-[2.5rem] text-[#212121] max-xl:text-base max-xl:leading-[1.375rem]"
             style={{ fontFamily: "'Google Sans Flex', sans-serif" }}
           >
             {stripHtml(description)}
-          </p>
+          </Text>
         ) : null}
       </div>
 
@@ -174,14 +177,14 @@ export function ServiceLifecycleSection({
             <div className="flex w-full min-w-0 flex-1 flex-col">
               <div className="mb-6 xl:mb-[clamp(1.25rem,1rem+0.5vw,1.75rem)]">
                 <h3
-                  className="font-serif text-[clamp(1.75rem,1.3rem+1.2vw,2.5rem)] font-normal leading-[1.15] text-[#022542]"
+                  className="font-serif text-[clamp(1.75rem,1.3rem+1.2vw,2.5rem)] font-normal text-[#022542]"
                   style={{ fontFamily: "'DM Serif Text', serif" }}
                 >
                   {stripHtml(active.heading)}
                 </h3>
                 <span className="mt-3 mb-4 block h-[1px] w-[10.9rem] max-w-full bg-[#022542]" aria-hidden="true" />
                 <p
-                  className="max-w-[55.6875rem] font-sans text-[clamp(1rem,0.85rem+0.4vw,1.5rem)] font-normal leading-[1.45] text-[#000000]"
+                  className="max-w-[55.6875rem] font-sans text-[clamp(1rem,0.85rem+0.4vw,1.5rem)] font-normal text-[#000000]"
                   style={{ fontFamily: "'Google Sans Flex', sans-serif" }}
                 >
                   {stripHtml(active.subheading)}
@@ -190,7 +193,7 @@ export function ServiceLifecycleSection({
               <div className="mb-4 flex items-center gap-2 xl:mb-[clamp(0.875rem,0.75rem+0.25vw,1rem)]">
                 <span className="h-[1.4375rem] w-[0.375rem] rounded-[0.375rem] bg-[#006CAF]" />
                 <h4
-                  className="font-sans text-[clamp(1.125rem,0.95rem+0.35vw,1.375rem)] font-semibold leading-[1.3] text-[#000000]"
+                  className="font-sans text-[clamp(1.125rem,0.95rem+0.35vw,1.375rem)] font-semibold text-[#000000]"
                   style={{ fontFamily: "'Google Sans Flex', sans-serif" }}
                 >
                   {stripHtml(active.categoriesLabel) || 'Workforce categories'}
@@ -205,20 +208,20 @@ export function ServiceLifecycleSection({
                   >
                     <div className="flex items-start gap-2.5">
                       <span
-                        className="shrink-0 font-sans text-[clamp(1.125rem,0.95rem+0.35vw,1.375rem)] font-semibold leading-[1.3] text-[#2B88D9]"
+                        className="shrink-0 font-sans text-[clamp(1.125rem,0.95rem+0.35vw,1.375rem)] font-semibold text-[#2B88D9]"
                         style={{ fontFamily: "'Google Sans Flex', sans-serif" }}
                       >
                         {category.number || (index < 9 ? `0${index + 1}` : `${index + 1}`)}
                       </span>
                       <h5
-                        className="font-sans text-[clamp(1.125rem,0.95rem+0.35vw,1.375rem)] font-semibold leading-[1.3] text-[#2B88D9]"
+                        className="font-sans text-[clamp(1.125rem,0.95rem+0.35vw,1.375rem)] font-semibold text-[#2B88D9]"
                         style={{ fontFamily: "'Google Sans Flex', sans-serif" }}
                       >
                         {stripHtml(category.title)}
                       </h5>
                     </div>
                     <p
-                      className="mt-2.5 font-sans text-[clamp(0.875rem,0.78rem+0.3vw,1.25rem)] font-normal leading-[1.35] text-[#000000]"
+                      className="mt-2.5 font-sans text-[clamp(0.875rem,0.78rem+0.3vw,1.25rem)] font-normal text-[#000000]"
                       style={{ fontFamily: "'Google Sans Flex', sans-serif" }}
                     >
                       {stripHtml(category.description)}
@@ -231,10 +234,13 @@ export function ServiceLifecycleSection({
             {/* Right Showcase Card: exact Figma node 2633:9082 (w=670px, h=760px, rounded=20px, border=1px #006CAF) */}
             <div className="relative flex min-h-[28.75rem] w-full min-w-0 flex-1 flex-col justify-end overflow-hidden rounded-[1.25rem] border border-[#006CAF] p-3 sm:min-h-[32.5rem] sm:p-4 xl:sticky xl:top-24 xl:h-[47.5rem] xl:min-h-[47.5rem] xl:w-[min(41.875rem,45%)] xl:max-w-[41.875rem] xl:shrink-0 xl:p-[0.875rem] 2xl:w-[41.875rem]">
               {imageSrc ? (
-                <img
+                <GlobalImage
                   src={imageSrc}
                   alt={active.heading || active.label}
-                  className="absolute inset-0 z-0 h-full w-full object-cover object-center"
+                  fill
+                  sizes="(max-width: 1280px) 100vw, 670px"
+                  className="object-cover object-center"
+                  containerClassName="absolute inset-0 z-0"
                 />
               ) : null}
               {/* Floating Support Areas Badge: exact Figma node 2633:9084 (w=642px, h=222px, rounded=20px, bg white/80, blur 14px) */}
@@ -242,7 +248,7 @@ export function ServiceLifecycleSection({
                 <div className="mb-3.5 flex items-center gap-2 xl:mb-4">
                   <span className="h-[1.4375rem] w-[0.375rem] rounded-[0.375rem] bg-[#006CAF]" />
                   <h4
-                    className="font-sans text-[clamp(1.125rem,0.95rem+0.35vw,1.375rem)] font-semibold leading-[1.3] text-[#000000]"
+                    className="font-sans text-[clamp(1.125rem,0.95rem+0.35vw,1.375rem)] font-semibold text-[#000000]"
                     style={{ fontFamily: "'Google Sans Flex', sans-serif" }}
                   >
                     {stripHtml(active.supportAreasLabel) || 'Support areas'}
@@ -257,7 +263,7 @@ export function ServiceLifecycleSection({
                         </svg>
                       </span>
                       <span
-                        className="font-sans text-[clamp(0.8125rem,0.75rem+0.15vw,0.875rem)] font-normal leading-[1.3] text-[#000000]"
+                        className="font-sans text-[clamp(0.8125rem,0.75rem+0.15vw,0.875rem)] font-normal text-[#000000]"
                         style={{ fontFamily: "'Google Sans Flex', sans-serif" }}
                       >
                         {area}

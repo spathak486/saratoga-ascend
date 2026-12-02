@@ -1,6 +1,6 @@
 import { stripHtml } from '@/lib/utils/text';
 import React from 'react';
-import { Container, Heading, Section } from '../atoms';
+import { Container, GlobalImage, Heading, Section } from '../atoms';
 import { CaretDownIcon } from '../atoms/icons';
 
 type ActionTone = 'sky' | 'red';
@@ -74,23 +74,23 @@ export const ContactPathwaysSection: React.FC<ContactPathwaysSectionProps> = ({
     tone="surface"
     spacing="none"
     bleed
-    className="bg-section-wash py-[clamp(2.5rem,4.167vw,5rem)]"
+    className="bg-section-wash py-5 xl:py-20"
   >
-    <Container className="flex flex-col gap-10">
+    <Container className="flex flex-col gap-10 xl:gap-[3.75rem]">
       <div className="flex max-w-[57.3125rem] flex-col gap-3">
         <Heading
           id="contact-pathways-heading"
           level={2}
           size="section"
           tone="ink"
-          style={{ lineHeight: 1.2 }}
+          className="max-xl:text-[2rem]! max-xl:leading-[2.5rem]!"
         >
           <span className="text-brand-red">{titleLead}</span>
           <br />
           {titleClose}
         </Heading>
         {description ? (
-          <p className="font-sans text-section-lead text-ink">{stripHtml(description)}</p>
+          <p className="font-sans text-section-lead font-normal text-ink max-xl:text-base! max-xl:leading-[1.375rem]!">{stripHtml(description)}</p>
         ) : null}
       </div>
 
@@ -98,20 +98,32 @@ export const ContactPathwaysSection: React.FC<ContactPathwaysSectionProps> = ({
         {pathways.map((pathway) => (
           <li key={pathway.title} className="min-w-0">
             <article className="relative flex h-full min-h-[21.375rem] flex-col overflow-hidden rounded-media border border-slate-line bg-white p-[clamp(1.25rem,1.5vw,1.5625rem)]">
-              <img
+              <GlobalImage
                 src={pathway.swooshSrc}
                 alt=""
                 width={333.333}
                 height={186.667}
-                className="pointer-events-none absolute top-0 right-0 h-auto w-[62.5%]"
+                unoptimized
+                className="pointer-events-none h-auto w-full object-contain"
+                containerClassName="pointer-events-none absolute top-0 right-0 h-auto w-[62.5%] bg-transparent"
               />
               <div
                 className={`relative inline-flex size-[4.1875rem] items-center justify-center rounded-full border-2 bg-white ${toneClass[pathway.actionTone]}`}
               >
-                <img src={pathway.iconSrc} alt="" width={34} height={34} />
+                <GlobalImage
+                  src={pathway.iconSrc}
+                  alt=""
+                  width={34}
+                  height={34}
+                  unoptimized
+                  className="object-contain"
+                  containerClassName="bg-transparent"
+                />
               </div>
-              <h3 className="relative mt-4 font-serif text-card-copy text-ink">{stripHtml(pathway.title)}</h3>
-              <p className="relative mt-3 line-clamp-4 min-w-0 break-words font-sans text-body-lg text-ink">{stripHtml(pathway.description)}</p>
+              <h3 className="relative mt-4 font-serif text-xl leading-[normal] text-ink xl:text-[1.75rem]">
+                {stripHtml(pathway.title)}
+              </h3>
+              <p className="relative mt-3 line-clamp-4 min-w-0 break-words font-sans text-body-lg text-ink max-xl:text-base! max-xl:leading-[1.375rem]!">{stripHtml(pathway.description)}</p>
               <div className="relative mt-auto flex items-center justify-between gap-4 border-t border-slate-line pt-4">
                 <a
                   href={pathway.href}

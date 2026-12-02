@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { GeneralLink, Heading, MediaFrame, Section, Text } from '../atoms';
+import { GeneralLink, GlobalImage, Heading, MediaFrame, Section, Text } from '../atoms';
 import { IconTextRow } from '../molecules/IconTextRow';
 
 interface ServiceLine {
@@ -47,9 +47,8 @@ const StarIcon = (
 
 /**
  * The artboard supplies these arrows as finished SVGs, so they render as
- * images rather than being rebuilt with `CircleControl`. A plain `<img>` is
- * deliberate: next/image refuses SVG unless the app opts into
- * `dangerouslyAllowSVG`, and these are trusted local assets.
+ * images rather than being rebuilt with `CircleControl`. They stay
+ * unoptimized local assets.
  */
 const ArrowButton: React.FC<{
   src: string;
@@ -62,8 +61,15 @@ const ArrowButton: React.FC<{
     onClick={onClick}
     className="w-[clamp(2.75rem,3.75vw,4.5rem)] shrink-0 cursor-pointer rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-navy"
   >
-    {/* eslint-disable-next-line @next/next/no-img-element */}
-    <img src={src} alt="" className="block w-full" />
+    <GlobalImage
+      src={src}
+      alt=""
+      width={72}
+      height={72}
+      unoptimized
+      className="block h-auto w-full object-contain"
+      containerClassName="w-full bg-transparent"
+    />
   </button>
 );
 

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Container, GeneralLink } from '../atoms';
+import { Container, GeneralLink, GlobalImage } from '../atoms';
 import { SubscribeForm } from '../molecules/SubscribeForm';
 import type { FooterData } from '@/lib/schemas';
 
@@ -63,13 +63,15 @@ const columnHeadingClass =
   'font-serif text-[clamp(1.5rem,0.857rem+2.857vw,1.625rem)] leading-[2.125rem] font-normal text-brand-on-dark xl:font-sans xl:text-body-lg xl:leading-[1.6] xl:font-medium';
 
 const ColumnRule: React.FC = () => (
-  <img
+  <GlobalImage
     src="/images/footer/underline.svg"
     alt=""
-    width={40}
-    height={2}
-    className="mt-3 hidden h-0.5 w-10 xl:block"
-    aria-hidden="true"
+    fill
+    unoptimized
+    aria-hidden
+    sizes="40px"
+    className="object-fill"
+    containerClassName="mt-3 hidden h-0.5 w-10 bg-transparent xl:block"
   />
 );
 
@@ -100,21 +102,25 @@ const BackToTop: React.FC<{ className?: string }> = ({ className = '' }) => (
     aria-label="Back to top"
     className={`relative flex size-12 shrink-0 items-center justify-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-sky ${className}`}
   >
-    <img
+    <GlobalImage
       src="/images/footer/back-top.svg"
       alt=""
-      width={49}
-      height={49}
-      className="absolute inset-0 size-full"
-      aria-hidden="true"
+      fill
+      unoptimized
+      aria-hidden
+      sizes="48px"
+      className="object-contain"
+      containerClassName="absolute inset-0 size-full bg-transparent"
     />
-    <img
+    <GlobalImage
       src="/images/footer/back-chevron.svg"
       alt=""
       width={18}
       height={12}
-      className="relative h-3 w-[1.125rem]"
-      aria-hidden="true"
+      unoptimized
+      aria-hidden
+      className="relative h-3 w-[1.125rem] object-contain"
+      containerClassName="relative bg-transparent"
     />
   </a>
 );
@@ -174,19 +180,23 @@ export const Footer: React.FC<FooterProps> = ({ data }) => {
             aria-label="Saratoga Ascend home"
             className="inline-flex shrink-0 items-center"
           >
-            <img
+            <GlobalImage
               src="/images/footer/logo-wordmark.svg"
               alt=""
               width={293}
               height={72}
-              className="h-auto w-[clamp(12rem,68vw,18.3125rem)] max-w-full xl:hidden"
+              unoptimized
+              className="h-auto w-[clamp(12rem,68vw,18.3125rem)] max-w-full object-contain"
+              containerClassName="bg-transparent xl:hidden"
             />
-            <img
+            <GlobalImage
               src="/images/footer/emblem.svg"
               alt=""
               width={64}
               height={64}
-              className="hidden size-[clamp(3rem,3.333vw,4rem)] object-contain xl:block"
+              unoptimized
+              className="size-[clamp(3rem,3.333vw,4rem)] object-contain"
+              containerClassName="hidden bg-transparent xl:block"
             />
           </GeneralLink>
 
@@ -195,11 +205,15 @@ export const Footer: React.FC<FooterProps> = ({ data }) => {
           </p>
         </div>
 
-        <img
+        <GlobalImage
           src="/images/footer/rule.svg"
           alt=""
-          className="mt-[clamp(1.875rem,0.973rem+3.356vw,3.75rem)] hidden h-px w-full xl:block"
-          aria-hidden="true"
+          fill
+          unoptimized
+          aria-hidden
+          sizes="100vw"
+          className="object-fill"
+          containerClassName="mt-[clamp(1.875rem,0.973rem+3.356vw,3.75rem)] hidden h-px w-full bg-transparent xl:block"
         />
 
         <div className="mt-[clamp(1.875rem,0.973rem+3.356vw,3.75rem)] flex min-w-0 flex-col gap-10 xl:flex-row xl:items-start xl:justify-between xl:gap-[clamp(1.5rem,4vw,6rem)]">
@@ -227,12 +241,22 @@ export const Footer: React.FC<FooterProps> = ({ data }) => {
                         : 'inline-flex size-[clamp(2rem,10vw,2.5rem)] shrink-0 items-center justify-center overflow-hidden [&_svg]:hidden'
                     }
                   >
-                    <img
+                    <GlobalImage
                       src={icon.src}
                       alt=""
                       width={icon.width}
                       height={icon.height}
-                      className={icon.ring ? 'h-auto max-h-[55%] w-auto max-w-[55%]' : 'size-full'}
+                      unoptimized
+                      className={
+                        icon.ring
+                          ? 'h-auto max-h-[55%] w-auto max-w-[55%] object-contain'
+                          : 'size-full object-contain'
+                      }
+                      containerClassName={
+                        icon.ring
+                          ? 'flex size-full items-center justify-center bg-transparent'
+                          : 'size-full bg-transparent'
+                      }
                     />
                   </GeneralLink>
                 ))}
@@ -287,11 +311,15 @@ export const Footer: React.FC<FooterProps> = ({ data }) => {
 
       <div className="mt-[clamp(1.25rem,2vw,1.875rem)]">
         <Container>
-          <img
+          <GlobalImage
             src="/images/footer/legal-rule.svg"
             alt=""
-            className="h-0.5 w-full"
-            aria-hidden="true"
+            fill
+            unoptimized
+            aria-hidden
+            sizes="100vw"
+            className="object-fill"
+            containerClassName="h-0.5 w-full bg-transparent"
           />
         </Container>
         <Container className="relative flex flex-col items-center gap-4 pt-5 pb-[clamp(1.875rem,2vw,2.75rem)] xl:flex-row xl:justify-center xl:gap-0 xl:py-6">

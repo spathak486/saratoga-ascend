@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import Image from 'next/image';
+import { GlobalImage } from '@/components/atoms';
 
 export interface BenefitCardItem {
   title?: string | null;
@@ -97,14 +97,14 @@ export function DirectAccessSection({
   }
 
   return (
-    <section className="relative w-full bg-[#FAFAFA] py-12 sm:py-16 xl:py-20 overflow-hidden">
+    <section className="relative w-full bg-[#FAFAFA] py-5 xl:py-20 overflow-hidden">
       <div className="mx-auto w-full max-w-[120rem] px-4 sm:px-6 md:px-8 xl:px-12 2xl:px-[7.5rem]">
         
         {/* Header Block: Group 2085665802 (Title + Description CKEditor) */}
         <div className="w-full max-w-[94.5rem] flex flex-col">
           {cleanTitle ? (
             <h2
-              className="font-serif text-section font-normal leading-[1.2] text-[#F01424] tracking-tight [&_p]:m-0 [&_p]:font-inherit [&_p]:text-inherit [&_p]:leading-inherit [&_span[style*='color']]:font-semibold"
+              className="font-serif text-section font-normal text-[#F01424] tracking-tight [&_p]:m-0 [&_p]:font-inherit [&_p]:text-inherit [&_span[style*='color']]:font-semibold max-xl:text-[2rem]! max-xl:leading-[2.5rem]!"
               style={{ fontFamily: "'DM Serif Text', serif" }}
               dangerouslySetInnerHTML={{ __html: cleanTitle }}
             />
@@ -112,7 +112,7 @@ export function DirectAccessSection({
 
           {cleanDesc ? (
             <div
-              className="mt-6 sm:mt-8 2xl:mt-[2.375rem] font-sans font-normal text-[1rem] sm:text-[1.1875rem] md:text-[1.3125rem] xl:text-[1.375rem] 2xl:text-[1.5rem] leading-[1.5] sm:leading-[1.6] 2xl:leading-[2.5rem] text-[#000000] max-w-[84rem] [&_p]:mb-4 sm:[&_p]:mb-5 2xl:[&_p]:mb-6 last:[&_p]:mb-0 [&_span[style*='color']]:font-semibold"
+              className="mt-3 max-w-[84rem] font-sans text-[1.5rem] font-normal leading-[2.5rem] text-[#000000] max-xl:text-base! max-xl:leading-[1.375rem]! [&_p]:mb-4 [&_p]:text-[1.5rem] [&_p]:leading-[2.5rem] [&_p]:max-xl:text-base! [&_p]:max-xl:leading-[1.375rem]! last:[&_p]:mb-0 [&_span[style*='color']]:font-semibold"
               style={{ fontFamily: "'Google Sans Flex', sans-serif" }}
               dangerouslySetInnerHTML={{ __html: cleanDesc }}
             />
@@ -136,11 +136,13 @@ export function DirectAccessSection({
                   <div className="absolute top-0 z-20 w-[6.25rem] h-[6.25rem] 2xl:w-[7.25rem] 2xl:h-[7.25rem] rounded-full bg-[#2B88D9] flex items-center justify-center shadow-sm">
                     {fullIconUrl ? (
                       <div className="relative w-[3rem] h-[3rem] 2xl:w-[3.25rem] 2xl:h-[3.25rem]">
-                        <Image
+                        <GlobalImage
                           src={fullIconUrl}
                           alt={card.title || 'Benefit icon'}
                           fill
-                          className="object-contain"
+                          sizes="52px"
+                          className="object-contain!"
+                          containerClassName="size-full bg-transparent!"
                         />
                       </div>
                     ) : (
@@ -152,7 +154,7 @@ export function DirectAccessSection({
                   <div className="box-border w-full min-h-[10rem] 2xl:min-h-[11.3125rem] bg-[#FFFFFF] border-[1.27px] border-[#2B88D9] rounded-[0.9563rem] pt-[3.625rem] pb-6 px-4 sm:px-6 flex items-center justify-center text-center shadow-xs">
                     {cardTitle ? (
                       <h3
-                        className="font-serif text-[1.375rem] sm:text-[1.5rem] 2xl:text-[1.75rem] font-normal leading-[1.3] 2xl:leading-[2.375rem] text-[#000000] max-w-[20.625rem]"
+                        className="font-serif text-[1.375rem] sm:text-[1.5rem] 2xl:text-[1.75rem] font-normal text-[#000000] max-w-[20.625rem]"
                         style={{ fontFamily: "'DM Serif Text', serif" }}
                       >
                         {cardTitle}
@@ -169,7 +171,7 @@ export function DirectAccessSection({
         {cleanCallout ? (
           <div className="mt-12 sm:mt-16 2xl:mt-[3.75rem] w-full max-w-[95.5625rem] mx-auto min-h-[4.5rem] 2xl:h-[5.5rem] px-6 sm:px-8 2xl:px-[1.875rem] py-4 2xl:py-[1.4375rem] rounded-[0.625rem] bg-gradient-to-r from-[rgba(211,30,45,0.1)] to-[rgba(42,145,220,0.1)] flex items-center justify-center text-center">
             <div
-              className="font-sans font-normal text-[1rem] sm:text-[1.25rem] 2xl:text-[1.5rem] leading-[1.5] 2xl:leading-[2.5rem] text-[#000000] max-w-[91.6875rem] [&_p]:m-0 [&_span[style*='color']]:font-semibold"
+              className="font-sans font-normal text-[1rem] sm:text-[1.25rem] 2xl:text-[1.5rem] text-[#000000] max-w-[91.6875rem] [&_p]:m-0 [&_span[style*='color']]:font-semibold"
               style={{ fontFamily: "'Google Sans Flex', sans-serif" }}
               dangerouslySetInnerHTML={{ __html: cleanCallout }}
             />

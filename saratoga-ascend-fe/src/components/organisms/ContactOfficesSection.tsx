@@ -1,6 +1,6 @@
 import React from 'react';
 import { stripHtml } from '@/lib/utils/text';
-import { Container, Section } from '../atoms';
+import { Container, GlobalImage, Section } from '../atoms';
 
 interface ContactDetailPart {
   text: string;
@@ -65,7 +65,7 @@ const DEFAULT_OFFICES: ContactOffice[] = [
 
 function OfficeDetail({ detail }: { detail: ContactOfficeDetail }) {
   return (
-    <p className="font-sans text-nav leading-8 text-brand-on-dark">
+    <p className="font-sans text-base leading-[1.375rem] text-brand-on-dark xl:text-[2rem] xl:leading-8">
       <span className="font-medium">{stripHtml(detail.label)}:</span>{' '}
       {detail.parts.map((part, idx) =>
         part.href ? (
@@ -102,25 +102,28 @@ export const ContactOfficesSection: React.FC<ContactOfficesSectionProps> = ({
     className="overflow-hidden"
   >
     <div className="relative min-h-[42rem] xl:min-h-[calc(100vw*820/1922)]">
-      <img
+      <GlobalImage
         src={mapSrc}
         alt={mapAlt}
-        className="absolute inset-0 size-full object-cover"
+        fill
+        sizes="100vw"
+        className="object-cover"
+        containerClassName="absolute inset-0"
       />
       <h2 id="contact-offices-heading" className="sr-only">
         Office locations
       </h2>
-      <Container className="relative z-10 flex min-h-[inherit] flex-col justify-center gap-6 py-12">
+      <Container className="relative z-10 flex min-h-[inherit] flex-col justify-center gap-6 py-12 xl:gap-10">
         {offices.map((office) => (
           <article
             key={stripHtml(office.name)}
             className="w-max max-w-full rounded-[1.667rem] border-2 border-ink bg-[rgb(35_35_35/0.7)] px-6 py-5 backdrop-blur-[0.1875rem] xl:px-10"
           >
             <div className="flex flex-col gap-2.5">
-              <h3 className="font-serif text-card-copy leading-8 text-brand-on-dark uppercase">
+              <h3 className="font-serif text-base leading-[1.375rem] text-brand-on-dark uppercase xl:text-[2rem] xl:leading-8">
                 {stripHtml(office.name)}
               </h3>
-              <p className="font-sans text-nav leading-8 text-brand-on-dark">{stripHtml(office.address)}</p>
+              <p className="font-sans text-base leading-[1.375rem] text-brand-on-dark xl:text-[2rem] xl:leading-8">{stripHtml(office.address)}</p>
               {office.details.map((detail) => (
                 <OfficeDetail key={stripHtml(detail.label)} detail={detail} />
               ))}
@@ -129,27 +132,39 @@ export const ContactOfficesSection: React.FC<ContactOfficesSectionProps> = ({
         ))}
       </Container>
       <div className="pointer-events-none absolute top-[32%] left-[60%] z-10 hidden flex-col items-center xl:flex">
-        <p className="rounded-[1.667rem] bg-cta-gradient px-[1.3125rem] py-[0.4375rem] font-serif text-section-lead leading-none whitespace-nowrap text-brand-on-dark">
+        <p className="rounded-[1.667rem] bg-cta-gradient px-[1.3125rem] py-[0.4375rem] font-serif text-section-lead leading-none whitespace-nowrap text-brand-on-dark max-xl:text-base max-xl:leading-[1.375rem]">
           {markerLabel}
         </p>
-        <img src="/images/contact/offices/stem.svg" alt="" width={1.82413} height={65.6687} />
+        <GlobalImage
+          src="/images/contact/offices/stem.svg"
+          alt=""
+          width={1.82413}
+          height={65.6687}
+          unoptimized
+          className="object-fill"
+          containerClassName="bg-transparent"
+        />
         <span
           className="grid place-items-center"
           style={{ width: '36.4826px', height: '36.4826px' }}
         >
-          <img
+          <GlobalImage
             src="/images/contact/offices/pin.svg"
             alt=""
             width={36.4826}
             height={36.4826}
-            className="col-start-1 row-start-1 origin-center animate-locator-pulse"
+            unoptimized
+            className="object-contain"
+            containerClassName="col-start-1 row-start-1 origin-center animate-locator-pulse overflow-visible bg-transparent"
           />
-          <img
+          <GlobalImage
             src="/images/contact/offices/pin-dot.svg"
             alt=""
             width={10.9448}
             height={10.9448}
-            className="relative z-10 col-start-1 row-start-1"
+            unoptimized
+            className="object-contain"
+            containerClassName="relative z-10 col-start-1 row-start-1 bg-transparent"
           />
         </span>
       </div>

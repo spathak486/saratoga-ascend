@@ -69,14 +69,14 @@ export function FederalProcurementPathwaysSection({
   return (
     <section
       aria-label="Federal Procurement Pathways"
-      className="relative mx-auto w-full max-w-[120rem] overflow-hidden bg-[#FAFAFA] px-4 py-12 sm:px-8 sm:py-16 md:px-12 xl:px-[7.375rem] xl:py-[5rem]"
+      className="relative mx-auto w-full max-w-[120rem] overflow-hidden bg-[#FAFAFA] px-4 py-5 xl:py-20 sm:px-8 md:px-12 xl:px-[7.375rem]"
     >
       {/* Top Header Area (CKEditor Title & Description) */}
       {(cleanTitle || cleanDesc) && (
         <div className="mx-auto mb-10 flex w-full max-w-[105rem] flex-col items-start xl:mb-14">
           {cleanTitle ? (
             <div
-              className="ck-content max-w-[94.5rem] font-serif text-[clamp(2.25rem,1.5rem+3vw,4.5rem)] font-normal leading-[1.15] tracking-tight text-[#000000] [&_p]:m-0 [&_p]:font-inherit [&_p]:text-inherit [&_p]:leading-inherit [&_h1]:m-0 [&_h1]:font-inherit [&_h1]:text-inherit [&_h1]:leading-inherit [&_h2]:m-0 [&_h2]:font-inherit [&_h2]:text-inherit [&_h2]:leading-inherit [&_h3]:m-0 [&_h3]:font-inherit [&_h3]:text-inherit [&_h3]:leading-inherit"
+              className="ck-content max-w-[94.5rem] font-serif text-section font-normal tracking-tight text-[#000000] [&_p]:m-0 [&_p]:font-inherit [&_p]:text-inherit [&_h1]:m-0 [&_h1]:font-inherit [&_h1]:text-inherit [&_h2]:m-0 [&_h2]:font-inherit [&_h2]:text-inherit [&_h3]:m-0 [&_h3]:font-inherit [&_h3]:text-inherit max-xl:text-[2rem]! max-xl:leading-[2.5rem]!"
               style={{ fontFamily: "'DM Serif Text', serif" }}
               dangerouslySetInnerHTML={{ __html: cleanHeadingHtml(cleanTitle) }}
             />
@@ -84,7 +84,7 @@ export function FederalProcurementPathwaysSection({
 
           {cleanDesc ? (
             <div
-              className="ck-content mt-6 max-w-[90.5625rem] font-sans text-[clamp(1.125rem,1rem+0.5vw,1.5rem)] font-normal leading-[1.65] text-[#000000] xl:mt-7 xl:text-[1.5rem] xl:leading-[2.5rem] [&_p]:m-0 [&_p]:font-inherit [&_p]:text-inherit [&_p]:leading-inherit"
+              className="ck-content mt-6 max-w-[90.5625rem] font-sans text-[clamp(1.125rem,1rem+0.5vw,1.5rem)] font-normal text-[#000000] max-xl:text-base! max-xl:leading-[1.375rem]! xl:mt-7 [&_p]:m-0 [&_p]:font-inherit [&_p]:text-inherit [&_p]:max-xl:text-base [&_p]:max-xl:leading-[1.375rem]"
               style={{ fontFamily: "'Google Sans Flex', sans-serif" }}
               dangerouslySetInnerHTML={{ __html: cleanHeadingHtml(cleanDesc) }}
             />
@@ -116,7 +116,7 @@ export function FederalProcurementPathwaysSection({
                   <div className="flex flex-col pr-4">
                     {card.cardTitle ? (
                       <h3
-                        className="font-sans text-[clamp(1.75rem,1.25rem+1.5vw,2.75rem)] font-semibold leading-[1.25] text-[#000000] transition-colors group-hover:text-[#2B88D9]"
+                        className="font-sans text-subtitle font-semibold text-[#000000] transition-colors group-hover:text-[#2B88D9]"
                         style={{ fontFamily: "'Google Sans Flex', sans-serif" }}
                       >
                         {card.cardTitle}
@@ -125,7 +125,7 @@ export function FederalProcurementPathwaysSection({
 
                     {card.cardSubtitle ? (
                       <p
-                        className="mt-2 font-sans text-[clamp(1rem,0.9rem+0.4vw,1.35rem)] font-light leading-[1.5] text-[#616161]"
+                        className="mt-2 font-sans text-body font-light text-[#616161] max-xl:text-base! max-xl:leading-[1.375rem]!"
                         style={{ fontFamily: "'Google Sans Flex', sans-serif" }}
                       >
                         {card.cardSubtitle}
@@ -158,7 +158,7 @@ export function FederalProcurementPathwaysSection({
                       <div className="flex w-full flex-col items-start justify-between gap-6 pt-2 lg:flex-row lg:items-center">
                         {card.description ? (
                           <div
-                            className="ck-content max-w-[65.5625rem] font-sans text-[clamp(1rem,0.9rem+0.4vw,1.5rem)] font-light leading-[1.55] text-[#212121] xl:text-[1.5rem] xl:leading-[2.3125rem] [&_p]:m-0 [&_p]:font-inherit [&_p]:text-inherit [&_p]:leading-inherit"
+                            className="ck-content max-w-[65.5625rem] font-sans text-body font-light text-[#212121] max-xl:text-base! max-xl:leading-[1.375rem]! [&_p]:m-0 [&_p]:font-inherit [&_p]:text-inherit [&_p]:leading-inherit [&_p]:max-xl:text-base [&_p]:max-xl:leading-[1.375rem]"
                             style={{ fontFamily: "'Google Sans Flex', sans-serif" }}
                             dangerouslySetInnerHTML={{ __html: cleanHeadingHtml(card.description) }}
                           />
@@ -218,7 +218,7 @@ export function FederalProcurementPathwaysSection({
                                 <div className="flex flex-col pr-4">
                                   {item.title ? (
                                     <h4
-                                      className="font-sans text-[clamp(1.125rem,1rem+0.6vw,1.75rem)] font-semibold leading-[1.25] text-[#212121] xl:text-[1.75rem] xl:leading-[2.1875rem]"
+                                      className="font-sans text-subtitle font-semibold text-[#212121]"
                                       style={{ fontFamily: "'Google Sans Flex', sans-serif" }}
                                     >
                                       {item.title}
@@ -227,7 +227,7 @@ export function FederalProcurementPathwaysSection({
 
                                   {item.subtitle || item.contractNumber ? (
                                     <p
-                                      className="mt-2 font-sans text-[clamp(1rem,0.9rem+0.4vw,1.5rem)] font-light leading-[1.55] text-[#212121] xl:text-[1.5rem] xl:leading-[2.3125rem]"
+                                      className="mt-2 font-sans text-body font-light text-[#212121] max-xl:text-base! max-xl:leading-[1.375rem]!"
                                       style={{ fontFamily: "'Google Sans Flex', sans-serif" }}
                                     >
                                       {item.subtitle || `Contract Number: ${item.contractNumber}`}
@@ -241,7 +241,7 @@ export function FederalProcurementPathwaysSection({
                                     <div className="rounded-[1rem] border border-[#DAE5ED] bg-white/70 p-4 sm:p-6 xl:p-8">
                                       {item.categoryLabel ? (
                                         <h5
-                                          className="font-sans text-[1.125rem] font-semibold leading-[1.3] text-[#212121] sm:text-[1.375rem] xl:text-[1.75rem] xl:leading-[2.1875rem]"
+                                          className="font-sans text-subtitle font-semibold text-[#212121]"
                                           style={{ fontFamily: "'Google Sans Flex', sans-serif" }}
                                         >
                                           {item.categoryLabel}
@@ -251,11 +251,11 @@ export function FederalProcurementPathwaysSection({
                                       {/* If categories is CKEditor HTML */}
                                       {isHtml ? (
                                         <div
-                                          className="ck-content mt-4 font-sans text-[1rem] font-light leading-[1.6] text-[#212121] sm:text-[1.25rem] xl:text-[1.5rem] xl:leading-[2.875rem] [&_ul]:list-disc [&_ul]:pl-5 [&_p]:m-0"
+                                          className="ck-content mt-4 font-sans text-body font-light text-[#212121] max-xl:text-base! max-xl:leading-[1.375rem]! [&_ul]:list-disc [&_ul]:pl-5 [&_p]:m-0 [&_p]:max-xl:text-base [&_p]:max-xl:leading-[1.375rem]"
                                           dangerouslySetInnerHTML={{ __html: cleanHeadingHtml(categoriesRaw) }}
                                         />
                                       ) : categoryLines.length > 0 ? (
-                                        <ul className="mt-4 flex flex-col gap-2 font-sans text-[1rem] font-light leading-[1.6] text-[#212121] sm:text-[1.25rem] xl:text-[1.5rem] xl:leading-[2.875rem]">
+                                        <ul className="mt-4 flex flex-col gap-2 font-sans text-body font-light text-[#212121] max-xl:text-base! max-xl:leading-[1.375rem]!">
                                           {categoryLines.map((line, lIdx) => (
                                             <li key={lIdx} className="flex items-start gap-2.5">
                                               <span className="mt-2.5 size-1.5 shrink-0 rounded-full bg-[#2B88D9]" />
@@ -264,7 +264,7 @@ export function FederalProcurementPathwaysSection({
                                           ))}
                                         </ul>
                                       ) : item.description ? (
-                                        <p className="mt-4 font-sans text-[1rem] font-light leading-[1.6] text-[#212121] sm:text-[1.25rem] xl:text-[1.5rem]">
+                                        <p className="mt-4 font-sans text-body font-light text-[#212121] max-xl:text-base! max-xl:leading-[1.375rem]!">
                                           {item.description}
                                         </p>
                                       ) : null}

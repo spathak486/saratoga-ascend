@@ -49,6 +49,20 @@ const overlayStyles: Record<ImageOverlay, string> = {
 
 const DEFAULT_FILL_SIZES = '(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw';
 
+/** SVGs and GIFs skip the optimizer. SVG script is sandboxed in next.config; GIF animation would be flattened. */
+function shouldSkipOptimizer(src: GlobalImageProps['src']): boolean {
+  return typeof src === 'string' && /\.(?:svg|gif)(?:$|[?#])/i.test(src);
+}
+
+function hasUtility(className: string, utility: RegExp): boolean {
+  return utility.test(` ${className} `);
+}
+
+/** Unprefixed only. `xl:absolute` must keep the base `relative` below that breakpoint. */
+function hasUnprefixed(className: string, names: readonly string[]): boolean {
+  return className.split(/\s+/).some((token) => names.includes(token.replace(/!$/, '')));
+}
+
 export const GlobalImage: React.FC<GlobalImageProps> = ({
   src,
   alt,
@@ -65,6 +79,7 @@ export const GlobalImage: React.FC<GlobalImageProps> = ({
   fetchPriority,
   quality = 90,
   sizes,
+  unoptimized = false,
   className = '',
   containerClassName = '',
   ...props
@@ -72,13 +87,51 @@ export const GlobalImage: React.FC<GlobalImageProps> = ({
   const hasIntrinsicSize = width != null && height != null;
   const shouldFill = fill ?? !hasIntrinsicSize;
   const isAboveTheFold = Boolean(priority || preload);
+  const hasObjectFit = hasUtility(
+    className,
+    /(?:^|\s)(?:[\w-]+:)*object-(?:contain|cover|fill|none|scale-down)!?(?=\s|$)/,
+  );
+  const containerSetsBox = hasUtility(
+    containerClassName,
+    /(?:^|\s)(?:[\w-]+:)*(?:size-|h-|w-|min-h-|min-w-|max-h-|max-w-|inset-|aspect-|top-|bottom-|left-|right-)/,
+  );
+  const containerSetsBackground = hasUtility(
+    containerClassName,
+    /(?:^|\s)(?:[\w-]+:)*!?bg-/,
+  );
+  const containerSetsOverflow = hasUtility(
+    containerClassName,
+    /(?:^|\s)(?:[\w-]+:)*overflow-/,
+  );
+  const containerSetsPosition = hasUnprefixed(containerClassName, [
+    'absolute',
+    'relative',
+    'fixed',
+    'sticky',
+  ]);
+
+  const containerClass = [
+    containerSetsPosition ? '' : 'relative',
+    containerSetsOverflow ? '' : 'overflow-hidden',
+    containerSetsBackground ? '' : 'bg-brand-tile',
+    aspectRatioStyles[aspectRatio],
+    roundedStyles[rounded],
+    shouldFill && aspectRatio === 'auto' && !containerSetsBox ? 'size-full' : '',
+    containerClassName,
+  ]
+    .filter(Boolean)
+    .join(' ');
+
+  const imageClass = [
+    hasObjectFit ? '' : 'object-cover',
+    hoverEffect ? 'transition-transform duration-700 ease-out hover:scale-105' : '',
+    className,
+  ]
+    .filter(Boolean)
+    .join(' ');
 
   return (
-    <div
-      className={`relative overflow-hidden bg-brand-tile ${aspectRatioStyles[aspectRatio]} ${roundedStyles[rounded]} ${
-        shouldFill && aspectRatio === 'auto' ? 'size-full' : ''
-      } ${containerClassName}`.trim()}
-    >
+    <div className={containerClass}>
       <Image
         src={src}
         alt={alt}
@@ -89,7 +142,8 @@ export const GlobalImage: React.FC<GlobalImageProps> = ({
         sizes={sizes ?? (shouldFill ? DEFAULT_FILL_SIZES : undefined)}
         loading={loading ?? (isAboveTheFold ? 'eager' : undefined)}
         fetchPriority={fetchPriority ?? (isAboveTheFold ? 'high' : undefined)}
-        className={`object-cover ${hoverEffect ? 'transition-transform duration-700 ease-out hover:scale-105' : ''} ${className}`.trim()}
+        unoptimized={unoptimized || shouldSkipOptimizer(src)}
+        className={imageClass}
         {...props}
       />
 
