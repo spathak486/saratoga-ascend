@@ -1,4 +1,4 @@
-import { stripHtml } from '@/lib/utils/text';
+import { cleanHeadingHtml, stripHtml } from '@/lib/utils/text';
 import React from 'react';
 import { Container, GlobalImage, Heading, Section } from '../atoms';
 
@@ -14,6 +14,7 @@ export interface ContactLearnCard {
 }
 
 export interface ContactLearnSectionProps {
+  title?: string;
   titleLead?: string;
   titleClose?: string;
   description?: string;
@@ -66,6 +67,7 @@ function ArrowIcon() {
  * The centre card sits higher and uses the larger type step.
  */
 export const ContactLearnSection: React.FC<ContactLearnSectionProps> = ({
+  title,
   titleLead = 'Learn more',
   titleClose = 'about Saratoga Ascend.',
   description = 'If you are still evaluating your requirements, explore our solutions, who we serve, contracts, capabilities, and insights before starting a conversation.',
@@ -86,10 +88,16 @@ export const ContactLearnSection: React.FC<ContactLearnSectionProps> = ({
           id="contact-learn-heading"
           level={2}
           size="section"
-          tone="ink"
-          className="max-xl:text-[2rem]! max-xl:leading-[2.5rem]!"
+          tone="navy"
+          className="max-xl:text-[2rem]! max-xl:leading-[2.5rem]! [&_p]:m-0 [&_p]:font-[inherit] [&_p]:leading-[inherit] [&_p]:text-inherit"
         >
-          <span className="text-brand-red">{titleLead}</span> {titleClose}
+          {title ? (
+            <span dangerouslySetInnerHTML={{ __html: cleanHeadingHtml(title) }} />
+          ) : (
+            <>
+              <span className="text-brand-red">{titleLead}</span> {titleClose}
+            </>
+          )}
         </Heading>
         {description ? (
           <p className="font-sans text-section-lead font-normal text-ink max-xl:text-base! max-xl:leading-[1.375rem]!">{stripHtml(description)}</p>

@@ -15,13 +15,12 @@
     "referenceTitle": {
       "type": "string"
     },
-    "titleLead": {
-      "type": "string",
-      "default": "Connect with the right part"
-    },
-    "titleClose": {
-      "type": "string",
-      "default": "of Saratoga Ascend."
+    "title": {
+      "type": "customField",
+      "customField": "plugin::ckeditor5.CKEditor",
+      "options": {
+        "preset": "defaultHtml"
+      }
     },
     "description": {
       "type": "text",

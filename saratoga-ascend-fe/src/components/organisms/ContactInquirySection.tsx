@@ -1,4 +1,4 @@
-import { stripHtml } from '@/lib/utils/text';
+import { cleanHeadingHtml, stripHtml } from '@/lib/utils/text';
 import React from 'react';
 import { Container, GlobalImage, Heading, Section } from '../atoms';
 import { ArrowUpRightIcon } from '../atoms/icons';
@@ -14,6 +14,7 @@ export interface ContactDetail {
 }
 
 export interface ContactInquirySectionProps {
+  title?: string;
   titleLead?: string;
   titleAccent?: string;
   titleClose?: string;
@@ -63,6 +64,7 @@ const DEFAULT_DETAILS: ContactDetail[] = [
  * Right: inquiry form. The capability-statement button sits in the 120px gap below.
  */
 export const ContactInquirySection: React.FC<ContactInquirySectionProps> = ({
+  title,
   titleLead = 'Let’s Start a',
   titleAccent = 'Conversation',
   titleClose = 'About Your Mission.',
@@ -89,14 +91,20 @@ export const ContactInquirySection: React.FC<ContactInquirySectionProps> = ({
               id="contact-inquiry-heading"
               level={2}
               size="section"
-              tone="ink"
-              className="tracking-normal max-xl:text-[2rem]! max-xl:leading-[2.5rem]! xl:text-[5.625rem]! xl:leading-[1.2]!"
+              tone="navy"
+              className="tracking-normal max-xl:text-[2rem]! max-xl:leading-[2.5rem]! xl:text-[5.625rem]! xl:leading-[1.2]! [&_p]:m-0 [&_p]:font-[inherit] [&_p]:leading-[inherit] [&_p]:text-inherit"
             >
-              {titleLead}
-              <br />
-              <span className="text-[#F01424]">{titleAccent}</span>
-              <br />
-              {titleClose}
+              {title ? (
+                <span dangerouslySetInnerHTML={{ __html: cleanHeadingHtml(title) }} />
+              ) : (
+                <>
+                  {titleLead}
+                  <br />
+                  <span className="text-[#F01424]">{titleAccent}</span>
+                  <br />
+                  {titleClose}
+                </>
+              )}
             </Heading>
             {description ? (
               <p className="max-w-[40.625rem] font-sans text-[1.5rem] font-normal leading-[2.5rem] text-ink/90 max-xl:text-base! max-xl:leading-[1.375rem]!">

@@ -15,17 +15,12 @@
     "referenceTitle": {
       "type": "string"
     },
-    "titleLead": {
-      "type": "string",
-      "default": "Let’s Start a"
-    },
-    "titleAccent": {
-      "type": "string",
-      "default": "Conversation"
-    },
-    "titleClose": {
-      "type": "string",
-      "default": "About Your Mission."
+    "title": {
+      "type": "customField",
+      "customField": "plugin::ckeditor5.CKEditor",
+      "options": {
+        "preset": "defaultHtml"
+      }
     },
     "description": {
       "type": "text",
