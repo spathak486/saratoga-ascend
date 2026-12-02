@@ -12,7 +12,7 @@ import {
   useDragToScroll,
   useWheelToScroll,
 } from '../molecules/CardCarousel';
-import { stripHtml } from '@/lib/utils/text';
+import { cleanHeadingHtml, stripHtml } from '@/lib/utils/text';
 
 export interface SpecialityJobItem {
   id?: string;
@@ -258,8 +258,8 @@ export const JobsBySpecialitySection: React.FC<JobsBySpecialitySectionProps> = (
         {(displayTitle || displayDescription) && (
           <div className="flex w-full flex-col gap-[0.75rem] items-start justify-center">
             {displayTitle && (
-              <h2 className="font-serif text-[2rem] leading-[2.5rem] font-normal text-[#D31E2D] xl:text-[4.5rem] xl:leading-[1.2]">
-                {stripHtml(displayTitle)}
+              <h2 className="font-serif text-[2rem] leading-[2.5rem] font-normal text-[#D31E2D] xl:text-[4.5rem] xl:leading-[1.2] [&_p]:m-0 [&_p]:font-[inherit] [&_p]:leading-[inherit] [&_p]:text-inherit">
+                <span dangerouslySetInnerHTML={{ __html: cleanHeadingHtml(displayTitle) }} />
               </h2>
             )}
             {displayDescription && (

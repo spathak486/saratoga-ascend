@@ -1,4 +1,4 @@
-import { stripHtml } from '@/lib/utils/text';
+import { cleanHeadingHtml, stripHtml } from '@/lib/utils/text';
 import React from 'react';
 import { Container, Heading, Text } from '../atoms';
 import { LatestNewsCard, type LatestNewsCardProps } from '../molecules/LatestNewsCard';
@@ -107,9 +107,9 @@ export const LatestNewsSection = async ({
             level={2}
             size="section"
             tone="onDark"
-            className="text-left font-normal tracking-normal text-white max-xl:text-[2rem] max-xl:leading-[2.5rem]"
+            className="text-left font-normal tracking-normal text-white max-xl:text-[2rem] max-xl:leading-[2.5rem] [&_p]:m-0 [&_p]:font-[inherit] [&_p]:leading-[inherit] [&_p]:text-inherit"
           >
-            {stripHtml(title)}
+            <span dangerouslySetInnerHTML={{ __html: cleanHeadingHtml(title ?? '') }} />
           </Heading>
           {subTitle && (
             <Text

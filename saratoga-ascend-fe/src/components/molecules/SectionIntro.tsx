@@ -1,4 +1,5 @@
 import React from 'react';
+import { cleanHeadingHtml } from '@/lib/utils/text';
 import { GeneralLink, Heading, Text, type HeadingTone, type TextSize } from '../atoms';
 import { ArrowUpRightIcon } from '../atoms/icons';
 import { CtaButton } from './CtaButton';
@@ -71,9 +72,9 @@ export const SectionIntro: React.FC<SectionIntroProps> = ({
           level={2}
           size="section"
           tone={titleTone}
-          className={`min-w-0 flex-1 text-balance ${titleClassName}`.trim()}
+          className={`min-w-0 flex-1 text-balance [&_p]:m-0 [&_p]:font-[inherit] [&_p]:leading-[inherit] [&_p]:text-inherit ${titleClassName}`.trim()}
         >
-          {title}
+          <span dangerouslySetInnerHTML={{ __html: cleanHeadingHtml(title) }} />
         </Heading>
         {action && actionVariant === 'inlineLink' ? (
           <GeneralLink
