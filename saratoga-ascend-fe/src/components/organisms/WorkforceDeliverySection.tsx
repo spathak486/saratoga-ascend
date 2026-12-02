@@ -1,6 +1,7 @@
 'use client';
 
 import { cleanHeadingHtml, stripHtml } from '@/lib/utils/text';
+import { GlobalImage, Heading, Text } from '@/components/atoms';
 
 import React from 'react';
 import { motion, useReducedMotion } from 'motion/react';
@@ -170,13 +171,13 @@ function StepCopy({
         </span>
       </div>
       <div className="flex min-w-0 flex-1 flex-col justify-center gap-3 xl:w-[min(42.94rem,42vw)] xl:flex-none xl:gap-[1.4875rem]">
-        <h3 className="font-serif text-[clamp(1.5rem,1.1rem+1vw,2.75rem)] font-normal leading-tight text-[#212121] xl:text-[clamp(1.75rem,2.3vw,2.75rem)] xl:leading-[1.36]">
+        <Heading level={3} size="subtitle" tone="inherit" className="font-normal text-[#212121]">
           {stripHtml(title)}
-        </h3>
+        </Heading>
         <div className="flex min-h-[7.5rem] min-w-0 items-center overflow-hidden rounded-[1.75rem] border border-[#2B88D9] bg-[#E4EBF1] px-5 py-4 xl:min-h-[clamp(7.5rem,8.7vw,10.41rem)] xl:rounded-[2.6437rem] xl:border-[1.058px] xl:px-[clamp(1.25rem,1.65vw,1.983rem)] xl:py-[clamp(0.75rem,0.83vw,0.99rem)]">
-          <p className="line-clamp-4 min-w-0 break-words font-sans text-base font-normal leading-snug text-black xl:text-[clamp(1.05rem,1.46vw,1.75rem)] xl:leading-[1.6]">
+          <Text size="cardCopy" tone="inherit" className="line-clamp-4 min-w-0 break-words font-normal text-black">
             {stripHtml(description)}
-          </p>
+          </Text>
         </div>
       </div>
     </div>
@@ -186,7 +187,14 @@ function StepCopy({
 function StepPhoto({ src, alt }: { src: string; alt: string }) {
   return (
     <div className="size-52 shrink-0 overflow-hidden rounded-full bg-neutral-100 sm:size-64 md:size-72 xl:size-[var(--delivery-photo)]">
-      <img src={src} alt={alt} className="size-full object-cover object-center" />
+      <GlobalImage
+        src={src}
+        alt={alt}
+        fill
+        sizes="(max-width: 1280px) 18rem, 24rem"
+        className="object-cover object-center"
+        containerClassName="size-full"
+      />
     </div>
   );
 }
@@ -256,12 +264,12 @@ export function WorkforceDeliverySection({
   return (
     <section
       aria-label={title || 'Workforce delivery built on accountability.'}
-      className="relative mx-auto w-full max-w-[120rem] bg-white py-12 xl:py-[5rem] px-page overflow-hidden max-sm:px-6!"
+      className="relative mx-auto w-full max-w-[120rem] bg-white py-5 xl:py-20 px-page overflow-hidden max-sm:px-6!"
     >
       {/* Header Container (Group 2085665728: fluid clamp matching standard design system) */}
       <div className="mb-10 w-full max-w-[84.625rem] xl:mb-[3.75rem]">
         <h2
-          className="font-serif text-section leading-[1.2] font-normal tracking-tight"
+          className="font-serif text-section font-normal tracking-tight max-xl:text-[2rem] max-xl:leading-[2.5rem]"
           style={{ fontFamily: "'DM Serif Text', serif" }}
         >
           {renderTitle()}

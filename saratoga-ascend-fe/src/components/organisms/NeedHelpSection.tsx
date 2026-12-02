@@ -1,6 +1,6 @@
 import { stripHtml } from '@/lib/utils/text';
 import React from 'react';
-import { Heading, Section } from '../atoms';
+import { GlobalImage, Heading, Section, Text } from '../atoms';
 import { NeedHelpForm } from '../molecules/NeedHelpForm';
 
 export interface NeedHelpSectionProps {
@@ -37,41 +37,49 @@ export const NeedHelpSection: React.FC<NeedHelpSectionProps> = ({
     tone="surface"
     spacing="none"
     bleed
-    className="relative py-[clamp(2rem,4vw,3.75rem)] overflow-hidden"
+    className="relative overflow-hidden py-5 xl:pt-[2.3125rem] xl:pb-[10.1875rem]"
   >
     <div className="relative mx-auto max-w-home px-page">
       {/* Card: fluid rem bounds */}
       <div className="relative isolate overflow-hidden rounded-[clamp(1.5rem,2.7vw,3.25rem)] bg-need-help-gradient min-h-[28.75rem] md:min-h-[32.4375rem]">
         {/* Background Decorative Swooshes from Figma 1899:2560 */}
         <div className="pointer-events-none absolute right-0 top-0 bottom-0 z-0 hidden lg:block w-[50%] max-w-[46.875rem] overflow-hidden">
-          <img
+          <GlobalImage
             src="/images/need-help-bg-graphic.png"
             alt=""
-            className="h-full w-full object-contain object-right"
-            aria-hidden="true"
+            fill
+            aria-hidden
+            sizes="50vw"
+            className="object-contain object-right"
+            containerClassName="size-full bg-transparent"
           />
         </div>
 
         {/* Left Column Content: fluid rem layout */}
-        <div className="relative z-10 flex min-w-0 max-w-full lg:max-w-[55%] xl:max-w-[50%] flex-col justify-start px-[clamp(1.5rem,3.64vw,4.375rem)] pt-[clamp(2rem,3.64vw,4.375rem)] pb-[clamp(2rem,3.64vw,3.8125rem)] min-h-[28.75rem] md:min-h-[32.4375rem]">
+        <div className="relative z-10 flex min-w-0 max-w-full lg:max-w-[55%] xl:max-w-[50%] flex-col justify-start px-[clamp(1.5rem,3.64vw,4.375rem)] pt-[clamp(2rem,3.125vw,3.75rem)] pb-[clamp(2rem,3.18vw,3.8125rem)] min-h-[28.75rem] md:min-h-[32.4375rem]">
           <div className="flex flex-col">
             <Heading
               id="need-help-heading"
               level={2}
+              size="section"
               tone="onDark"
-              className="font-serif text-[clamp(2.5rem,3.75vw,3.75rem)] leading-[120%] font-normal text-white"
+              className="max-xl:text-[2rem] max-xl:leading-[2.5rem]"
             >
               {stripHtml(title)}
             </Heading>
 
             {/* Subtitle / Prompt */}
             {(subTitle || description) ? (
-              <p className="mt-3 font-sans text-[clamp(1rem,1.25vw,1.125rem)] leading-[150%] font-normal text-white max-w-[33.75rem]">
+              <Text
+                size="lead"
+                tone="onDark"
+                className="mt-5 max-w-[22.25rem] font-medium max-xl:text-base max-xl:leading-[1.375rem] xl:mt-6"
+              >
                 {subTitle ||
                   (description
                     ? description.replace(/<[^>]*>?/gm, '').trim()
                     : null)}
-              </p>
+              </Text>
             ) : null}
           </div>
 
@@ -84,13 +92,13 @@ export const NeedHelpSection: React.FC<NeedHelpSectionProps> = ({
         {/* Right Nurse Cutout Image: fluid bounds */}
         {personSrc ? (
           <div className="pointer-events-none absolute top-[2.4375rem] left-[53.93%] z-10 hidden md:flex h-[34.8125rem] w-[36.375rem] max-w-[34.64vw] items-end justify-center">
-            <img
+            <GlobalImage
               src={personSrc}
               alt={mediaAlt}
-              className={
-                imageClassName ??
-                'h-full w-full object-contain object-bottom'
-              }
+              fill
+              sizes="(max-width: 1280px) 35vw, 582px"
+              className={imageClassName ?? 'object-contain object-bottom'}
+              containerClassName="size-full bg-transparent"
             />
           </div>
         ) : null}

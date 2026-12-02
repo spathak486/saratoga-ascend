@@ -3,7 +3,7 @@
 import { stripHtml } from '@/lib/utils/text';
 import React, { useState, useEffect } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { Container } from '../atoms';
+import { Container, GlobalImage } from '../atoms';
 
 export interface JobSearchHeroProps {
   title?: string;
@@ -112,10 +112,14 @@ export const JobSearchHero: React.FC<JobSearchHeroProps> = ({
     >
       {/* Background Image */}
       <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
-        <img
+        <GlobalImage
           src={bgImage}
           alt={imageAlt}
-          className="w-full h-full object-cover object-right md:object-[80%_center] xl:object-[right_-101px_top_-245px]"
+          fill
+          priority
+          sizes="100vw"
+          className="object-right md:object-[80%_center] xl:object-[right_-101px_top_-245px]"
+          containerClassName="size-full bg-transparent"
         />
         {/* Figma Rectangle 40081 Gradient overlay */}
         <div

@@ -116,7 +116,7 @@ export const RelatedPostsSection: React.FC<RelatedPostsSectionProps> = ({
   return (
     <section
       aria-label={defaultTitle}
-      className={`relative w-full overflow-hidden bg-white py-12 sm:py-16 xl:py-24 ${className}`.trim()}
+      className={`relative w-full overflow-hidden bg-white py-5 xl:py-20 ${className}`.trim()}
     >
       {/* Top Divider (Rectangle 40098: 1680px, 2px, #D9D9D9) */}
       <Container className="mb-10 sm:mb-14 xl:mb-16">
@@ -127,7 +127,7 @@ export const RelatedPostsSection: React.FC<RelatedPostsSectionProps> = ({
         {/* Header Row */}
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <h2
-            className="font-serif text-[2.5rem] font-normal leading-[1.2] text-[#D31E2D] sm:text-[3.375rem] xl:text-[4.5rem] xl:leading-[5.375rem]"
+            className="font-serif text-[2.5rem] font-normal text-[#D31E2D] sm:text-[3.375rem] xl:text-[4.5rem]"
             style={{ fontFamily: "'DM Serif Text', serif" }}
           >
             {defaultTitle}
@@ -245,7 +245,7 @@ export const RelatedPostsSection: React.FC<RelatedPostsSectionProps> = ({
                   {/* Meta row + animated arrow */}
                   <div className="flex items-center justify-between gap-4">
                     <span
-                      className="font-sans text-[1.125rem] font-normal leading-[150%] text-[#000000] sm:text-[1.25rem] xl:text-[1.375rem] xl:leading-[2.0625rem]"
+                      className="font-sans text-[1.125rem] font-normal text-[#000000] sm:text-[1.25rem] xl:text-[1.375rem]"
                       style={{ fontFamily: "'Google Sans Flex', sans-serif" }}
                     >
                       {metaText}
@@ -269,7 +269,7 @@ export const RelatedPostsSection: React.FC<RelatedPostsSectionProps> = ({
 
                   {/* Title (Heading 03: DM Serif Text, 44px, line-height 53px) */}
                   <h3
-                    className="font-serif text-[1.75rem] font-normal leading-[1.2] text-[#000000] transition-colors duration-200 group-hover:text-[#D31E2D] sm:text-[2.25rem] xl:text-[2.75rem] xl:leading-[3.3125rem]"
+                    className="font-serif text-[1.75rem] font-normal text-[#000000] transition-colors duration-200 group-hover:text-[#D31E2D] sm:text-[2.25rem] xl:text-[2.75rem]"
                     style={{ fontFamily: "'DM Serif Text', serif" }}
                   >
                     <Link href={itemHref} className="focus:outline-none focus-visible:underline">

@@ -1,6 +1,7 @@
 'use client';
 
 import { cleanHeadingHtml, stripHtml } from '@/lib/utils/text';
+import { GlobalImage } from '@/components/atoms';
 
 export interface CriticalMissionCard {
   id?: string | number | null;
@@ -59,7 +60,16 @@ const DEFAULT_MISSIONS: CriticalMissionCard[] = [
 // Inline vector fallback icons matching Figma's icon box
 function MissionCardIcon({ index, iconUrl, title }: { index: number; iconUrl?: string | null; title?: string }) {
   if (iconUrl) {
-    return <img src={iconUrl} alt={title || 'Icon'} className="w-[2.25rem] h-[2.25rem] sm:w-[3rem] sm:h-[3rem] object-contain" />;
+    return (
+      <GlobalImage
+        src={iconUrl}
+        alt={title || 'Icon'}
+        width={48}
+        height={48}
+        className="h-[2.25rem] w-[2.25rem] object-contain sm:h-[3rem] sm:w-[3rem]"
+        containerClassName="bg-transparent"
+      />
+    );
   }
 
   // 6 distinctive medical / operational vector designs corresponding to the 6 cards in Figma
@@ -158,16 +168,16 @@ export function CriticalMissionsSection({
   return (
     <section
       aria-label={title || 'Critical Healthcare Missions'}
-      className="isolate relative mx-auto w-full max-w-[120rem] bg-white xl:mb-[3.75rem]"
+      className="isolate relative mx-auto w-full max-w-[120rem] bg-white"
     >
-      <div className="px-6 py-12 sm:px-6 sm:py-14 lg:px-10 xl:pt-[4.875rem] xl:pb-12 2xl:px-[7.5rem]">
+      <div className="px-6 py-5 xl:py-20 sm:px-6 lg:px-10 2xl:px-[7.5rem]">
         <div className="mx-auto flex w-full max-w-[105rem] flex-col items-start justify-between gap-8 sm:gap-10 xl:flex-row xl:gap-8 2xl:gap-[3.75rem]">
           <div className="w-full min-w-0 xl:sticky xl:top-[calc(var(--spacing-nav-h)+1.5rem)] xl:max-w-[53.125rem] xl:flex-1 xl:self-start 2xl:max-w-[56.5rem]">
-            <h2 className="font-serif text-section font-normal leading-[1.2] tracking-tight text-[#000000]">
+            <h2 className="font-serif text-section font-normal tracking-tight text-[#000000] max-xl:text-[2rem] max-xl:leading-[2.5rem]">
               {renderTitle()}
             </h2>
             {description && (
-              <p className="mt-5 max-w-[51.25rem] font-sans text-[clamp(1.05rem,0.95rem+0.45vw,1.5rem)] font-normal leading-[1.6] text-[#000000] sm:mt-6 xl:mt-8 xl:leading-10">
+              <p className="mt-5 max-w-[51.25rem] font-sans text-[clamp(1.05rem,0.95rem+0.45vw,1.5rem)] font-normal text-[#000000] sm:mt-6 xl:mt-8 ">
                 {description}
               </p>
             )}
@@ -197,10 +207,10 @@ export function CriticalMissionsSection({
                     </div>
 
                     <div className="relative z-10 mt-5 xl:mt-auto">
-                      <h3 className="mb-2 font-serif text-[clamp(1.35rem,1.15rem+0.7vw,1.75rem)] font-normal leading-tight text-[#2F2F2F]">
+                      <h3 className="mb-2 font-serif text-[clamp(1.35rem,1.15rem+0.7vw,1.75rem)] font-normal text-[#2F2F2F]">
                         <span dangerouslySetInnerHTML={{ __html: cleanHeadingHtml(card.title) }} />
                       </h3>
-                      <p className="line-clamp-4 max-w-[31.25rem] min-w-0 break-words font-sans text-[clamp(0.95rem,0.88rem+0.3vw,1.1875rem)] font-light leading-[1.45] text-[#212121]">
+                      <p className="line-clamp-4 max-w-[31.25rem] min-w-0 break-words font-sans text-[clamp(0.95rem,0.88rem+0.3vw,1.1875rem)] font-light text-[#212121]">
                         {stripHtml(card.description)}
                       </p>
                     </div>

@@ -1,8 +1,7 @@
 'use client';
 
 import React from 'react';
-import Image from 'next/image';
-import { Container } from '../atoms';
+import { Container, GlobalImage, Text } from '../atoms';
 import {
   AchievementGlassCard,
   type AchievementGlassCardProps,
@@ -44,13 +43,14 @@ function BandArrow({
   className?: string;
 }) {
   const icon = (
-    <Image
+    <GlobalImage
       src="/images/phase5/phase5-feature-prev.svg"
       alt=""
       fill
       sizes="60px"
       aria-hidden
-      className="size-full"
+      className="object-contain!"
+      containerClassName="size-full bg-transparent!"
     />
   );
 
@@ -75,11 +75,14 @@ function BandArrow({
 function Backdrop({ overlay }: { overlay: string }) {
   return (
     <>
-      <img
+      <GlobalImage
         src={ACHIEVEMENT_BG}
         alt=""
-        className="pointer-events-none absolute inset-0 size-full object-cover"
-        aria-hidden="true"
+        fill
+        aria-hidden
+        sizes="100vw"
+        className="object-cover"
+        containerClassName="pointer-events-none absolute inset-0 bg-transparent"
       />
       <div
         className="absolute inset-0"
@@ -304,7 +307,7 @@ export const OurAchievementsSection: React.FC<OurAchievementsSectionProps> = ({
   return (
     <section
       aria-labelledby="our-achievements-heading"
-      className="relative isolate"
+      className="relative isolate xl:mb-10"
     >
       <h2 id="our-achievements-heading" className="sr-only">
         {headingText}
@@ -321,7 +324,7 @@ export const OurAchievementsSection: React.FC<OurAchievementsSectionProps> = ({
         >
           <p
             aria-hidden="true"
-            className="absolute top-[8.22%] left-1/2 -translate-x-1/2 font-serif text-section leading-[1.2] whitespace-nowrap text-white"
+            className="absolute top-[8.22%] left-1/2 -translate-x-1/2 font-serif text-section whitespace-nowrap text-white"
           >
             {headingText}
           </p>
@@ -348,7 +351,7 @@ export const OurAchievementsSection: React.FC<OurAchievementsSectionProps> = ({
                       playId={statsPlayId}
                     />
                   </dd>
-                  <dt className="mt-4 font-sans text-[clamp(1.5rem,1.66vw,32px)] leading-tight font-medium whitespace-nowrap text-white">
+                  <dt className="mt-4 font-sans text-[clamp(1.5rem,1.66vw,32px)] font-medium whitespace-nowrap text-white">
                     {stat.label}
                   </dt>
                 </div>
@@ -377,7 +380,7 @@ export const OurAchievementsSection: React.FC<OurAchievementsSectionProps> = ({
       <div className="relative scroll-mt-24 xl:hidden">
         <Backdrop overlay={MOBILE_OVERLAY} />
 
-        <Container className="relative max-sm:px-5! pt-10 pb-10">
+        <Container className="relative max-sm:px-5! py-5">
           <div className="flex flex-col gap-3">
             <p
               aria-hidden="true"
@@ -385,7 +388,9 @@ export const OurAchievementsSection: React.FC<OurAchievementsSectionProps> = ({
             >
               {headingText}
             </p>
-            <p className="font-sans text-base leading-6 text-[#ebebeb]">{INTRO_COPY}</p>
+            <Text as="p" size="body" tone="inherit" className="text-base leading-[1.375rem] text-[#ebebeb]">
+              {INTRO_COPY}
+            </Text>
           </div>
 
           <div className="relative mt-10">
@@ -451,7 +456,7 @@ export const OurAchievementsSection: React.FC<OurAchievementsSectionProps> = ({
                           playId={mobileStatsPlayId}
                         />
                       </dd>
-                      <dt className="mt-2.5 font-sans text-sm sm:text-base leading-snug font-medium text-white/90">
+                      <dt className="mt-2.5 font-sans text-sm sm:text-base font-medium text-white/90">
                         {stat.label}
                       </dt>
                     </div>

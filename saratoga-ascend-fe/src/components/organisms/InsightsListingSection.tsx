@@ -113,18 +113,18 @@ export const InsightsListingSection: React.FC<InsightsListingSectionProps> = ({
   }, [pastPerformance]);
 
   return (
-    <section className="w-full bg-white py-16 md:py-24">
+    <section className="w-full bg-white py-5 xl:py-20">
       <div className="container mx-auto px-4 md:px-8 max-w-[105rem]">
         {/* Main Section Header */}
         {(mainHeading || mainSubheading) && (
           <div className="flex flex-col items-start gap-4 mb-16 md:mb-20 max-w-4xl">
             {mainHeading && (
-              <h1 className="text-[clamp(36px,4vw,64px)] leading-[1.2] font-serif font-normal text-[#D31E2D]">
+              <h1 className="text-[clamp(36px,4vw,64px)] font-serif font-normal text-[#D31E2D]">
                 {mainHeading}
               </h1>
             )}
             {mainSubheading && (
-              <p className="text-[clamp(18px,1.6vw,26px)] leading-[1.4] text-[#0A0A0A] font-sans font-normal">
+              <p className="text-[clamp(18px,1.6vw,26px)] text-[#0A0A0A] font-sans font-normal">
                 {mainSubheading}
               </p>
             )}
@@ -139,12 +139,12 @@ export const InsightsListingSection: React.FC<InsightsListingSectionProps> = ({
               <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 w-full">
                 <div className="flex flex-col items-start gap-3 max-w-3xl">
                   {blogTitle && (
-                    <h2 className="text-[clamp(28px,2.5vw,44px)] leading-[1.25] font-serif font-normal text-[#0A0A0A]">
+                                                                             <h2 className="text-[clamp(28px,2.5vw,44px)] font-serif font-normal text-[#0A0A0A]">
                       {blogTitle}
                     </h2>
                   )}
                   {blogDescription && (
-                    <p className="text-[clamp(16px,1.2vw,20px)] leading-[1.5] text-[#555555] font-sans font-normal">
+                                                                             <p className="text-[clamp(16px,1.2vw,20px)] text-[#555555] font-sans font-normal">
                       {blogDescription}
                     </p>
                   )}
@@ -200,12 +200,12 @@ export const InsightsListingSection: React.FC<InsightsListingSectionProps> = ({
               <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 w-full">
                 <div className="flex flex-col items-start gap-3 max-w-3xl">
                   {newsTitle && (
-                    <h2 className="text-[clamp(28px,2.5vw,44px)] leading-[1.25] font-serif font-normal text-[#0A0A0A]">
+                    <h2 className="text-[clamp(28px,2.5vw,44px)] font-serif font-normal text-[#0A0A0A]">
                       {newsTitle}
                     </h2>
                   )}
                   {newsDescription && (
-                    <p className="text-[clamp(16px,1.2vw,20px)] leading-[1.5] text-[#555555] font-sans font-normal">
+                    <p className="text-[clamp(16px,1.2vw,20px)] text-[#555555] font-sans font-normal">
                       {newsDescription}
                     </p>
                   )}
@@ -261,12 +261,12 @@ export const InsightsListingSection: React.FC<InsightsListingSectionProps> = ({
               <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 w-full">
                 <div className="flex flex-col items-start gap-3 max-w-3xl">
                   {pastPerformanceTitle && (
-                    <h2 className="text-[clamp(28px,2.5vw,44px)] leading-[1.25] font-serif font-normal text-[#0A0A0A]">
+                    <h2 className="text-[clamp(28px,2.5vw,44px)] font-serif font-normal text-[#0A0A0A]">
                       {pastPerformanceTitle}
                     </h2>
                   )}
                   {pastPerformanceDescription && (
-                    <p className="text-[clamp(16px,1.2vw,20px)] leading-[1.5] text-[#555555] font-sans font-normal">
+                    <p className="text-[clamp(16px,1.2vw,20px)] text-[#555555] font-sans font-normal">
                       {pastPerformanceDescription}
                     </p>
                   )}

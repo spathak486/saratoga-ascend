@@ -1,6 +1,6 @@
 import React from 'react';
 import { stripHtml } from '@/lib/utils/text';
-import { Container, Section } from '../atoms';
+import { Container, GlobalImage, Section } from '../atoms';
 
 interface ContactDetailPart {
   text: string;
@@ -97,15 +97,18 @@ export const ContactOfficesSection: React.FC<ContactOfficesSectionProps> = ({
   <Section
     aria-labelledby="contact-offices-heading"
     tone="surface"
-    spacing="none"
+    spacing="lg"
     bleed
     className="overflow-hidden"
   >
     <div className="relative min-h-[42rem] xl:min-h-[calc(100vw*820/1922)]">
-      <img
+      <GlobalImage
         src={mapSrc}
         alt={mapAlt}
-        className="absolute inset-0 size-full object-cover"
+        fill
+        sizes="100vw"
+        className="object-cover"
+        containerClassName="absolute inset-0"
       />
       <h2 id="contact-offices-heading" className="sr-only">
         Office locations
@@ -129,27 +132,39 @@ export const ContactOfficesSection: React.FC<ContactOfficesSectionProps> = ({
         ))}
       </Container>
       <div className="pointer-events-none absolute top-[32%] left-[60%] z-10 hidden flex-col items-center xl:flex">
-        <p className="rounded-[1.667rem] bg-cta-gradient px-[1.3125rem] py-[0.4375rem] font-serif text-section-lead leading-none whitespace-nowrap text-brand-on-dark">
+        <p className="rounded-[1.667rem] bg-cta-gradient px-[1.3125rem] py-[0.4375rem] font-serif text-section-lead leading-none whitespace-nowrap text-brand-on-dark max-xl:text-base max-xl:leading-5">
           {markerLabel}
         </p>
-        <img src="/images/contact/offices/stem.svg" alt="" width={1.82413} height={65.6687} />
+        <GlobalImage
+          src="/images/contact/offices/stem.svg"
+          alt=""
+          width={1.82413}
+          height={65.6687}
+          unoptimized
+          className="object-fill"
+          containerClassName="bg-transparent"
+        />
         <span
           className="grid place-items-center"
           style={{ width: '36.4826px', height: '36.4826px' }}
         >
-          <img
+          <GlobalImage
             src="/images/contact/offices/pin.svg"
             alt=""
             width={36.4826}
             height={36.4826}
-            className="col-start-1 row-start-1 origin-center animate-locator-pulse"
+            unoptimized
+            className="object-contain"
+            containerClassName="col-start-1 row-start-1 origin-center animate-locator-pulse overflow-visible bg-transparent"
           />
-          <img
+          <GlobalImage
             src="/images/contact/offices/pin-dot.svg"
             alt=""
             width={10.9448}
             height={10.9448}
-            className="relative z-10 col-start-1 row-start-1"
+            unoptimized
+            className="object-contain"
+            containerClassName="relative z-10 col-start-1 row-start-1 bg-transparent"
           />
         </span>
       </div>

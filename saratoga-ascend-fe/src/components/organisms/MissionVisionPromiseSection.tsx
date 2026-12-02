@@ -3,7 +3,7 @@
 import { cleanHeadingHtml, stripHtml } from '@/lib/utils/text';
 
 import React, { useState, useEffect, useRef } from 'react';
-import Image from 'next/image';
+import { GlobalImage } from '../atoms';
 
 export interface MissionVisionPromiseCard {
   id?: string;
@@ -149,12 +149,14 @@ function CardIconRenderer({
 
   return (
     <div className="relative size-[clamp(44px,3.2vw,62px)]">
-      <Image
+      <GlobalImage
         src={iconUrl}
         alt={altText || title}
         fill
         unoptimized
-        className="object-contain"
+        sizes="62px"
+        className="object-contain!"
+        containerClassName="size-full bg-transparent!"
         onError={() => setImgError(true)}
       />
     </div>
@@ -252,17 +254,17 @@ export const MissionVisionPromiseSection: React.FC<MissionVisionPromiseSectionPr
     <section
       aria-label={finalTitle}
       /* Figma: width: 1920px; height: 990px; background: #F6F6F6; */
-      className="relative mx-auto my-0 flex w-full max-w-[120rem] flex-col justify-center overflow-hidden bg-[#F6F6F6] py-12 sm:py-14 lg:min-h-[clamp(850px,51.56vw,990px)] lg:py-[5rem]"
+      className="relative mx-auto my-0 flex w-full max-w-[120rem] flex-col justify-center overflow-hidden bg-[#F6F6F6] py-5 xl:py-20 lg:min-h-[clamp(850px,51.56vw,990px)]"
     >
       {/* Background Graphic: Figma ChatGPT Image Oct 5, 2026, 10_17_40 PM 1 */}
       <div className="absolute inset-0 w-full h-full pointer-events-none select-none z-0">
-        <Image
+        <GlobalImage
           src={bgSrc}
           alt="Mission Vision & Promise background decoration"
           fill
-          unoptimized
-          priority={false}
-          className="object-cover object-top lg:object-center opacity-85"
+          sizes="100vw"
+          className="object-top lg:object-center opacity-85"
+          containerClassName="size-full bg-transparent!"
           onError={() => {
             if (bgSrc !== DEFAULT_BG) {
               setBgSrc(DEFAULT_BG);
@@ -277,13 +279,13 @@ export const MissionVisionPromiseSection: React.FC<MissionVisionPromiseSectionPr
         {/* Frame 2147226356 / Frame 610: Header Section */}
         <div className="flex flex-col items-start gap-3 sm:gap-4 max-w-[105rem] mb-8 lg:mb-[clamp(2rem,3.125vw,3.75rem)]">
           {/* Heading: Figma DM Serif Text, 72px, line-height: 120% (86px), color: #000000 */}
-          <h2 className="font-serif font-normal text-section leading-[1.2] text-black tracking-tight">
+          <h2 className="font-serif font-normal text-section text-black tracking-tight max-xl:text-[2rem] max-xl:leading-[2.5rem]">
             {renderTitle()}
           </h2>
 
           {/* Subheading: Figma Google Sans Flex, 30px, line-height: 40px (133%), color: #000000, max-w: 917px */}
           {finalDescription && (
-            <p className="font-sans font-normal text-[clamp(1.125rem,1.56vw,1.875rem)] leading-[clamp(1.65rem,2.08vw,2.5rem)] text-black max-w-[57.3125rem]">
+            <p className="font-sans font-normal text-section-lead text-black max-w-[57.3125rem] max-xl:text-base max-xl:leading-[1.375rem]">
               {finalDescription}
             </p>
           )}
@@ -342,7 +344,7 @@ export const MissionVisionPromiseSection: React.FC<MissionVisionPromiseSectionPr
 
                 {/* Title: DM Serif 52, tracking -1px */}
                 <h3
-                  className={`w-full min-w-0 break-words font-serif text-[clamp(2rem,2.7vw,3.25rem)] font-normal leading-[1.2] tracking-[-0.0625rem] text-center transition-colors duration-300 ${
+                  className={`w-full min-w-0 break-words font-serif text-[clamp(2rem,2.7vw,3.25rem)] font-normal tracking-[-0.0625rem] text-center transition-colors duration-300 ${
                     isCardHighlighted ? 'text-white' : 'text-[#2B88D9]'
                   }`}
                 >
@@ -360,7 +362,7 @@ export const MissionVisionPromiseSection: React.FC<MissionVisionPromiseSectionPr
 
                 {/* Body: 24px / 1.6 — 23px under rule */}
                 <p
-                  className={`mt-[1.4375rem] w-full min-w-0 break-words text-center font-sans text-[clamp(0.95rem,0.85rem+0.4vw,1.5rem)] font-normal leading-[1.6] transition-colors duration-300 ${
+                  className={`mt-[1.4375rem] w-full min-w-0 break-words text-center font-sans text-[clamp(0.95rem,0.85rem+0.4vw,1.5rem)] font-normal transition-colors duration-300 ${
                     isCardHighlighted ? 'text-white' : 'text-black'
                   }`}
                 >

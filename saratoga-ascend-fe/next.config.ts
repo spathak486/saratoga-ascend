@@ -16,6 +16,11 @@ const nextConfig: NextConfig = {
   images: {
     qualities: [75, 90],
     formats: ['image/avif', 'image/webp'],
+    // Local SVGs (ticks, footer marks, contact arrows) go through next/image.
+    // Attachment + a sandboxed CSP keep a malicious SVG from executing script.
+    dangerouslyAllowSVG: true,
+    contentDispositionType: 'attachment',
+    contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;",
     remotePatterns: [
       {
         protocol: 'http',

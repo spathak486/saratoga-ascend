@@ -32,10 +32,10 @@ export const StatCardsSection: React.FC<StatCardsSectionProps> = ({
   return (
     <section
       id={id}
-      className={`my-4 w-full max-w-[65.875rem] scroll-mt-28 sm:my-6 xl:my-8 ${className}`}
+      className={`w-full max-w-[65.875rem] scroll-mt-28 py-5 xl:py-20 ${className}`}
     >
       {title && (
-        <h2 className="mb-4 font-serif text-[1.5rem] font-normal capitalize leading-[1.2] tracking-[-0.02em] text-ink sm:mb-5 sm:text-[2rem] xl:mb-6 xl:text-[2.5rem]">
+        <h2 className="mb-4 font-serif text-[1.5rem] font-normal capitalize tracking-[-0.02em] text-ink sm:mb-5 sm:text-[2rem] xl:mb-6 xl:text-[2.5rem]">
           {stripHtml(title)}
         </h2>
       )}
@@ -67,7 +67,7 @@ export const StatCardsSection: React.FC<StatCardsSectionProps> = ({
             </div>
 
             {/* Description Text */}
-            <p className="line-clamp-4 min-w-0 break-words font-sans font-normal text-[1rem] sm:text-[1.125rem] leading-[150%] text-[#4A4A4A]">
+            <p className="line-clamp-4 min-w-0 break-words font-sans font-normal text-[1rem] sm:text-[1.125rem] text-[#4A4A4A]">
               {stripHtml(card.description)}
             </p>
           </div>

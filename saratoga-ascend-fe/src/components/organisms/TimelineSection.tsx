@@ -38,10 +38,10 @@ export const TimelineSection: React.FC<TimelineSectionProps> = ({
   return (
     <div
       id={id}
-      className={`my-6 sm:my-8 xl:my-10 w-full max-w-[65.875rem] scroll-mt-28 ${className}`.trim()}
+      className={`w-full max-w-[65.875rem] scroll-mt-28 py-5 xl:py-20 ${className}`.trim()}
     >
       {sectionTitle && (
-        <h2 className="mb-8 font-serif text-3xl sm:text-4xl text-[#00162D] tracking-tight">
+        <h2 className="mb-8 font-serif text-section tracking-tight text-[#00162D] max-xl:text-[2rem] max-xl:leading-[2.5rem]">
           {stripHtml(sectionTitle)}
         </h2>
       )}
@@ -78,17 +78,17 @@ export const TimelineSection: React.FC<TimelineSectionProps> = ({
                 {/* Content Block */}
                 <div className="flex flex-col items-start w-full">
                   {/* Timeframe Tag: DM Serif Text, 18px uppercase */}
-                  <span className="font-serif font-normal text-sm sm:text-base xl:text-[1.125rem] leading-[1.75rem] tracking-[0.1681rem] uppercase text-[#919191] mb-1 sm:mb-2">
+                  <span className="font-serif font-normal text-sm sm:text-base xl:text-[1.125rem] tracking-[0.1681rem] uppercase text-[#919191] mb-1 sm:mb-2">
                     {step.timeframe}
                   </span>
 
                   {/* Heading 3: DM Serif Text, 30px */}
-                  <h3 className="font-serif font-normal text-2xl sm:text-[1.75rem] xl:text-[1.875rem] leading-[1.3] xl:leading-[2.875rem] text-[#00162D] mb-2 sm:mb-2.5">
+                  <h3 className="font-serif font-normal text-2xl sm:text-[1.75rem] xl:text-[1.875rem] text-[#00162D] mb-2 sm:mb-2.5">
                     {stripHtml(step.title)}
                   </h3>
 
                   {/* Description: Google Sans Flex, 24px (160% line height) */}
-                  <p className="font-sans font-normal text-base sm:text-lg xl:text-[1.5rem] leading-relaxed xl:leading-[2.375rem] text-[#5A5A5A] max-w-[61.125rem]">
+                  <p className="font-sans font-normal text-base sm:text-lg xl:text-[1.5rem] text-[#5A5A5A] max-w-[61.125rem]">
                     {stripHtml(step.description)}
                   </p>
                 </div>

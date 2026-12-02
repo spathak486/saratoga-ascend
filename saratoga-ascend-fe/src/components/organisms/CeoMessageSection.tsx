@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import Image from 'next/image';
+import { GlobalImage, Heading } from '@/components/atoms';
 
 export interface CeoMessageSectionProps {
   title?: string;
@@ -29,17 +29,17 @@ function renderHeading(title?: string, highlight?: string) {
 
   if (!rawHighlight) {
     return (
-      <h2 className="font-serif text-[clamp(2.5rem,1.8rem+3vw,4.5rem)] font-normal leading-[1.15] text-[#000000] tracking-[-0.01em]">
+      <Heading level={2} size="section" tone="inherit" className="tracking-[-0.01em] text-[#000000] max-xl:text-[2rem] max-xl:leading-[2.5rem]">
         {rawTitle}
-      </h2>
+      </Heading>
     );
   }
 
   if (!rawTitle) {
     return (
-      <h2 className="font-serif text-[clamp(2.5rem,1.8rem+3vw,4.5rem)] font-normal leading-[1.15] text-[#000000] tracking-[-0.01em]">
+      <Heading level={2} size="section" tone="inherit" className="tracking-[-0.01em] text-[#000000] max-xl:text-[2rem] max-xl:leading-[2.5rem]">
         <span className="text-[#F01424]">{rawHighlight}</span>
-      </h2>
+      </Heading>
     );
   }
 
@@ -49,7 +49,7 @@ function renderHeading(title?: string, highlight?: string) {
   if (regex.test(rawTitle)) {
     const parts = rawTitle.split(regex);
     return (
-      <h2 className="font-serif text-[clamp(2.5rem,1.8rem+3vw,4.5rem)] font-normal leading-[1.15] text-[#000000] tracking-[-0.01em]">
+      <Heading level={2} size="section" tone="inherit" className="tracking-[-0.01em] text-[#000000] max-xl:text-[2rem] max-xl:leading-[2.5rem]">
         {parts.map((part, i) =>
           part.toLowerCase() === rawHighlight.toLowerCase() ? (
             <span key={i} className="text-[#F01424]">{part}</span>
@@ -57,15 +57,15 @@ function renderHeading(title?: string, highlight?: string) {
             <span key={i}>{part}</span>
           )
         )}
-      </h2>
+      </Heading>
     );
   }
 
   return (
-    <h2 className="font-serif text-[clamp(2.5rem,1.8rem+3vw,4.5rem)] font-normal leading-[1.15] text-[#000000] tracking-[-0.01em]">
+    <Heading level={2} size="section" tone="inherit" className="tracking-[-0.01em] text-[#000000] max-xl:text-[2rem] max-xl:leading-[2.5rem]">
       <span>{rawTitle} </span>
       <span className="text-[#F01424]">{rawHighlight}</span>
-    </h2>
+    </Heading>
   );
 }
 
@@ -125,7 +125,7 @@ export const CeoMessageSection: React.FC<CeoMessageSectionProps> = ({
       {/* Main: stack on mobile/tablet; desktop height */}
       <div className="relative z-10 mx-auto flex w-full max-w-[1920px] flex-col overflow-hidden lg:min-h-[720px] lg:flex-row lg:items-center xl:min-h-[780px] 2xl:h-[838px]">
         {/* Left Content Area (Figma Group 2085665634: left 135px, top 87px) */}
-        <div className="relative z-10 flex w-full flex-col justify-start px-5 pb-6 pt-10 sm:px-8 md:px-10 lg:max-w-[50vw] lg:min-h-[546px] lg:px-[6vw] lg:pb-10 lg:pt-14 2xl:max-w-[927px] 2xl:pl-[135px] 2xl:pr-4 2xl:pt-[87px]">
+        <div className="relative z-10 flex w-full flex-col justify-start px-5 py-5 sm:px-8 md:px-10 lg:max-w-[50vw] lg:min-h-[546px] lg:px-[6vw] xl:pt-[5.4375rem] xl:pb-[5.5rem] 2xl:max-w-[927px] 2xl:pl-[135px] 2xl:pr-4">
           {title && (
             <div className="mb-5 max-w-[831px] lg:mb-6 2xl:mb-8">
               {renderHeading(title, highlightTitle)}
@@ -134,7 +134,7 @@ export const CeoMessageSection: React.FC<CeoMessageSectionProps> = ({
 
           {description && (
             <div
-              className="prose max-w-[927px] space-y-4 font-sans text-[clamp(1rem,0.85rem+0.45vw,1.5rem)] font-normal leading-[160%] text-[#5A5A5A] xl:space-y-6 [&_p]:mb-4 [&_p:last-child]:mb-0 xl:[&_p]:mb-6"
+              className="prose max-w-[927px] space-y-4 font-sans text-body-lg font-normal text-[#5A5A5A] max-xl:text-base max-xl:leading-[1.375rem] xl:space-y-6 [&_p]:mb-4 [&_p]:max-xl:text-base [&_p]:max-xl:leading-[1.375rem] [&_p:last-child]:mb-0 xl:[&_p]:mb-6"
               dangerouslySetInnerHTML={{ __html: description }}
             />
           )}
@@ -168,23 +168,27 @@ export const CeoMessageSection: React.FC<CeoMessageSectionProps> = ({
             }}
             aria-hidden="true"
           >
-            <img
+            <GlobalImage
               src={wmSrc}
               alt=""
-              className="absolute h-[156.13%] left-[-0.02%] max-w-none top-[0.36%] w-[145.68%] object-cover pointer-events-none select-none"
+              fill
+              sizes="(max-width: 1536px) 40vw, 618px"
+              className="pointer-events-none select-none object-cover"
+              containerClassName="pointer-events-none absolute top-[0.36%] left-[-0.02%] h-[156.13%] w-[145.68%] max-w-none bg-transparent"
+              onError={() => setWmSrc(DEFAULT_IMAGE_SRC)}
             />
           </div>
 
           {/* Foreground Portrait */}
           <div className="absolute top-0 right-[6vw] xl:right-[8vw] 2xl:right-auto 2xl:left-[1015px] bottom-0 z-[2] aspect-[717/838] h-full 2xl:w-[717px]">
-            <Image
+            <GlobalImage
               src={imgSrc}
               alt={`${authorName} - ${authorRole}`}
               fill
               sizes="(max-width: 1536px) 640px, 717px"
-              className="object-cover object-bottom drop-shadow-sm"
               priority
-              unoptimized
+              className="object-bottom drop-shadow-sm"
+              containerClassName="size-full bg-transparent!"
               onError={() => setImgSrc(DEFAULT_IMAGE_SRC)}
             />
           </div>
@@ -196,26 +200,26 @@ export const CeoMessageSection: React.FC<CeoMessageSectionProps> = ({
             className="absolute right-0 bottom-0 z-[1] h-[20rem] w-[16rem] translate-x-4 opacity-40 grayscale contrast-125 sm:h-[26rem] sm:w-[22rem] sm:translate-x-6"
             aria-hidden="true"
           >
-            <Image
+            <GlobalImage
               src={wmSrc}
               alt=""
               fill
               sizes="(max-width: 768px) 256px, 352px"
-              className="object-cover object-bottom"
               priority
-              unoptimized
+              className="object-bottom"
+              containerClassName="size-full bg-transparent!"
               onError={() => setWmSrc(DEFAULT_IMAGE_SRC)}
             />
           </div>
           <div className="relative z-[2] h-[22rem] w-[17rem] shrink-0 sm:h-[28rem] sm:w-[24rem]">
-            <Image
+            <GlobalImage
               src={imgSrc}
               alt={`${authorName} - ${authorRole}`}
               fill
               sizes="(max-width: 768px) 272px, 384px"
-              className="object-cover object-bottom drop-shadow-sm"
               priority
-              unoptimized
+              className="object-bottom drop-shadow-sm"
+              containerClassName="size-full bg-transparent!"
               onError={() => setImgSrc(DEFAULT_IMAGE_SRC)}
             />
           </div>

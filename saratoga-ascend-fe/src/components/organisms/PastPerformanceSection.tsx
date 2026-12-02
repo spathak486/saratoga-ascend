@@ -110,7 +110,8 @@ export const PastPerformanceSection: React.FC<PastPerformanceSectionProps> = ({
       aria-labelledby="past-performance-heading"
       tone="surface"
       spacing="none"
-      containerClassName="py-10 max-sm:px-5! max-sm:pt-10! max-sm:pb-5! sm:max-xl:pt-10! sm:max-xl:pb-5!"
+      className="py-5 xl:mb-[2.125rem] xl:py-10"
+      containerClassName="max-sm:px-5!"
     >
       <div className="flex flex-col gap-10 max-xl:gap-[1.875rem]">
         {(heading || subheading) && (
@@ -121,7 +122,7 @@ export const PastPerformanceSection: React.FC<PastPerformanceSectionProps> = ({
                 level={2}
                 size="section"
                 tone="inherit"
-                className="text-brand-cta-from max-xl:text-[2rem]! max-xl:leading-[2.5rem]! max-xl:font-normal"
+                className="text-brand-cta-from max-xl:text-[2rem] max-xl:leading-[2.5rem]"
               >
                 {stripHtml(heading)}
               </Heading>
@@ -130,7 +131,7 @@ export const PastPerformanceSection: React.FC<PastPerformanceSectionProps> = ({
               <Text
                 size="sectionLead"
                 tone="inherit"
-                className="text-ink max-xl:text-base! max-xl:leading-6! max-xl:font-normal"
+                className="text-ink max-xl:text-base max-xl:leading-[1.375rem]"
               >
                 {subheading}
               </Text>

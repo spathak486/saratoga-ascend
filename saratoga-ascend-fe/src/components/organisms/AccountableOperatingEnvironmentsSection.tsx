@@ -3,7 +3,7 @@
 import { cleanHeadingHtml, stripHtml } from '@/lib/utils/text';
 
 import React, { useRef, useState, useEffect } from 'react';
-import Image from 'next/image';
+import { GlobalImage, Heading, Text } from '@/components/atoms';
 
 export interface OperatingEnvironmentCardItem {
   id?: string | number | null;
@@ -284,15 +284,15 @@ export function AccountableOperatingEnvironmentsSection({
         gutter (px-page → --spacing-gutter, up to 120px) so the inset always
         renders; title and first card share the same left edge as the nav.
       */
-      className="relative mx-auto flex w-full max-w-home flex-col justify-between overflow-x-clip bg-white px-page py-12 max-sm:px-6! md:min-h-[61rem] md:py-[5rem]"
+      className="relative mx-auto flex w-full max-w-home flex-col justify-between overflow-x-clip bg-white px-page py-5 max-sm:px-6! xl:py-20 md:min-h-[61rem]"
     >
       <div className="w-full">
         <div className="flex w-full flex-col justify-between gap-8 pb-[5rem] lg:flex-row lg:items-end">
           <div className="max-w-[60rem]">
             {/* Title: DM Serif Text, 72px, line-height: 1.2, #0A0A0A */}
-            <h2 className="font-serif text-section leading-[1.2] font-normal tracking-normal text-ink">
+            <Heading level={2} size="section" tone="inherit" className="font-normal tracking-normal text-ink max-xl:text-[2rem] max-xl:leading-[2.5rem]">
               {renderTitle()}
-            </h2>
+            </Heading>
           </div>
 
           {/* Carousel Arrows (Hidden on mobile < md) */}
@@ -405,12 +405,14 @@ export function AccountableOperatingEnvironmentsSection({
                 <div className="relative z-10 pt-[0.3063rem] pl-[1.9587rem]">
                   {iconUrl ? (
                     <div className="relative size-20 md:size-[6.25rem]">
-                      <Image
+                      <GlobalImage
                         src={normalizeImageSrc(iconUrl)}
                         alt={stripHtml(card.title)}
                         fill
                         unoptimized
-                        className="object-contain"
+                        sizes="100px"
+                        className="object-contain!"
+                        containerClassName="size-full bg-transparent!"
                       />
                     </div>
                   ) : (
@@ -433,14 +435,13 @@ export function AccountableOperatingEnvironmentsSection({
                   }`}
                 >
                   {/* Title: DM Serif Text 32 / Primary-Blue #022E4C */}
-                  <h3 className="mb-3 font-['DM_Serif_Text'] text-2xl leading-9 font-normal text-[#022E4C] sm:text-[1.75rem] md:mb-4 md:text-[2rem] md:leading-[normal]">
+                  <Heading level={3} size="statLabel" tone="inherit" className="mb-3 text-[#022E4C] md:mb-4">
                     <span dangerouslySetInnerHTML={{ __html: cleanHeadingHtml(card.title) }} />
-                  </h3>
+                  </Heading>
 
-                  {/* Body: Google Sans Flex 20 / lh 35 / #000 */}
-                  <p className="line-clamp-4 min-w-0 break-words font-['Google_Sans_Flex'] text-base leading-7 font-normal text-black sm:text-lg md:text-[1.25rem] md:leading-[2.1875rem]">
+                  <Text size="body" tone="inherit" className="line-clamp-4 min-w-0 break-words text-[1.25rem]! leading-[2.1875rem]! text-black">
                     {stripHtml(card.description)}
-                  </p>
+                  </Text>
                 </div>
               </div>
             );

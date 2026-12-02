@@ -1,6 +1,6 @@
 import { stripHtml } from '@/lib/utils/text';
 import React from 'react';
-import { Container, Heading } from '../atoms';
+import { Container, Heading, Text } from '../atoms';
 import { LatestNewsCard, type LatestNewsCardProps } from '../molecules/LatestNewsCard';
 import { LatestNewsCarousel } from '../molecules/LatestNewsCarousel';
 import { strapiUrl, strapiToken } from '@/lib/api/config';
@@ -97,24 +97,29 @@ export const LatestNewsSection = async ({
   return (
     <section
       aria-labelledby="latest-news-heading"
-      className="bg-latest-news relative overflow-hidden"
+      className="bg-latest-news relative overflow-hidden py-5 xl:pt-10 xl:pb-[4.9375rem]"
     >
-      {/* Desktop padding/gaps from Figma 2243:3792 — 40px top, 40px header→cards, ~80px bottom */}
-      <Container className="pt-10 pb-[4.9375rem] max-sm:px-5! max-xl:py-10! sm:max-xl:px-[var(--spacing-gutter)]! md:px-8 md:py-12">
+      {/* Desktop padding from Figma 1899:2610 — 40px top, 40px header→cards, 79px bottom */}
+      <Container className="max-sm:px-5! sm:max-xl:px-[var(--spacing-gutter)]! md:px-8">
         <div className="flex flex-col items-start gap-3 xl:gap-[0.75rem]">
           <Heading
             id="latest-news-heading"
             level={2}
             size="section"
             tone="onDark"
-            className="text-left text-[clamp(2rem,1.3932rem+2.589vw,4.5rem)] font-normal leading-[1.2] text-white tracking-normal" style={{ fontFamily: "'DM Serif Text', serif" }}
+            className="text-left font-normal tracking-normal text-white max-xl:text-[2rem] max-xl:leading-[2.5rem]"
           >
             {stripHtml(title)}
           </Heading>
           {subTitle && (
-            <p className="font-sans text-left text-[clamp(1rem,0.85rem+0.6vw,1.875rem)] font-normal leading-[1.33] text-white xl:leading-[2.5rem]" style={{ fontFamily: "'Google Sans Flex', sans-serif" }}>
+            <Text
+              as="p"
+              size="sectionLead"
+              tone="inherit"
+              className="text-left text-white max-xl:text-base max-xl:leading-[1.375rem]"
+            >
               {stripHtml(subTitle)}
-            </p>
+            </Text>
           )}
         </div>
 

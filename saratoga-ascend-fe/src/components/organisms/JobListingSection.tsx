@@ -6,6 +6,7 @@ import { Job } from '@/lib/types/job';
 import { FALLBACK_JOBS } from '@/lib/data/fallbackJobs';
 import { JobFilterBar, FilterOption } from '@/components/molecules/JobFilterBar';
 import { JobCardAccordion } from '@/components/molecules/JobCardAccordion';
+import { Heading } from '@/components/atoms';
 
 interface JobListingSectionProps {
   heading?: string;
@@ -222,17 +223,17 @@ export const JobListingSection: React.FC<JobListingSectionProps> = ({
   const hasMore = visibleCount < jobs.length;
 
   return (
-    <section id="our-openings" className="w-full bg-[#FFFFFF] py-[4rem] xl:py-[6rem] px-6 md:px-10 xl:px-[5rem]">
+    <section id="our-openings" className="w-full bg-[#FFFFFF] py-5 xl:py-20 px-6 md:px-10 xl:px-[5rem]">
       <div className="max-w-[105rem] mx-auto flex flex-col gap-10">
         {/* Header & Meta Row (Group 2085665770) */}
         <div className="flex flex-col gap-6">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div>
-              <h2 className="font-serif text-[2.625rem] md:text-[3.5rem] xl:text-[4.5rem] text-[#1C1C1C] leading-[115%]">
+              <Heading level={2} size="section" tone="inherit" className="text-[#1C1C1C] max-xl:text-[2rem] max-xl:leading-[2.5rem]">
                 {heading}
-              </h2>
+              </Heading>
               {subheading && (
-                <p className="font-sans text-[1.125rem] md:text-[1.375rem] xl:text-[1.5rem] text-[#1C1C1C] leading-[150%] max-w-[56.25rem] mt-4">
+                <p className="mt-4 max-w-[56.25rem] font-sans text-body-lg font-medium leading-[1.6] text-[#1C1C1C] max-xl:text-base max-xl:font-normal max-xl:leading-[1.375rem]">
                   {subheading}
                 </p>
               )}

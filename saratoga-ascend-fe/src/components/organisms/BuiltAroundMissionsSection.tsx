@@ -3,6 +3,7 @@
 import { stripHtml } from '@/lib/utils/text';
 import React from 'react';
 import { cleanHeadingHtml } from '@/lib/utils/text';
+import { Heading, Text } from '@/components/atoms';
 
 export interface NumberedCardItem {
   id?: string;
@@ -97,16 +98,16 @@ export const BuiltAroundMissionsSection: React.FC<BuiltAroundMissionsSectionProp
     return (
       <section
         aria-label={finalTitle || 'Why Contract'}
-        className="relative mx-auto my-0 flex w-full max-w-[120rem] flex-col justify-center overflow-hidden bg-white py-12 sm:py-16 lg:py-20 xl:py-[clamp(5rem,5.2vw,6.25rem)]"
+        className="relative mx-auto my-0 flex w-full max-w-[120rem] flex-col justify-center overflow-hidden bg-white py-5 xl:py-20"
       >
         <div className="relative z-10 w-full px-6 sm:px-10 lg:px-16 xl:px-[clamp(3.5rem,6.25vw,7.5rem)]">
           {/* Top Title */}
           <div className="mb-10 sm:mb-12 lg:mb-14 xl:mb-16 max-w-[90rem]">
-            <h2 className="font-serif font-normal text-section leading-[1.2] text-[#000000] tracking-tight">
+            <Heading level={2} size="section" tone="inherit" className="font-normal text-[#000000] tracking-tight max-xl:text-[2rem] max-xl:leading-[2.5rem]">
               {renderTitle()}
-            </h2>
+            </Heading>
             {finalDescription && (
-              <p className="mt-4 font-sans font-normal text-base sm:text-lg md:text-xl lg:text-2xl text-[#212121] leading-relaxed max-w-[75rem]">
+              <p className="mt-4 font-sans font-normal text-base sm:text-lg md:text-xl lg:text-2xl text-[#212121] max-w-[75rem]">
                 {finalDescription}
               </p>
             )}
@@ -141,14 +142,24 @@ export const BuiltAroundMissionsSection: React.FC<BuiltAroundMissionsSectionProp
                   {/* Group 2085664883: Title & Description */}
                   <div className="flex-1 flex flex-col justify-center min-w-0 pl-[1px]">
                     {/* Title: Google Sans Flex, 700, 28px, line-height: 28px */}
-                    <h3 className="font-sans font-bold text-xl lg:text-[1.75rem] leading-[1.15] lg:leading-[1.75rem] mb-2 sm:mb-2.5 text-[#212121] transition-colors duration-300 group-hover:text-white group-focus-visible:text-white motion-reduce:transition-none">
+                    <Heading
+                      level={3}
+                      size="subtitle"
+                      font="sans"
+                      tone="inherit"
+                      className="mb-2 font-sans! text-[2.5rem]! font-semibold! text-[#212121] [line-height:normal] transition-colors duration-300 group-hover:text-white group-focus-visible:text-white motion-reduce:transition-none sm:mb-2.5"
+                    >
                       {stripHtml(card.title)}
-                    </h3>
+                    </Heading>
 
                     {/* Description: DM Sans 18pt, 300, 24px, line-height: 40px (167%) */}
-                    <p className="font-sans font-light text-base lg:text-[1.5rem] leading-snug lg:leading-[2.5rem] text-[#212121] transition-colors duration-300 group-hover:text-white group-focus-visible:text-white motion-reduce:transition-none">
+                    <Text
+                      size="body"
+                      tone="inherit"
+                      className="font-light text-[#212121] transition-colors duration-300 group-hover:text-white group-focus-visible:text-white motion-reduce:transition-none"
+                    >
                       {stripHtml(card.description)}
-                    </p>
+                    </Text>
                   </div>
                 </div>
               );
@@ -165,18 +176,18 @@ export const BuiltAroundMissionsSection: React.FC<BuiltAroundMissionsSectionProp
   return (
     <section
       aria-label={finalTitle}
-      className="relative mx-auto my-0 flex w-full max-w-[120rem] flex-col justify-center overflow-hidden bg-white py-12 sm:py-14 lg:min-h-[clamp(720px,41.6vw,799px)] lg:py-[clamp(3.5rem,4.16vw,5rem)]"
+      className="relative mx-auto my-0 flex w-full max-w-[120rem] flex-col justify-center overflow-hidden bg-white py-5 xl:py-20 lg:min-h-[clamp(720px,41.6vw,799px)]"
     >
       <div className="relative z-10 w-full px-6 sm:px-10 lg:px-[clamp(2.5rem,6.25vw,7.5rem)]">
         <div className="flex flex-col lg:flex-row items-center justify-between gap-12 lg:gap-14 xl:gap-[clamp(3rem,6.3vw,7.56rem)]">
           {/* Left Column: Title, Description, Callout */}
           <div className="w-full lg:flex-1 lg:max-w-[59.375rem] flex flex-col justify-center">
-            <h2 className="font-serif font-normal text-section leading-[1.2] text-[#000000] tracking-tight mb-5 lg:mb-[clamp(1.5rem,1.8vw,2.25rem)] max-w-[54.875rem]">
+            <Heading level={2} size="section" tone="inherit" className="mb-5 max-w-[54.875rem] font-normal tracking-tight text-[#000000] max-xl:text-[2rem] max-xl:leading-[2.5rem] lg:mb-[clamp(1.5rem,1.8vw,2.25rem)]">
               {renderTitle()}
-            </h2>
+            </Heading>
 
             {finalDescription && (
-              <p className="font-sans font-normal text-[clamp(1.05rem,1.56vw,1.875rem)] leading-[clamp(1.6rem,2.08vw,2.5rem)] text-[#0A0A0A] mb-8 lg:mb-[clamp(2rem,2.6vw,3.125rem)] max-w-[57.3125rem]">
+              <p className="mb-8 max-w-[57.3125rem] font-sans text-section-lead font-normal text-[#0A0A0A] max-xl:text-base max-xl:leading-[1.375rem] lg:mb-[clamp(2rem,2.6vw,3.125rem)]">
                 {finalDescription}
               </p>
             )}
@@ -189,7 +200,7 @@ export const BuiltAroundMissionsSection: React.FC<BuiltAroundMissionsSectionProp
                   }}
                   className="ml-[0.4375rem] w-[calc(100%-7px)] rounded-r-[1.25rem] rounded-l-[0.25rem] p-6 sm:p-7 lg:py-[clamp(1.5rem,1.7vw,2rem)] lg:px-[clamp(1.5rem,2.1vw,2.5rem)] flex items-center"
                 >
-                  <p className="font-sans font-medium text-[clamp(1rem,1.56vw,1.875rem)] leading-[clamp(1.55rem,2.08vw,2.5rem)] text-[#0A0A0A] max-w-[55.25rem]">
+                  <p className="font-sans font-medium text-[clamp(1rem,1.56vw,1.875rem)] text-[#0A0A0A] max-w-[55.25rem]">
                     {finalCalloutHighlight && (
                       <span className="font-semibold text-[#0A0A0A] mr-1.5">
                         {finalCalloutHighlight}
@@ -225,13 +236,23 @@ export const BuiltAroundMissionsSection: React.FC<BuiltAroundMissionsSectionProp
                   />
 
                   <div className="flex-1 flex flex-col justify-center">
-                    <h3 className="font-sans font-bold text-[clamp(1.125rem,1.25vw,1.5rem)] leading-[clamp(1.4rem,1.45vw,1.75rem)] mb-1 sm:mb-2 text-[#212121] transition-colors duration-300 group-hover:text-white group-focus-visible:text-white motion-reduce:transition-none">
+                    <Heading
+                      level={3}
+                      size="subtitle"
+                      font="sans"
+                      tone="inherit"
+                      className="mb-1 font-sans! text-[1.5rem]! font-bold! leading-7! text-[#212121] transition-colors duration-300 group-hover:text-white group-focus-visible:text-white motion-reduce:transition-none sm:mb-2"
+                    >
                       {stripHtml(card.title)}
-                    </h3>
+                    </Heading>
 
-                    <p className="line-clamp-4 min-w-0 break-words font-sans font-light text-[clamp(0.95rem,1.04vw,1.25rem)] leading-[clamp(1.35rem,1.45vw,1.75rem)] text-[#212121] transition-colors duration-300 group-hover:text-white group-focus-visible:text-white motion-reduce:transition-none">
+                    <Text
+                      size="body"
+                      tone="inherit"
+                      className="line-clamp-4 min-w-0 break-words text-[1.25rem]! font-light! leading-7! text-[#212121] transition-colors duration-300 group-hover:text-white group-focus-visible:text-white motion-reduce:transition-none"
+                    >
                       {stripHtml(card.description)}
-                    </p>
+                    </Text>
                   </div>
                 </div>
               );

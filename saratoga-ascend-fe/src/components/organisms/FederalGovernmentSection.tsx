@@ -2,7 +2,7 @@
 
 import { stripHtml } from '@/lib/utils/text';
 import React from 'react';
-import { Heading, Text } from '../atoms';
+import { GlobalImage, Heading, Text } from '../atoms';
 
 export interface FederalGovernmentTag {
   text?: string | null;
@@ -142,7 +142,7 @@ function OverviewCard({
                   level={2}
                   size="subtitle"
                   tone="inherit"
-                  className="min-w-0 text-[#212121] max-sm:text-[24px]! max-sm:leading-[1.2] sm:max-xl:text-[30px]! sm:max-xl:leading-[1.2] xl:col-start-1 xl:row-start-1 xl:self-center [&_span[style*='color']]:font-semibold"
+                  className="min-w-0 text-[#212121] max-sm:text-[24px]! sm:max-xl:text-[30px]! xl:col-start-1 xl:row-start-1 xl:self-center [&_span[style*='color']]:font-semibold"
                 >
                   <span dangerouslySetInnerHTML={{ __html: cleanTitle }} />
                 </Heading>
@@ -160,7 +160,7 @@ function OverviewCard({
 
               <div className="flex min-w-0 flex-col xl:col-start-1 xl:row-start-2 xl:mt-[3.75rem]">
                 {card.subheading ? (
-                  <h3 className="max-w-[42.4375rem] font-sans text-[20px] leading-[1.2] font-semibold text-[#212121] sm:text-[28px] lg:max-w-full xl:max-w-[42.4375rem] xl:text-[clamp(1.5rem,1.1rem+1.1vw,2.375rem)]">
+                  <h3 className="max-w-[42.4375rem] font-sans text-[20px] font-semibold text-[#212121] sm:text-[28px] lg:max-w-full xl:max-w-[42.4375rem] xl:text-[clamp(1.5rem,1.1rem+1.1vw,2.375rem)]">
                     {card.subheading}
                   </h3>
                 ) : null}
@@ -169,7 +169,6 @@ function OverviewCard({
                     size="lead"
                     tone="inherit"
                     className="mt-5 line-clamp-5 max-w-[40.25rem] text-black lg:max-w-full xl:max-w-[40.25rem] xl:line-clamp-none"
-                    style={{ lineHeight: 1.6667 }}
                   >
                     {stripHtml(card.description)}
                   </Text>
@@ -217,14 +216,17 @@ function OverviewCard({
 
               {src ? (
                 <div className="relative aspect-[3/2] w-full min-w-0 overflow-hidden rounded-[1.5rem] border-[1.333px] border-brand-sky sm:aspect-[653/499] sm:rounded-[2.5rem] lg:aspect-[3/2] xl:aspect-[653/499] xl:col-start-2 xl:row-start-2 xl:mt-[3.75rem]">
-                  <img
+                  <GlobalImage
                     src={src}
                     alt={
                       card.image && typeof card.image === 'object'
                         ? card.image.alternativeText || card.title || ''
                         : card.title || ''
                     }
-                    className="absolute inset-0 size-full object-cover"
+                    fill
+                    sizes="(max-width: 1280px) 100vw, 653px"
+                    className="object-cover"
+                    containerClassName="absolute inset-0"
                   />
                 </div>
               ) : (
@@ -260,7 +262,7 @@ export function FederalGovernmentSection({
     >
       {title ? (
         <div className="mb-8 max-w-[93.375rem] text-center sm:mb-10 xl:mb-12 xl:pt-[7.333rem] xl:text-left">
-          <h2 className="font-serif text-section font-normal leading-[1.2] text-[#212121]">
+          <h2 className="font-serif text-section font-normal text-[#212121] max-xl:text-[2rem] max-xl:leading-[2.5rem]">
             {stripHtml(title)}
           </h2>
         </div>

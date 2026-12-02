@@ -2,9 +2,8 @@
 
 import { cleanHeadingHtml, stripHtml } from '@/lib/utils/text';
 import React, { useState } from 'react';
-import Image from 'next/image';
 import Link from 'next/link';
-import { Heading, Section, Text } from '../atoms';
+import { GlobalImage, Heading, Section, Text } from '../atoms';
 
 export interface AccordionItemData {
   id?: string | number | null;
@@ -75,7 +74,7 @@ export const FederalEnvironmentsSection: React.FC<FederalEnvironmentsSectionProp
       tone="surface"
       spacing="none"
       aria-labelledby={sectionTitle ? headingId : undefined}
-      className={`overflow-hidden bg-[#fafafa] py-[clamp(2.5rem,1.893rem+2.589vw,5rem)] ${className}`.trim()}
+      className={`overflow-hidden bg-[#fafafa] py-5 xl:py-20 ${className}`.trim()}
     >
       {/*
         Figma 2712:11003 is 1920×1318. Title is sans semibold 72, body 24/40,
@@ -91,7 +90,7 @@ export const FederalEnvironmentsSection: React.FC<FederalEnvironmentsSectionProp
               size="section"
               font="sans"
               tone="inherit"
-              className="font-semibold tracking-normal text-black [&_p]:m-0 [&_p]:font-[inherit] [&_p]:leading-[inherit] [&_p]:text-inherit"
+              className="font-semibold tracking-normal text-black max-xl:text-[2rem] max-xl:leading-[2.5rem] [&_p]:m-0 [&_p]:font-[inherit] [&_p]:leading-[inherit] [&_p]:text-inherit"
             >
               <span dangerouslySetInnerHTML={{ __html: cleanHeadingHtml(sectionTitle) }} />
             </Heading>
@@ -100,8 +99,7 @@ export const FederalEnvironmentsSection: React.FC<FederalEnvironmentsSectionProp
             <Text
               size="lead"
               tone="inherit"
-              className="mt-5 max-w-[min(100%,57.9375rem)] font-normal text-black"
-              style={{ lineHeight: 1.6667 }}
+              className="mt-5 max-w-[min(100%,57.9375rem)] font-normal text-black leading-[2.5rem]! max-xl:text-base! max-xl:leading-[1.25rem]!"
             >
               {stripHtml(description)}
             </Text>
@@ -121,12 +119,13 @@ export const FederalEnvironmentsSection: React.FC<FederalEnvironmentsSectionProp
               className="relative aspect-square w-full overflow-hidden rounded-[clamp(1.5rem,2vw,2.75rem)] bg-[#EAEFF4]"
             >
               {imageUrl ? (
-                <Image
+                <GlobalImage
                   src={imageUrl}
                   alt={card.image?.alternativeText || 'Federal Environment'}
                   fill
-                  className="object-cover"
                   sizes="(max-width: 1279px) 100vw, 827px"
+                  className="object-cover"
+                  containerClassName="absolute inset-0 bg-transparent!"
                 />
               ) : (
                 <div className="absolute inset-0 bg-[#EAEFF4]" />

@@ -2,6 +2,7 @@
 
 import { stripHtml } from '@/lib/utils/text';
 import React from 'react';
+import { GlobalImage, Heading } from '@/components/atoms';
 
 export interface EnvironmentCardItem {
   id?: string | number | null;
@@ -52,19 +53,19 @@ export function ExploreEnvironmentsSection({
   return (
     <section
       aria-label={cleanTitle ? cleanTitle.replace(/<[^>]*>/g, '') : 'Explore Environments'}
-      className="relative mx-auto flex w-full max-w-[120rem] flex-col bg-white px-page py-16 xl:py-20"
+      className="relative mx-auto flex w-full max-w-[120rem] flex-col bg-white px-page py-5 xl:py-20"
     >
       {(cleanTitle || desc) && (
         <div className="mb-10 w-full max-w-[80.625rem] xl:mb-[3.75rem]">
           {cleanTitle && (
             <HeadingTag
-              className="max-w-[69.3125rem] font-serif text-section font-normal text-black [&_span[style*='color']]:font-normal"
+              className="max-w-[69.3125rem] font-serif text-section font-normal text-black [&_span[style*='color']]:font-normal max-xl:text-[2rem] max-xl:leading-[2.5rem]"
               dangerouslySetInnerHTML={{ __html: cleanTitle }}
             />
           )}
 
           {desc && (
-            <p className="mt-5 max-w-[80.625rem] font-sans text-body-lg font-normal leading-[1.667] text-black">
+            <p className="mt-5 max-w-[80.625rem] font-sans text-body-lg font-normal text-black">
               {desc}
             </p>
           )}
@@ -91,23 +92,29 @@ export function ExploreEnvironmentsSection({
 
               <div className="relative z-10 flex min-w-0 flex-1 flex-col pr-[clamp(3.5rem,8vw,7.5rem)]">
                 <div className="flex min-w-0 items-center gap-7">
-                  <img
+                  <GlobalImage
                     src="/images/explore-environments/star.svg"
                     alt=""
-                    width="20.632"
-                    height="20.632"
-                    className="shrink-0"
+                    width={20.632}
+                    height={20.632}
+                    unoptimized
+                    className="object-contain"
+                    containerClassName="shrink-0 bg-transparent"
                   />
                   {card.title && (
-                    <h3
-                      className="min-w-0 font-serif text-[clamp(1.5rem,1.175rem+1vw,2.375rem)] font-normal leading-normal text-black"
-                      dangerouslySetInnerHTML={{ __html: cleanHeadingHtml(card.title) }}
-                    />
+                    <Heading
+                      level={3}
+                      size="subtitle"
+                      tone="inherit"
+                      className="min-w-0 font-normal text-black"
+                    >
+                      <span dangerouslySetInnerHTML={{ __html: cleanHeadingHtml(card.title) }} />
+                    </Heading>
                   )}
                 </div>
 
                 {card.description && (
-                  <p className="mt-[1.625rem] max-w-[43.75rem] pl-[calc(1.2895rem+1.75rem)] font-sans text-card-copy font-normal leading-[1.43] text-black">
+                  <p className="mt-[1.625rem] max-w-[43.75rem] pl-[calc(1.2895rem+1.75rem)] font-sans text-card-copy font-normal text-black">
                     {stripHtml(card.description)}
                   </p>
                 )}
@@ -126,11 +133,14 @@ export function ExploreEnvironmentsSection({
                         aria-hidden="true"
                       >
                         <span className="inline-flex rotate-90">
-                          <img
+                          <GlobalImage
                             src="/images/explore-environments/arrow.svg"
                             alt=""
-                            width="14.1667"
-                            height="20.9303"
+                            width={14.1667}
+                            height={20.9303}
+                            unoptimized
+                            className="object-contain"
+                            containerClassName="bg-transparent"
                           />
                         </span>
                       </span>

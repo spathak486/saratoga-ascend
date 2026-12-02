@@ -1,8 +1,8 @@
 'use client';
 
 import React from 'react';
-import Image from 'next/image';
 import Link from 'next/link';
+import { GlobalImage } from '@/components/atoms';
 
 export interface ProcurementAccessSectionProps {
   referenceTitle?: string | null;
@@ -68,7 +68,7 @@ export function ProcurementAccessSection({
   }
 
   return (
-    <section className="relative w-full max-w-[120rem] mx-auto py-8 sm:py-12 xl:py-16 px-4 sm:px-6 md:px-8 xl:px-12 2xl:px-[7.5rem] overflow-hidden">
+    <section className="relative w-full max-w-[120rem] mx-auto py-5 xl:py-20 px-4 sm:px-6 md:px-8 xl:px-12 2xl:px-[7.5rem] overflow-hidden">
       {/* Outer Banner Card: Figma Group 2085665798 & Rectangle 40171 (1680px x 654px, bg #F1F8FF, border-radius 50px) */}
       <div className="box-border relative w-full max-w-[105rem] mx-auto min-h-[30rem] xl:min-h-[37.5rem] 2xl:min-h-[40.875rem] bg-[#F1F8FF] rounded-[2rem] sm:rounded-[2.5rem] 2xl:rounded-[3.125rem] overflow-hidden p-6 sm:p-10 md:p-12 xl:p-14 2xl:py-[3.75rem] 2xl:px-[4.625rem] flex flex-col justify-center items-center">
         
@@ -85,12 +85,13 @@ export function ProcurementAccessSection({
                 className="w-full h-full object-cover scale-y-[-1]"
               />
             ) : (
-              <Image
+              <GlobalImage
                 src={bgUrl}
                 alt=""
                 fill
-                unoptimized
+                sizes="100vw"
                 className="object-cover scale-y-[-1]"
+                containerClassName="absolute inset-0 bg-transparent!"
               />
             )}
           </div>
@@ -113,7 +114,7 @@ export function ProcurementAccessSection({
           {/* CKEditor Description HTML: supports multiple paragraphs with Figma spacing */}
           {cleanDesc ? (
             <div
-              className="font-sans font-normal text-[1rem] sm:text-[1.1875rem] md:text-[1.3125rem] xl:text-[1.375rem] 2xl:text-[1.5rem] leading-[1.5] sm:leading-[1.6] 2xl:leading-[2.5rem] text-[#000000] max-w-[95.5rem] [&_p]:mb-6 sm:[&_p]:mb-8 2xl:[&_p]:mb-[2.5rem] last:[&_p]:mb-0 [&_span[style*='color']]:font-semibold"
+              className="font-sans font-normal text-[1rem] sm:text-[1.1875rem] md:text-[1.3125rem] xl:text-[1.375rem] 2xl:text-[1.5rem] text-[#000000] max-w-[95.5rem] [&_p]:mb-6 sm:[&_p]:mb-8 2xl:[&_p]:mb-[2.5rem] last:[&_p]:mb-0 [&_span[style*='color']]:font-semibold"
               style={{ fontFamily: "'Google Sans Flex', sans-serif" }}
               dangerouslySetInnerHTML={{ __html: cleanDesc }}
             />

@@ -2,7 +2,7 @@
 
 import { stripHtml } from '@/lib/utils/text';
 import React from 'react';
-import Image from 'next/image';
+import { GlobalImage } from '../atoms';
 
 export interface SupportingMissionSectionProps {
   title?: string | null;
@@ -45,7 +45,7 @@ export const SupportingMissionSection: React.FC<SupportingMissionSectionProps> =
   return (
     <section
       aria-label="Supporting the Missions"
-      className="relative isolate my-8 sm:my-12 xl:my-[clamp(2.5rem,4.167vw,5rem)] w-full overflow-hidden bg-white"
+      className="relative isolate w-full overflow-hidden bg-white"
     >
       <div className="relative w-full xl:min-h-[clamp(32rem,44.375vw,53.25rem)]">
         {/*
@@ -61,17 +61,17 @@ export const SupportingMissionSection: React.FC<SupportingMissionSectionProps> =
           Content column = gutter + 1680 (max-w-home + px-page).
           689 + 74 + 917 = 1680 at the 1920 artboard.
         */}
-        <div className="relative z-10 mx-auto flex w-full max-w-home flex-col items-center gap-8 px-6 sm:px-10 lg:px-page py-8 sm:py-12 xl:min-h-[clamp(32rem,44.375vw,53.25rem)] xl:flex-row xl:items-stretch xl:gap-[4.625rem] xl:py-0">
+        <div className="relative z-10 mx-auto flex w-full max-w-home flex-col items-center gap-8 px-6 py-5 sm:px-10 lg:px-page xl:min-h-[clamp(32rem,44.375vw,53.25rem)] xl:flex-row xl:items-stretch xl:gap-[4.625rem] xl:py-0">
           {/* Frame 2147226432 — 689×852 photo, 24px radius; full band height on desktop */}
           <div className="relative aspect-[4/5] sm:aspect-[689/852] w-full max-w-[28rem] sm:max-w-[34rem] xl:max-w-[43.0625rem] shrink-0 overflow-hidden rounded-[1.5rem] select-none shadow-md xl:shadow-none xl:aspect-auto xl:h-auto xl:min-h-[clamp(32rem,44.375vw,53.25rem)] xl:w-[clamp(18rem,35.885vw,43.0625rem)]">
-            <Image
+            <GlobalImage
               src={imgSrc}
               alt={title || 'Supporting Mission'}
               fill
-              unoptimized
               sizes="(max-width: 640px) 100vw, (max-width: 1279px) 550px, 689px"
-              className="object-cover object-center"
               priority
+              className="object-center"
+              containerClassName="size-full bg-transparent!"
               onError={() => {
                 if (resolvedSrc !== DEFAULT_IMAGE) {
                   setBrokenSrc(resolvedSrc);
@@ -88,7 +88,7 @@ export const SupportingMissionSection: React.FC<SupportingMissionSectionProps> =
           */}
           <div className="flex w-full min-w-0 max-w-[57.3125rem] flex-col text-white xl:flex-1 xl:pt-40 xl:pb-[10.375rem]">
             {title ? (
-              <h2 className="font-serif text-section font-normal tracking-normal text-white">
+              <h2 className="font-serif text-section font-normal tracking-normal text-white max-xl:text-[2rem] max-xl:leading-[2.5rem]">
                 {stripHtml(title)}
               </h2>
             ) : null}
@@ -96,7 +96,7 @@ export const SupportingMissionSection: React.FC<SupportingMissionSectionProps> =
           {description ? (
             description.includes('<') ? (
               <div
-                className="mt-10 font-sans text-section-lead font-normal tracking-normal text-white [&_p]:mb-[1.875rem] [&_p:last-child]:mb-0"
+                className="mt-10 font-sans text-section-lead font-normal tracking-normal text-white max-xl:text-base max-xl:leading-[1.375rem] [&_p]:mb-[1.875rem] [&_p]:max-xl:text-base [&_p]:max-xl:leading-[1.375rem] [&_p:last-child]:mb-0"
                 dangerouslySetInnerHTML={{ __html: description }}
               />
             ) : (
@@ -108,7 +108,7 @@ export const SupportingMissionSection: React.FC<SupportingMissionSectionProps> =
                   .map((para, idx) => (
                     <p
                       key={idx}
-                      className="font-sans text-section-lead font-normal tracking-normal text-white"
+                      className="font-sans text-section-lead font-normal tracking-normal text-white max-xl:text-base max-xl:leading-[1.375rem]"
                     >
                       {para}
                     </p>

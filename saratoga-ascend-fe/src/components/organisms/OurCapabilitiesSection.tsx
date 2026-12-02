@@ -3,7 +3,7 @@
 import { cleanHeadingHtml, stripHtml } from '@/lib/utils/text';
 
 import React, { useRef, useState, useEffect, useCallback } from 'react';
-import Image from 'next/image';
+import { GlobalImage } from '@/components/atoms';
 
 export interface CapabilityCardItem {
   id?: string | number | null;
@@ -267,7 +267,7 @@ export function OurCapabilitiesSection({
     <section
       aria-label={title || highlightTitle || 'Our Capabilities'}
       /* Responsive fluid container */
-      className="relative w-full max-w-home mx-auto min-h-[42rem] lg:min-h-[45.125rem] bg-[#F9F9F9] py-12 lg:py-16 overflow-hidden flex flex-col justify-center"
+      className="relative w-full max-w-home mx-auto min-h-[42rem] lg:min-h-[45.125rem] bg-[#F9F9F9] py-5 xl:py-20 overflow-hidden flex flex-col justify-center"
     >
       {/* Background Graphic Blueprint / Grid Overlay (Figma Group 2085665682) */}
       <div
@@ -286,13 +286,13 @@ export function OurCapabilitiesSection({
         {/* Left Column: Title & Description */}
         <div className="w-full lg:w-[45%] xl:w-[50rem] shrink-0 px-6 sm:px-10 lg:pl-page lg:pr-6 flex flex-col justify-center">
           {/* Main Title: DM Serif Text */}
-          <h2 className="font-serif text-section leading-[1.2] text-[#0A0A0A] font-normal mb-5 lg:mb-7">
+          <h2 className="font-serif text-section text-[#0A0A0A] font-normal mb-5 lg:mb-7 max-xl:text-[2rem] max-xl:leading-[2.5rem]">
             {renderTitle()}
           </h2>
 
           {/* Subtitle Description */}
           {description && (
-            <p className="font-['Google_Sans_Flex'] text-[clamp(1.125rem,1rem+0.4vw,1.625rem)] leading-[1.38] text-[#475569] font-normal max-w-[44.4375rem]">
+            <p className="font-['Google_Sans_Flex'] text-[clamp(1.125rem,1rem+0.4vw,1.625rem)] text-[#475569] font-normal max-w-[44.4375rem]">
               {stripHtml(description)}
             </p>
           )}
@@ -346,12 +346,14 @@ export function OurCapabilitiesSection({
                     >
                       {iconUrl ? (
                         <div className="relative size-8 md:size-9">
-                          <Image
+                          <GlobalImage
                             src={normalizeImageSrc(iconUrl)}
                             alt={stripHtml(card.title)}
                             fill
                             unoptimized
-                            className="object-contain"
+                            sizes="36px"
+                            className="object-contain!"
+                            containerClassName="size-full bg-transparent!"
                           />
                         </div>
                       ) : (
@@ -360,11 +362,11 @@ export function OurCapabilitiesSection({
                     </div>
 
                     <div className="relative z-10 flex flex-1 flex-col justify-center">
-                      <h3 className="mb-2.5 font-['DM_Serif_Text'] text-[1.375rem] leading-[1.3] font-normal text-[#2B2B2B] sm:text-[1.5rem] md:mb-3.5 md:text-[1.75rem] md:leading-[1.35]">
+                      <h3 className="mb-2.5 font-['DM_Serif_Text'] text-[1.375rem] font-normal text-[#2B2B2B] sm:text-[1.5rem] md:mb-3.5 md:text-[1.75rem] ">
                         <span dangerouslySetInnerHTML={{ __html: cleanHeadingHtml(card.title) }} />
                       </h3>
 
-                      <p className="line-clamp-4 min-w-0 break-words font-['Google_Sans_Flex'] text-[0.95rem] leading-[1.4] font-normal text-[#212121] sm:text-[1.05rem] md:text-[1.2rem] md:leading-[1.4]">
+                      <p className="line-clamp-4 min-w-0 break-words font-['Google_Sans_Flex'] text-[0.95rem] font-normal text-[#212121] sm:text-[1.05rem] md:text-[1.2rem] ">
                         {stripHtml(card.description)}
                       </p>
                     </div>

@@ -2,6 +2,7 @@
 
 import React, { useId, useState } from 'react';
 import { GeneralLink } from '../atoms/GeneralLink';
+import { GlobalImage } from '../atoms/GlobalImage';
 import type { GeneralLink as GeneralLinkType } from '@/lib/schemas';
 
 export interface SubscribeFormProps {
@@ -64,13 +65,15 @@ export const SubscribeForm: React.FC<SubscribeFormProps> = ({
           aria-label="Subscribe"
           className="absolute top-1/2 right-1.5 size-11 -translate-y-1/2 cursor-pointer rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-sky"
         >
-          <img
+          <GlobalImage
             src="/images/footer/send.svg"
             alt=""
             width={44}
             height={44}
-            className="size-11"
-            aria-hidden="true"
+            unoptimized
+            aria-hidden
+            className="size-11 object-contain"
+            containerClassName="size-11 bg-transparent"
           />
         </button>
       </div>

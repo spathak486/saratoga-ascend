@@ -1,6 +1,5 @@
 'use client';
 import React, { useState } from 'react';
-import { Heading } from '../atoms/Heading';
 import { BlogCard } from '../molecules/BlogCard';
 import { FeaturedBlogCard } from '../molecules/FeaturedBlogCard';
 
@@ -96,7 +95,7 @@ export const BlogListingSection: React.FC<BlogListingSectionProps> = ({
   });
 
   return (
-    <section className="w-full bg-white py-16 md:py-24">
+    <section className="w-full bg-white py-5 xl:py-20">
       <div className="container mx-auto px-4 md:px-8 max-w-[105rem]">
         {/* Category Pills (Dynamic from CMS categories) */}
         {categories.length > 1 && (
@@ -138,12 +137,12 @@ export const BlogListingSection: React.FC<BlogListingSectionProps> = ({
           {(finalTitle || finalSubTitle) && displayItems.length > 1 && (
             <div className="w-full flex flex-col items-start gap-[0.75rem] mt-[4rem] mb-[2rem]">
               {finalTitle && (
-                <h2 className="text-[clamp(40px,4vw,72px)] leading-[1.2] font-serif font-normal text-[#D31E2D]">
+                <h2 className="font-serif text-section font-normal leading-[1.2] text-[#D31E2D] max-xl:text-[2rem] max-xl:leading-[2.5rem]">
                   {finalTitle}
                 </h2>
               )}
               {finalSubTitle && (
-                <p className="text-[clamp(20px,1.8vw,30px)] leading-[1.33] text-[#0A0A0A] font-sans font-normal max-w-[65.0625rem]">
+                <p className="max-w-[65.0625rem] font-sans text-section-lead font-normal text-[#0A0A0A] max-xl:text-base max-xl:leading-[1.375rem]">
                   {finalSubTitle}
                 </p>
               )}

@@ -3,7 +3,7 @@
 import { cleanHeadingHtml, stripHtml } from '@/lib/utils/text';
 
 import React from 'react';
-import { Heading, Text } from '../atoms';
+import { GlobalImage, Heading, Text } from '../atoms';
 
 export interface ClearPathStepItem {
   id?: string | number | null;
@@ -127,11 +127,11 @@ function renderTitle(title: string, highlightTitle?: string | null) {
 function StepCopy({ step }: { step: ClearPathStepItem }) {
   return (
     <div className="min-w-0">
-      <h3 className="font-serif text-[22px] leading-[1.25] font-normal text-[#2f2f2f]">
+      <h3 className="font-serif text-[22px] font-normal text-[#2f2f2f]">
         {stripHtml(step.title)}
       </h3>
       <div className="mt-5 h-px w-[4.5rem] bg-black" aria-hidden="true" />
-      <p className="mt-5 font-sans text-[clamp(0.9375rem,0.85rem+0.3vw,1.25rem)] leading-[1.4] font-light text-[#212121]">
+      <p className="mt-5 font-sans text-[clamp(0.9375rem,0.85rem+0.3vw,1.25rem)] font-light text-[#212121]">
         {stripHtml(step.description)}
       </p>
     </div>
@@ -156,10 +156,13 @@ function StepPortrait({
     <div className={`relative aspect-square ${className ?? ''}`}>
       <div className="size-full overflow-hidden rounded-full bg-[#E4EBF1]">
         {src ? (
-          <img
+          <GlobalImage
             src={src}
             alt={step.image?.alternativeText || step.title}
-            className="size-full object-cover transition-transform duration-500 hover:scale-105 motion-reduce:transition-none motion-reduce:hover:scale-100"
+            fill
+            sizes="(max-width: 1280px) 40vw, 280px"
+            className="object-cover transition-transform duration-500 hover:scale-105 motion-reduce:transition-none motion-reduce:hover:scale-100"
+            containerClassName="size-full"
           />
         ) : null}
       </div>
@@ -198,7 +201,7 @@ export function ClearPathSection({
   return (
     <section
       aria-label={title || 'A Clear Path from Need to Delivery'}
-      className="relative mx-auto w-full max-w-home overflow-visible bg-white px-[var(--spacing-gutter)] py-12 max-xl:py-10! xl:pt-20 xl:pb-20"
+      className="relative mx-auto w-full max-w-home overflow-visible bg-white px-[var(--spacing-gutter)] py-5 xl:py-20"
     >
       <div>
         <Heading level={2} size="section" tone="inherit" className="max-w-full font-normal text-black">
@@ -249,11 +252,11 @@ export function ClearPathSection({
                   </div>
                 ) : null}
                 <div className="row-start-2 mt-3.5 w-[127%]" style={{ gridColumn: photoColumn }}>
-                  <h3 className="font-serif text-[clamp(1rem,1.81cqw,1.75rem)] leading-none font-normal text-[#2f2f2f]">
+                  <h3 className="font-serif text-[clamp(1rem,1.81cqw,1.75rem)] font-normal text-[#2f2f2f]">
                     {stripHtml(step.title)}
                   </h3>
                   <div className="mt-5 h-px w-[5.625rem] bg-black" aria-hidden="true" />
-                  <p className="mt-5 font-sans text-[clamp(0.875rem,1.29cqw,1.25rem)] leading-[1.4] font-light text-[#212121]">
+                  <p className="mt-5 font-sans text-[clamp(0.875rem,1.29cqw,1.25rem)] font-light text-[#212121]">
                     {stripHtml(step.description)}
                   </p>
                 </div>

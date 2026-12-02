@@ -1,6 +1,6 @@
 import { stripHtml } from '@/lib/utils/text';
 import React from 'react';
-import { Container, Heading, Section } from '../atoms';
+import { Container, GlobalImage, Heading, Section } from '../atoms';
 import { ArrowUpRightIcon } from '../atoms/icons';
 import { ContactInquiryForm, type ContactInquiryFormProps } from '../molecules/ContactInquiryForm';
 
@@ -74,7 +74,7 @@ export const ContactInquirySection: React.FC<ContactInquirySectionProps> = ({
     tone="surface"
     spacing="none"
     bleed
-    className="bg-white py-[clamp(2.5rem,5.2vw,6.25rem)]"
+    className="bg-white py-5 xl:py-20"
   >
     <Container>
       <div className="grid items-start gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,44rem)] lg:gap-16 xl:gap-24">
@@ -84,9 +84,9 @@ export const ContactInquirySection: React.FC<ContactInquirySectionProps> = ({
             <Heading
               id="contact-inquiry-heading"
               level={2}
+              size="section"
               tone="ink"
-              className="font-serif text-[clamp(2.5rem,4.6875vw,5.625rem)] font-normal tracking-normal text-ink"
-              style={{ lineHeight: '120%' }}
+              className="tracking-normal max-xl:text-[2rem]! max-xl:leading-[2.5rem]! xl:text-[5.625rem]! xl:leading-[1.2]!"
             >
               {titleLead}
               <br />
@@ -95,7 +95,7 @@ export const ContactInquirySection: React.FC<ContactInquirySectionProps> = ({
               {titleClose}
             </Heading>
             {description ? (
-              <p className="max-w-[40.625rem] font-sans text-[clamp(1rem,1.15vw,1.25rem)] font-normal leading-relaxed text-ink/90">
+              <p className="max-w-[40.625rem] font-sans text-section-lead font-normal text-ink/90 max-xl:text-base max-xl:leading-[1.375rem]">
                 {stripHtml(description)}
               </p>
             ) : null}
@@ -122,16 +122,18 @@ export const ContactInquirySection: React.FC<ContactInquirySectionProps> = ({
                   className="flex items-center gap-5 rounded-[0.9688rem] border border-[#E0E0E0] bg-[#E4EBF1]/50 px-6 py-4 shadow-[0_0_15px_rgba(0,0,0,0.09)] transition-transform duration-200 hover:shadow-md"
                 >
                   <div className="relative flex size-14 shrink-0 items-center justify-center">
-                    <img
+                    <GlobalImage
                       src={icon.src}
                       alt={detail.label}
                       width={icon.width}
                       height={icon.height}
-                      className="size-14 shrink-0 drop-shadow-[0_0_11px_rgba(0,0,0,0.29)]"
+                      unoptimized
+                      className="size-14 shrink-0 object-contain drop-shadow-[0_0_11px_rgba(0,0,0,0.29)]"
+                      containerClassName="size-14 shrink-0 overflow-visible bg-transparent"
                     />
                   </div>
                   <div className="flex flex-col justify-center">
-                    <h3 className="font-serif text-[1.25rem] font-medium leading-snug text-ink">{detail.label}</h3>
+                    <h3 className="font-serif text-[1.25rem] font-medium text-ink">{detail.label}</h3>
                     {valueContent}
                   </div>
                 </li>
