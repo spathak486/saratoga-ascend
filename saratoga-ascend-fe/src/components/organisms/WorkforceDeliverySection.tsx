@@ -264,7 +264,7 @@ export function WorkforceDeliverySection({
   return (
     <section
       aria-label={title || 'Workforce delivery built on accountability.'}
-      className="relative mx-auto w-full max-w-[120rem] bg-white py-5 xl:py-20 px-page overflow-hidden max-sm:px-6!"
+      className="relative mx-auto w-full max-w-[120rem] bg-white py-5 xl:py-[40px] px-page overflow-hidden max-sm:px-6!"
     >
       {/* Header Container (Group 2085665728: fluid clamp matching standard design system) */}
       <div className="mb-10 w-full max-w-[84.625rem] xl:mb-[3.75rem]">

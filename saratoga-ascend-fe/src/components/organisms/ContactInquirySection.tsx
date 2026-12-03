@@ -80,7 +80,7 @@ export const ContactInquirySection: React.FC<ContactInquirySectionProps> = ({
     tone="surface"
     spacing="none"
     bleed
-    className="bg-white py-5 xl:mb-[7.5rem] xl:pt-[9.0625rem] xl:pb-[3.75rem]"
+    className="bg-white py-5 xl:mb-[7.5rem] xl:pt-[40px] xl:pb-[3.75rem]"
   >
     <Container>
       <div className="grid items-start gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,44rem)] lg:gap-16 xl:gap-24">
@@ -92,7 +92,7 @@ export const ContactInquirySection: React.FC<ContactInquirySectionProps> = ({
               level={2}
               size="section"
               tone="navy"
-              className="tracking-normal max-xl:text-[2rem]! max-xl:leading-[2.5rem]! xl:text-[5.625rem]! xl:leading-[1.2]! [&_p]:m-0 [&_p]:font-[inherit] [&_p]:leading-[inherit] [&_p]:text-inherit"
+              className="tracking-normal max-xl:text-[2rem]! max-xl:leading-[2.5rem]! [&_p]:m-0 [&_p]:font-[inherit] [&_p]:leading-[inherit] [&_p]:text-inherit"
             >
               {title ? (
                 <span dangerouslySetInnerHTML={{ __html: cleanHeadingHtml(title) }} />
@@ -107,7 +107,7 @@ export const ContactInquirySection: React.FC<ContactInquirySectionProps> = ({
               )}
             </Heading>
             {description ? (
-              <p className="max-w-[40.625rem] font-sans text-[1.5rem] font-normal leading-[2.5rem] text-ink/90 max-xl:text-base! max-xl:leading-[1.375rem]!">
+              <p className="max-w-[40.625rem] font-sans text-section-lead font-normal text-ink/90 max-xl:text-base! max-xl:leading-[1.375rem]! min-[120rem]:leading-[2.5rem]">
                 {stripHtml(description)}
               </p>
             ) : null}

@@ -69,7 +69,7 @@ export function FederalProcurementPathwaysSection({
   return (
     <section
       aria-label="Federal Procurement Pathways"
-      className="relative mx-auto w-full max-w-[120rem] overflow-hidden bg-[#FAFAFA] px-4 py-5 xl:py-20 sm:px-8 md:px-12 xl:px-[7.375rem]"
+      className="relative mx-auto w-full max-w-[120rem] overflow-hidden bg-[#FAFAFA] px-4 py-5 xl:py-[40px] sm:px-8 md:px-12 xl:px-[7.375rem]"
     >
       {/* Top Header Area (CKEditor Title & Description) */}
       {(cleanTitle || cleanDesc) && (
@@ -84,7 +84,7 @@ export function FederalProcurementPathwaysSection({
 
           {cleanDesc ? (
             <div
-              className="ck-content mt-6 max-w-[90.5625rem] font-sans text-[clamp(1.125rem,1rem+0.5vw,1.5rem)] font-normal text-[#000000] max-xl:text-base! max-xl:leading-[1.375rem]! xl:mt-7 [&_p]:m-0 [&_p]:font-inherit [&_p]:text-inherit [&_p]:max-xl:text-base [&_p]:max-xl:leading-[1.375rem]"
+              className="ck-content mt-6 max-w-[90.5625rem] font-sans text-section-lead font-normal text-[#000000] max-xl:text-base! max-xl:leading-[1.375rem]! xl:mt-7 [&_p]:m-0 [&_p]:font-inherit [&_p]:text-inherit [&_p]:max-xl:text-base [&_p]:max-xl:leading-[1.375rem]"
               style={{ fontFamily: "'Google Sans Flex', sans-serif" }}
               dangerouslySetInnerHTML={{ __html: cleanHeadingHtml(cleanDesc) }}
             />

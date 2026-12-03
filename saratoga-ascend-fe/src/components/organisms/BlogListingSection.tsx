@@ -97,7 +97,7 @@ export const BlogListingSection: React.FC<BlogListingSectionProps> = ({
   });
 
   return (
-    <section className="w-full bg-white py-5 xl:py-20">
+    <section className="w-full bg-white py-5 xl:py-[40px]">
       <div className="container mx-auto px-4 md:px-8 max-w-[105rem]">
         {/* Category Pills (Dynamic from CMS categories) */}
         {categories.length > 1 && (
@@ -121,7 +121,7 @@ export const BlogListingSection: React.FC<BlogListingSectionProps> = ({
         )}
 
         {/* Grid Container */}
-        <div className="flex flex-col items-center gap-[2.5rem] w-full mx-auto">
+        <div className="flex flex-col items-center w-full mx-auto">
           {/* Featured Card */}
           {displayItems.length > 0 && (
             <FeaturedBlogCard
@@ -137,14 +137,14 @@ export const BlogListingSection: React.FC<BlogListingSectionProps> = ({
 
           {/* List Heading (Below Featured) */}
           {(finalTitle || finalSubTitle) && displayItems.length > 1 && (
-            <div className="w-full flex flex-col items-start gap-[0.75rem] mt-[4rem] mb-[2rem]">
+            <div className="w-full flex flex-col items-start gap-[0.75rem] mt-[80px] mb-[calc(2rem+2.5rem)]">
               {finalTitle && (
-                <h2 className="font-serif text-section font-normal leading-[1.2] text-brand-navy max-xl:text-[2rem] max-xl:leading-[2.5rem] [&_p]:m-0 [&_p]:font-[inherit] [&_p]:leading-[inherit] [&_p]:text-inherit">
+                <h2 className="font-serif text-section font-normal text-brand-navy max-xl:text-[2rem] max-xl:leading-[2.5rem] [&_p]:m-0 [&_p]:font-[inherit] [&_p]:leading-[inherit] [&_p]:text-inherit">
                   <span dangerouslySetInnerHTML={{ __html: cleanHeadingHtml(finalTitle) }} />
                 </h2>
               )}
               {finalSubTitle && (
-                <p className="max-w-[65.0625rem] font-sans text-section-lead font-normal text-[#0A0A0A] max-xl:text-base max-xl:leading-[1.375rem]">
+                <p className="max-w-[65.0625rem] font-sans text-section-lead font-normal text-[#0A0A0A] max-xl:text-base max-xl:leading-[1.375rem] min-[120rem]:leading-[2.5rem]">
                   {finalSubTitle}
                 </p>
               )}

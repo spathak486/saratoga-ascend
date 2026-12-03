@@ -193,7 +193,7 @@ export function MissionsYouServeSection({
       tone="surface"
       spacing="none"
       bleed
-      className="overflow-x-clip bg-white py-5 xl:py-20"
+      className="overflow-x-clip bg-white py-5 xl:py-[40px]"
     >
       {/*
         Frame 2:1128. Top inset 80px, bottom inset 80px. Title starts 103px
@@ -224,9 +224,9 @@ export function MissionsYouServeSection({
               {description ? (
                 <Text
                   as="p"
-                  size="lead"
+                  size="sectionLead"
                   tone="inherit"
-                  className="mt-3 max-w-[40.25rem] font-normal text-black leading-[2.5rem]! max-xl:text-base! max-xl:leading-[1.375rem]!"
+                  className="mt-3 max-w-[40.25rem] font-normal text-black min-[120rem]:leading-[2.5rem] max-xl:text-base! max-xl:leading-[1.375rem]!"
                 >
                   {stripHtml(description)}
                 </Text>

@@ -108,7 +108,7 @@ export function WorkforceSupportSection({
   return (
     <section
       aria-label={title || 'Workforce support where it matters most.'}
-      className="relative mx-auto w-full max-w-[120rem] overflow-hidden bg-[#FAFAFA] px-page py-5 xl:py-20 max-sm:px-6!"
+      className="relative mx-auto w-full max-w-[120rem] overflow-hidden bg-[#FAFAFA] px-page py-5 xl:py-[40px] max-sm:px-6!"
     >
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
         <GlobalImage
@@ -161,7 +161,7 @@ export function WorkforceSupportSection({
                           level={3}
                           size="subtitle"
                           tone="inherit"
-                          className="flex-1 font-normal text-[1.25rem]! leading-[1.625rem]! text-[#000000] xl:text-[2.375rem]! xl:leading-[normal]!"
+                          className="flex-1 font-normal text-[#000000] text-[1.25rem]! leading-[1.625rem]! xl:text-[2.375rem]! xl:leading-[normal]!"
                         >
                           <span dangerouslySetInnerHTML={{ __html: cleanHeadingHtml(card.title) }} />
                         </Heading>
@@ -213,7 +213,7 @@ export function WorkforceSupportSection({
                           level={3}
                           size="subtitle"
                           tone="inherit"
-                          className="flex-1 font-normal text-[1.25rem]! leading-[1.625rem]! text-[#000000] xl:text-[2.375rem]! xl:leading-[normal]!"
+                          className="flex-1 font-normal text-[#000000] text-[1.25rem]! leading-[1.625rem]! xl:text-[2.375rem]! xl:leading-[normal]!"
                         >
                           <span dangerouslySetInnerHTML={{ __html: cleanHeadingHtml(card.title) }} />
                         </Heading>

@@ -110,7 +110,7 @@ export const PastPerformanceSection: React.FC<PastPerformanceSectionProps> = ({
       aria-labelledby="past-performance-heading"
       tone="surface"
       spacing="none"
-      className="py-5 xl:mb-[2.125rem] xl:py-10"
+      className="py-5 xl:py-[40px]"
       containerClassName="max-sm:px-5!"
     >
       <div className="flex flex-col gap-10 max-xl:gap-[1.875rem]">

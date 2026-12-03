@@ -74,7 +74,7 @@ export const FederalEnvironmentsSection: React.FC<FederalEnvironmentsSectionProp
       tone="surface"
       spacing="none"
       aria-labelledby={sectionTitle ? headingId : undefined}
-      className={`overflow-hidden bg-[#fafafa] py-5 xl:py-20 ${className}`.trim()}
+      className={`overflow-hidden bg-[#fafafa] py-5 xl:py-[40px] ${className}`.trim()}
     >
       {/*
         Figma 2712:11003 is 1920×1318. Title is sans semibold 72, body 24/40,
@@ -88,18 +88,17 @@ export const FederalEnvironmentsSection: React.FC<FederalEnvironmentsSectionProp
               id={headingId}
               level={2}
               size="section"
-              font="sans"
               tone="inherit"
-              className="font-semibold tracking-normal text-black max-xl:text-[2rem] max-xl:leading-[2.5rem] [&_p]:m-0 [&_p]:font-[inherit] [&_p]:leading-[inherit] [&_p]:text-inherit"
+              className="font-normal tracking-normal text-black max-xl:text-[2rem] max-xl:leading-[2.5rem] [&_p]:m-0 [&_p]:font-[inherit] [&_p]:leading-[inherit] [&_p]:text-inherit [&_span]:font-normal"
             >
               <span dangerouslySetInnerHTML={{ __html: cleanHeadingHtml(sectionTitle) }} />
             </Heading>
           ) : null}
           {description ? (
             <Text
-              size="lead"
+              size="sectionLead"
               tone="inherit"
-              className="mt-3 max-w-[min(100%,57.9375rem)] font-normal text-black leading-[2.5rem]! max-xl:text-base! max-xl:leading-[1.375rem]!"
+              className="mt-3 max-w-[min(100%,54.5rem)] font-normal text-black min-[120rem]:leading-[2.5rem] max-xl:text-base! max-xl:leading-[1.375rem]!"
             >
               {stripHtml(description)}
             </Text>

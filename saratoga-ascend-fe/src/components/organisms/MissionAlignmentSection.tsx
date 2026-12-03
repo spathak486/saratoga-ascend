@@ -67,7 +67,7 @@ export function MissionAlignmentSection({ cards }: MissionAlignmentSectionProps)
   }
 
   return (
-    <section className="relative w-full py-5 xl:py-20 overflow-hidden">
+    <section className="relative w-full py-5 xl:py-[40px] overflow-hidden">
       <div className="mx-auto w-full max-w-[120rem] px-4 sm:px-6 md:px-8 xl:px-12 2xl:px-[7.5rem]">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-16 xl:gap-5 max-w-[105rem] mx-auto">
           {cards.map((card, idx) => {

@@ -23,7 +23,7 @@ export const FeaturedBlogCard: React.FC<FeaturedBlogCardProps> = ({
   href = '#',
 }) => {
   return (
-    <div className="w-full max-w-[105.5625rem] h-auto lg:min-h-[28.25rem] bg-white rounded-[2.5rem] p-[1.125rem] flex flex-col lg:flex-row items-center gap-[2.5rem] lg:gap-[2.875rem] shadow-sm relative mb-[2.5rem] mx-auto">
+    <div className="w-full max-w-[105.5625rem] h-auto lg:min-h-[28.25rem] bg-white rounded-[2.5rem] p-[1.125rem] flex flex-col lg:flex-row items-center gap-[2.5rem] lg:gap-[2.875rem] shadow-sm relative mx-auto">
       {/* Image */}
       <div className="w-full lg:w-[45%] aspect-[16/9] lg:aspect-auto lg:min-h-[25.9375rem] relative shrink-0 rounded-[1.5rem] overflow-hidden bg-gray-100">
         {imageSrc ? (

@@ -109,7 +109,7 @@ export function ServiceLifecycleSection({
   return (
     <section
       aria-label={`${title || 'Healthcare Workforce Solutions'} ${subtitle || 'Across the Service Lifecycle'}`.trim()}
-      className="relative mx-auto flex w-full max-w-[120rem] flex-col items-center overflow-hidden bg-[#FAFAFA] px-6 py-5 xl:py-20 sm:px-8 xl:px-[7.5rem]"
+      className="relative mx-auto flex w-full max-w-[120rem] flex-col items-center overflow-hidden bg-[#FAFAFA] px-6 py-5 xl:py-[40px] sm:px-8 xl:px-[7.5rem]"
     >
       <div className="mx-auto mb-8 flex w-full max-w-[71.3125rem] flex-col items-center text-center xl:mb-12">
         <h2
@@ -129,9 +129,9 @@ export function ServiceLifecycleSection({
         {description ? (
           <Text
             as="p"
-            size="body"
+            size="sectionLead"
             tone="inherit"
-            className="mt-3 max-w-[71.3125rem] text-[1.5rem] leading-[2.5rem] text-[#212121] max-xl:text-base max-xl:leading-[1.375rem]"
+            className="mt-3 max-w-[71.3125rem] min-[120rem]:leading-[2.5rem] text-[#212121] max-xl:text-base max-xl:leading-[1.375rem]"
             style={{ fontFamily: "'Google Sans Flex', sans-serif" }}
           >
             {stripHtml(description)}

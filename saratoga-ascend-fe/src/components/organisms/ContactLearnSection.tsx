@@ -80,7 +80,7 @@ export const ContactLearnSection: React.FC<ContactLearnSectionProps> = ({
     tone="surface"
     spacing="none"
     bleed
-    className="py-5 xl:py-20"
+    className="py-5 xl:py-[40px]"
   >
     <Container className="flex flex-col gap-10 xl:gap-[3.75rem]">
       <div className="flex max-w-[70.75rem] flex-col gap-3">
@@ -100,7 +100,7 @@ export const ContactLearnSection: React.FC<ContactLearnSectionProps> = ({
           )}
         </Heading>
         {description ? (
-          <p className="font-sans text-section-lead font-normal text-ink max-xl:text-base! max-xl:leading-[1.375rem]!">{stripHtml(description)}</p>
+          <p className="font-sans text-section-lead font-normal text-ink max-xl:text-base! max-xl:leading-[1.375rem]! min-[120rem]:leading-[2.5rem]">{stripHtml(description)}</p>
         ) : null}
       </div>
 

@@ -267,7 +267,7 @@ export function OurCapabilitiesSection({
     <section
       aria-label={title || highlightTitle || 'Our Capabilities'}
       /* Responsive fluid container */
-      className="relative w-full max-w-home mx-auto min-h-[42rem] lg:min-h-[45.125rem] bg-[#F9F9F9] py-5 xl:pt-[5.125rem] xl:pb-20 overflow-hidden flex flex-col justify-start"
+      className="relative w-full max-w-home mx-auto min-h-[42rem] lg:min-h-[45.125rem] bg-[#F9F9F9] py-5 xl:py-[40px] overflow-hidden flex flex-col justify-start"
     >
       {/* Background Graphic Blueprint / Grid Overlay (Figma Group 2085665682) */}
       <div
@@ -292,7 +292,7 @@ export function OurCapabilitiesSection({
 
           {/* Subtitle Description */}
           {description && (
-            <p className="max-w-[44.4375rem] font-sans text-[1.625rem] font-normal leading-9 text-[#475569] max-xl:text-base max-xl:leading-[1.375rem]">
+            <p className="max-w-[44.4375rem] font-sans text-section-lead font-normal text-[#475569] max-xl:text-base max-xl:leading-[1.375rem]">
               {stripHtml(description)}
             </p>
           )}

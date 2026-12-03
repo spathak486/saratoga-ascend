@@ -16,7 +16,7 @@ export const SpotlightSection: React.FC<SpotlightSectionProps> = ({
   if (!profiles || profiles.length === 0) return null;
 
   return (
-    <Section aria-label="Featured specialists" tone="surface" spacing="md">
+    <Section aria-label="Featured specialists" tone="surface" spacing="none" className="py-5 xl:py-[40px]">
       <div className="relative">
         {/*
           Backing plate is inset vertically so the portrait card overlaps it at

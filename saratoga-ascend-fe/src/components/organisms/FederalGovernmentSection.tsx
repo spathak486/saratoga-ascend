@@ -252,10 +252,10 @@ export function FederalGovernmentSection({
   return (
     <section
       aria-label={title || 'Federal Government Mission Overview'}
-      className="relative mx-auto w-full max-w-home overflow-visible bg-transparent px-page py-5 xl:pt-0 xl:pb-20"
+      className="relative mx-auto w-full max-w-home overflow-visible bg-transparent px-page py-5 xl:py-[40px]"
     >
       {title ? (
-        <div className="mb-5 max-w-[93.375rem] text-center xl:mb-[3.75rem] xl:pt-20 xl:text-left">
+        <div className="mb-5 max-w-[93.375rem] text-center xl:mb-[3.75rem] xl:text-left">
           <h2 className="font-serif text-section font-normal text-[#212121] max-xl:text-[2rem] max-xl:leading-[2.5rem]">
             {stripHtml(title)}
           </h2>

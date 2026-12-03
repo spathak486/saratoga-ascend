@@ -53,7 +53,7 @@ export function ExploreEnvironmentsSection({
   return (
     <section
       aria-label={cleanTitle ? cleanTitle.replace(/<[^>]*>/g, '') : 'Explore Environments'}
-      className="relative mx-auto flex w-full max-w-[120rem] flex-col bg-white px-page py-5 xl:py-20"
+      className="relative mx-auto flex w-full max-w-[120rem] flex-col bg-white px-page py-5 xl:py-[40px]"
     >
       {(cleanTitle || desc) && (
         <div className="mb-10 w-full max-w-[80.625rem] xl:mb-[3.75rem]">
@@ -65,7 +65,7 @@ export function ExploreEnvironmentsSection({
           )}
 
           {desc && (
-            <p className="mt-3 max-w-[80.625rem] font-sans text-[1.5rem] font-normal leading-[2.5rem] text-black max-xl:text-base max-xl:leading-[1.375rem]">
+            <p className="mt-3 max-w-[80.625rem] font-sans text-section-lead font-normal min-[120rem]:leading-[2.5rem] text-black max-xl:text-base max-xl:leading-[1.375rem]">
               {desc}
             </p>
           )}
