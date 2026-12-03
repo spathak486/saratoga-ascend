@@ -246,7 +246,7 @@ function OrbitPill({
         </span>
         {/* Figma: Google Sans Flex Bold 28px / 28px */}
         <h3
-          className={`min-w-0 break-words font-sans text-lg font-bold leading-[1.75rem] sm:text-xl xl:text-[1.75rem] ${
+          className={`min-w-0 break-words font-sans text-lg font-bold max-xl:leading-[1.75rem] sm:text-xl xl:text-subtitle ${
             isRed ? 'text-[#F01424]' : 'text-[#2B88D9]'
           }`}
         >
@@ -323,7 +323,7 @@ export function WorkforcePlanningSection({
 
   if (variant === 'accordion') {
     return (
-      <section className="relative mx-auto flex w-full max-w-[120rem] flex-col justify-between overflow-hidden bg-white px-6 py-5 xl:py-20 sm:px-8 lg:min-h-[43.125rem] lg:px-[7.5rem]">
+      <section className="relative mx-auto flex w-full max-w-[120rem] flex-col justify-between overflow-hidden bg-white px-6 py-5 xl:min-h-0 xl:py-[40px] sm:px-8 lg:min-h-[43.125rem] lg:px-[7.5rem]">
         <div className="w-full">
           {/* Figma: DM Serif Text Regular 72 / 1.2 */}
           <div className="mb-14 max-w-[54.875rem] sm:mb-16 lg:mb-20">
@@ -395,11 +395,11 @@ export function WorkforcePlanningSection({
                     {isActive ? (
                       <div className="flex max-w-[24.875rem] flex-col justify-center">
                         {/* Figma 2308:5399 — DM Serif Text 38px, line-height normal. */}
-                        <Heading level={3} size="subtitle" tone="inherit" className="mb-[2.125rem] font-normal text-black uppercase text-[2.375rem]! leading-normal!">
+                        <Heading level={3} size="subtitle" tone="inherit" className="mb-[2.125rem] font-normal text-black uppercase">
                           <span dangerouslySetInnerHTML={{ __html: cleanHeadingHtml(card.title) }} />
                         </Heading>
                         {/* Figma 2308:5400 — Google Sans Flex 24px / 35px. */}
-                        <Text size="body" tone="inherit" className="line-clamp-4 min-w-0 break-words font-medium text-black text-[1.5rem]! leading-[2.1875rem]!">
+                        <Text size="body" tone="inherit" className="line-clamp-4 min-w-0 break-words font-medium text-black text-[1.5rem]! min-[120rem]:leading-[2.5rem]">
                           {stripHtml(card.description)}
                         </Text>
                       </div>
@@ -424,7 +424,7 @@ export function WorkforcePlanningSection({
   return (
     <section
       aria-label={stripHtml(title) || 'From Workforce Planning to Ongoing Support'}
-      className="relative mx-auto w-full max-w-home overflow-x-clip bg-white px-page py-5 xl:py-20 max-sm:px-6!"
+      className="relative mx-auto w-full max-w-home overflow-x-clip bg-white px-page py-5 xl:py-[40px] max-sm:px-6!"
     >
       {/* Title — Figma 72px DM Serif; 80px gap to orbital content */}
       <div className="mb-8 w-full text-center sm:mb-10 xl:mb-20">

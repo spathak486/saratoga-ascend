@@ -126,7 +126,7 @@ export const CeoMessageSection: React.FC<CeoMessageSectionProps> = ({
       {/* Main: stack on mobile/tablet; desktop height */}
       <div className="relative z-10 mx-auto flex w-full max-w-[1920px] flex-col overflow-hidden lg:min-h-[720px] lg:flex-row lg:items-center xl:min-h-[780px] 2xl:h-[838px]">
         {/* Left Content Area (Figma Group 2085665634: left 135px, top 87px) */}
-        <div className="relative z-10 flex w-full flex-col justify-start px-5 py-5 sm:px-8 md:px-10 lg:max-w-[50vw] lg:min-h-[546px] lg:px-[6vw] xl:pt-[5.4375rem] xl:pb-[5.5rem] 2xl:max-w-[927px] 2xl:pl-[135px] 2xl:pr-4">
+        <div className="relative z-10 flex w-full flex-col justify-start px-5 py-5 sm:px-8 md:px-10 lg:max-w-[50vw] lg:min-h-[546px] lg:px-[6vw] xl:py-[40px] 2xl:max-w-[927px] 2xl:pl-[135px] 2xl:pr-4">
           {title && (
             <div className="mb-5 max-w-[831px] xl:mb-10">
               <Heading level={2} size="section" tone="navy" className="max-xl:text-[2rem] max-xl:leading-[2.5rem] [&_p]:m-0 [&_p]:font-[inherit] [&_p]:leading-[inherit] [&_p]:text-inherit">
@@ -137,7 +137,7 @@ export const CeoMessageSection: React.FC<CeoMessageSectionProps> = ({
 
           {description && (
             <div
-              className="prose max-w-[927px] space-y-5 font-sans text-[1.5rem] font-normal leading-[1.6] text-[#5A5A5A] max-xl:text-base max-xl:leading-[1.375rem] [&_p]:mb-5 [&_p]:max-xl:text-base [&_p]:max-xl:leading-[1.375rem] [&_p]:xl:text-[1.5rem] [&_p]:xl:leading-[1.6] [&_p:last-child]:mb-0"
+              className="prose max-w-[927px] space-y-5 font-sans text-section-lead font-normal text-[#5A5A5A] max-xl:text-base max-xl:leading-[1.375rem] min-[120rem]:leading-[2.5rem] [&_p]:mb-5 [&_p]:text-section-lead [&_p]:max-xl:text-base [&_p]:max-xl:leading-[1.375rem] [&_p]:min-[120rem]:leading-[2.5rem] [&_p:last-child]:mb-0"
               dangerouslySetInnerHTML={{ __html: description }}
             />
           )}

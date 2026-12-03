@@ -134,7 +134,7 @@ export const ClientLogosSection: React.FC<ClientLogosectionProps> = ({
     <section
       aria-labelledby={heading ? 'client-logos-heading' : undefined}
       aria-label={heading ? undefined : 'Our clients'}
-      className="overflow-hidden py-5 xl:py-10"
+      className="overflow-hidden py-5 xl:py-[40px]"
       style={{
         backgroundImage:
           'linear-gradient(159.05deg, var(--color-brand-surface-muted) 0%, var(--color-brand-surface-sunk) 100%)',

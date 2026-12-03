@@ -44,7 +44,7 @@ export interface NewsSectionProps {
 export const NewsSection: React.FC<NewsSectionProps> = ({
   articles = ARTICLES,
 }) => (
-  <Section aria-labelledby="news-heading" tone="navy" spacing="lg" bleed>
+  <Section aria-labelledby="news-heading" tone="navy" spacing="none" bleed className="py-5 xl:py-[40px]">
     <Container>
       <CardCarousel
         label="Latest news and insights"

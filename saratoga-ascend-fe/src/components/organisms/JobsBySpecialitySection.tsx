@@ -247,7 +247,7 @@ export const JobsBySpecialitySection: React.FC<JobsBySpecialitySectionProps> = (
   return (
     <section
       aria-label="Jobs by Speciality"
-      className="relative w-full overflow-hidden py-5 xl:mb-10 xl:py-10"
+      className="relative w-full overflow-hidden py-5 xl:py-[40px]"
       style={{
         backgroundImage: 'linear-gradient(142.22deg, rgb(248, 250, 252) 0%, rgb(241, 245, 249) 100%)',
       }}
@@ -258,12 +258,12 @@ export const JobsBySpecialitySection: React.FC<JobsBySpecialitySectionProps> = (
         {(displayTitle || displayDescription) && (
           <div className="flex w-full flex-col gap-[0.75rem] items-start justify-center">
             {displayTitle && (
-              <h2 className="font-serif text-[2rem] leading-[2.5rem] font-normal text-brand-navy xl:text-[4.5rem] xl:leading-[1.2] [&_p]:m-0 [&_p]:font-[inherit] [&_p]:leading-[inherit] [&_p]:text-inherit">
+              <h2 className="font-serif text-section font-normal text-brand-navy max-xl:text-[2rem] max-xl:leading-[2.5rem] [&_p]:m-0 [&_p]:font-[inherit] [&_p]:leading-[inherit] [&_p]:text-inherit">
                 <span dangerouslySetInnerHTML={{ __html: cleanHeadingHtml(displayTitle) }} />
               </h2>
             )}
             {displayDescription && (
-              <p className="max-w-[93.75rem] font-sans text-base font-normal leading-[1.375rem] text-[#0A0A0A] xl:text-[1.875rem] xl:leading-[1.3334]">
+              <p className="max-w-[93.75rem] font-sans text-section-lead font-normal text-[#0A0A0A] max-xl:text-base max-xl:leading-[1.375rem] min-[120rem]:leading-[2.5rem]">
                 {stripHtml(displayDescription)}
               </p>
             )}

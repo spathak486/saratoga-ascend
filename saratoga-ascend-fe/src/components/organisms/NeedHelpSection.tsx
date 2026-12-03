@@ -37,7 +37,7 @@ export const NeedHelpSection: React.FC<NeedHelpSectionProps> = ({
     tone="surface"
     spacing="none"
     bleed
-    className="relative overflow-hidden py-5 xl:pt-[2.3125rem] xl:pb-[10.1875rem]"
+    className="relative overflow-hidden py-5 xl:py-[40px]"
   >
     <div className="relative mx-auto max-w-home px-page">
       {/* Card: fluid rem bounds */}
@@ -71,9 +71,9 @@ export const NeedHelpSection: React.FC<NeedHelpSectionProps> = ({
             {/* Subtitle / Prompt */}
             {(subTitle || description) ? (
               <Text
-                size="lead"
+                size="sectionLead"
                 tone="onDark"
-                className="mt-5 max-w-[22.25rem] font-medium max-xl:text-base max-xl:leading-[1.375rem] xl:mt-6"
+                className="mt-5 max-w-[22.25rem] font-medium max-xl:text-base max-xl:leading-[1.375rem] min-[120rem]:leading-[2.5rem] xl:mt-6"
               >
                 {subTitle ||
                   (description

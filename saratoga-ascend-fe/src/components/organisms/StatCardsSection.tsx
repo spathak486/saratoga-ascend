@@ -32,10 +32,10 @@ export const StatCardsSection: React.FC<StatCardsSectionProps> = ({
   return (
     <section
       id={id}
-      className={`w-full max-w-[65.875rem] scroll-mt-28 py-5 xl:py-20 ${className}`}
+      className={`w-full max-w-[65.875rem] scroll-mt-28 py-5 xl:py-0 ${className}`}
     >
       {title && (
-        <h2 className="mb-4 font-serif text-[2rem] font-normal leading-[2.5rem] capitalize tracking-[-0.02em] text-brand-navy sm:mb-5 xl:mb-6 xl:text-[2.5rem] [&_p]:m-0 [&_p]:font-[inherit] [&_p]:leading-[inherit] [&_p]:text-inherit">
+        <h2 className="mb-4 font-serif text-section font-normal max-xl:text-[2rem] max-xl:leading-[2.5rem] capitalize tracking-[-0.02em] text-brand-navy sm:mb-5 xl:mb-6 [&_p]:m-0 [&_p]:font-[inherit] [&_p]:leading-[inherit] [&_p]:text-inherit">
           <span dangerouslySetInnerHTML={{ __html: cleanHeadingHtml(title) }} />
         </h2>
       )}

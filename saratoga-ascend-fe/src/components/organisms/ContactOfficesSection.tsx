@@ -99,7 +99,7 @@ export const ContactOfficesSection: React.FC<ContactOfficesSectionProps> = ({
     tone="surface"
     spacing="none"
     bleed
-    className="overflow-hidden"
+    className="overflow-hidden py-5 xl:py-[40px]"
   >
     <div className="relative min-h-[42rem] xl:min-h-[calc(100vw*820/1922)]">
       <GlobalImage
@@ -113,7 +113,7 @@ export const ContactOfficesSection: React.FC<ContactOfficesSectionProps> = ({
       <h2 id="contact-offices-heading" className="sr-only">
         Office locations
       </h2>
-      <Container className="relative z-10 flex min-h-[inherit] flex-col justify-center gap-6 py-12 xl:gap-10">
+      <Container className="relative z-10 flex min-h-[inherit] flex-col justify-center gap-6 py-12 xl:gap-10 xl:py-0">
         {offices.map((office) => (
           <article
             key={stripHtml(office.name)}

@@ -284,10 +284,10 @@ export function AccountableOperatingEnvironmentsSection({
         gutter (px-page → --spacing-gutter, up to 120px) so the inset always
         renders; title and first card share the same left edge as the nav.
       */
-      className="relative mx-auto flex w-full max-w-home flex-col justify-between overflow-x-clip bg-white px-page py-5 max-sm:px-6! xl:py-20 md:min-h-[61rem]"
+      className="relative mx-auto flex w-full max-w-home flex-col justify-between overflow-x-clip bg-white px-page py-5 max-sm:px-6! xl:min-h-0 xl:py-[40px] md:min-h-[61rem]"
     >
       <div className="w-full">
-        <div className="flex w-full flex-col justify-between gap-8 pb-[5rem] lg:flex-row lg:items-end">
+        <div className="flex w-full flex-col justify-between gap-8 pb-[30px] md:pb-[5rem] lg:flex-row lg:items-end">
           <div className="max-w-[60rem]">
             {/* Title: DM Serif Text, 72px, line-height: 1.2, #0A0A0A */}
             <Heading level={2} size="section" tone="navy" className="font-normal tracking-normal max-xl:text-[2rem] max-xl:leading-[2.5rem] [&_p]:m-0 [&_p]:font-[inherit] [&_p]:leading-[inherit] [&_p]:text-inherit">
@@ -435,7 +435,7 @@ export function AccountableOperatingEnvironmentsSection({
                   }`}
                 >
                   {/* Title: DM Serif Text 32 / Primary-Blue #022E4C */}
-                  <Heading level={3} size="statLabel" font="sans" tone="inherit" className="mb-3 font-bold text-[#022E4C] md:mb-4 max-xl:text-[1.25rem]! max-xl:leading-[1.625rem]! xl:text-[1.5rem]! xl:leading-7!">
+                  <Heading level={3} size="subtitle" font="sans" tone="inherit" className="mb-3 font-bold text-[#022E4C] md:mb-4 max-xl:text-[1.25rem]! max-xl:leading-[1.625rem]!">
                     <span dangerouslySetInnerHTML={{ __html: cleanHeadingHtml(card.title) }} />
                   </Heading>
 

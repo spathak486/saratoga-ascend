@@ -33,7 +33,7 @@ export const FaqSection: React.FC<FaqSectionProps> = ({
   return (
     <section
       aria-labelledby="faq-heading"
-      className="w-full bg-brand-surface py-5 xl:py-20"
+      className="w-full bg-brand-surface py-5 xl:py-[40px]"
     >
       <Container size="home" className="max-sm:px-6!">
         <div className="flex flex-col items-stretch gap-10 xl:flex-row xl:items-stretch xl:gap-10">

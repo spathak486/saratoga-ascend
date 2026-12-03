@@ -111,7 +111,7 @@ export const WhatWeDoSection: React.FC<WhatWeDoSectionProps> = ({
       aria-labelledby="what-we-do-heading"
       tone="surface"
       spacing="none"
-      className="py-5 xl:mb-[0.9375rem] xl:py-10"
+      className="py-5 xl:py-[40px]"
       containerClassName="overflow-x-visible"
     >
       <div className="flex w-full flex-col gap-8 sm:gap-10">

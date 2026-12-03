@@ -308,7 +308,7 @@ export const OurAchievementsSection: React.FC<OurAchievementsSectionProps> = ({
   return (
     <section
       aria-labelledby="our-achievements-heading"
-      className="relative isolate xl:mb-10"
+      className="relative isolate py-5 xl:py-[40px]"
     >
       <h2 id="our-achievements-heading" className="sr-only">
         {stripHtml(headingText)}

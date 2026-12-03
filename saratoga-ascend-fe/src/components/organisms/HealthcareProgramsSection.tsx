@@ -67,7 +67,7 @@ export const HealthcareProgramsSection: React.FC<HealthcareProgramsSectionProps>
       aria-label={title ? undefined : 'Healthcare programs'}
       tone="surface"
       spacing="none"
-      className="bg-section-wash py-5 xl:py-20"
+      className="bg-section-wash py-5 xl:py-[40px]"
     >
       <div className="flex flex-col gap-8 sm:gap-10">
         {title || description ? (

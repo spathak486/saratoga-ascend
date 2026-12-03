@@ -30,7 +30,7 @@ export const TravelStaffingSection: React.FC<TravelStaffingSectionProps> = ({
   firstImageSrc = '/images/healthcare-team.png',
   secondImageSrc = '/images/Group%2016.png',
 }) => (
-  <Section aria-label="Travel staffing services" tone="surface" spacing="sm">
+  <Section aria-label="Travel staffing services" tone="surface" spacing="none" className="py-5 xl:py-[40px]">
     <CardCarousel
       label="Travel staffing services"
       className="px-[clamp(2.75rem,4vw,3.5rem)]"

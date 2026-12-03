@@ -21,7 +21,7 @@ export const FeaturedSpecialistSection: React.FC<FeaturedSpecialistSectionProps>
   location = 'Chicago',
   role = DEFAULT_ROLE,
 }) => (
-  <Section aria-labelledby="featured-specialist-heading" tone="surface" spacing="sm">
+  <Section aria-labelledby="featured-specialist-heading" tone="surface" spacing="none" className="py-5 xl:py-[40px]">
     <div className="overflow-hidden rounded-card bg-brand-navy-card text-brand-on-dark">
       <div className="flex flex-col gap-[clamp(1.5rem,2.5vw,2.5rem)] p-[clamp(1.25rem,2.6vw,3.25rem)]">
         <div className="flex items-center justify-between gap-4">

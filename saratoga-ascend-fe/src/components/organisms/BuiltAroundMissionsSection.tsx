@@ -98,7 +98,7 @@ export const BuiltAroundMissionsSection: React.FC<BuiltAroundMissionsSectionProp
     return (
       <section
         aria-label={finalTitle || 'Why Contract'}
-        className="relative mx-auto my-0 flex w-full max-w-[120rem] flex-col justify-center overflow-hidden bg-white py-5 xl:py-20"
+        className="relative mx-auto my-0 flex w-full max-w-[120rem] flex-col justify-center overflow-hidden bg-white py-5 xl:py-[40px]"
       >
         <div className="relative z-10 w-full px-6 sm:px-10 lg:px-16 xl:px-[clamp(3.5rem,6.25vw,7.5rem)]">
           {/* Top Title */}
@@ -107,7 +107,7 @@ export const BuiltAroundMissionsSection: React.FC<BuiltAroundMissionsSectionProp
               <span dangerouslySetInnerHTML={{ __html: cleanHeadingHtml(title ?? '') }} />
             </Heading>
             {finalDescription && (
-              <p className="mt-4 max-w-[75rem] font-sans font-normal text-base leading-[1.375rem] text-[#212121] sm:text-lg md:text-xl lg:text-2xl max-xl:text-base! max-xl:leading-[1.375rem]!">
+              <p className="mt-4 max-w-[75rem] font-sans text-section-lead font-normal text-[#212121] max-xl:text-base! max-xl:leading-[1.375rem]! min-[120rem]:leading-[2.5rem]">
                 {finalDescription}
               </p>
             )}
@@ -147,7 +147,7 @@ export const BuiltAroundMissionsSection: React.FC<BuiltAroundMissionsSectionProp
                       size="subtitle"
                       font="sans"
                       tone="inherit"
-                      className="mb-2 font-sans! text-[2.5rem]! font-semibold! text-[#212121] [line-height:normal] transition-colors duration-300 group-hover:text-white group-focus-visible:text-white motion-reduce:transition-none sm:mb-2.5"
+                      className="mb-2 font-sans! max-xl:text-[2.5rem]! font-semibold! text-[#212121] max-xl:leading-normal! transition-colors duration-300 group-hover:text-white group-focus-visible:text-white motion-reduce:transition-none sm:mb-2.5"
                     >
                       {stripHtml(card.title)}
                     </Heading>
@@ -176,7 +176,7 @@ export const BuiltAroundMissionsSection: React.FC<BuiltAroundMissionsSectionProp
   return (
     <section
       aria-label={finalTitle}
-      className="relative mx-auto my-0 flex w-full max-w-[120rem] flex-col justify-center overflow-hidden bg-white py-5 xl:py-[5.875rem] lg:min-h-[clamp(720px,41.6vw,799px)]"
+      className="relative mx-auto my-0 flex w-full max-w-[120rem] flex-col justify-center overflow-hidden bg-white py-5 xl:py-[40px] lg:min-h-[clamp(720px,41.6vw,799px)]"
     >
       <div className="relative z-10 w-full px-6 sm:px-10 lg:px-[clamp(2.5rem,6.25vw,7.5rem)]">
         <div className="flex flex-col lg:flex-row items-center justify-between gap-12 lg:gap-14 xl:gap-[clamp(3rem,6.3vw,7.56rem)]">
@@ -187,7 +187,7 @@ export const BuiltAroundMissionsSection: React.FC<BuiltAroundMissionsSectionProp
             </Heading>
 
             {finalDescription && (
-              <p className="mb-10 max-w-[57.3125rem] font-sans text-section-lead font-normal text-[#0A0A0A] max-xl:text-base max-xl:leading-[1.375rem] xl:leading-[2.5rem]">
+              <p className="mb-10 max-w-[57.3125rem] font-sans text-section-lead font-normal text-[#0A0A0A] max-xl:text-base max-xl:leading-[1.375rem]">
                 {finalDescription}
               </p>
             )}
@@ -200,7 +200,7 @@ export const BuiltAroundMissionsSection: React.FC<BuiltAroundMissionsSectionProp
                   }}
                   className="ml-[0.4375rem] w-[calc(100%-7px)] rounded-r-[1.25rem] rounded-l-[0.25rem] p-6 sm:p-7 lg:py-[clamp(1.5rem,1.7vw,2rem)] lg:px-[clamp(1.5rem,2.1vw,2.5rem)] flex items-center"
                 >
-                  <p className="max-w-[55.25rem] font-sans text-base font-normal leading-[1.375rem] text-[#0A0A0A] xl:text-section-lead xl:font-medium xl:leading-[2.5rem]">
+                  <p className="max-w-[55.25rem] font-sans text-base font-normal leading-[1.375rem] text-[#0A0A0A] xl:text-section-lead xl:font-medium xl:leading-[2.5rem]!">
                     {finalCalloutHighlight && (
                       <span className="font-semibold text-[#0A0A0A] mr-1.5">
                         {finalCalloutHighlight}
@@ -241,7 +241,7 @@ export const BuiltAroundMissionsSection: React.FC<BuiltAroundMissionsSectionProp
                       size="subtitle"
                       font="sans"
                       tone="inherit"
-                      className="mb-1 font-sans! text-[1.5rem]! font-bold! leading-7! text-[#212121] transition-colors duration-300 group-hover:text-white group-focus-visible:text-white motion-reduce:transition-none max-xl:text-[1.25rem]! max-xl:leading-6! sm:mb-2"
+                      className="mb-1 font-sans! font-bold! text-[#212121] transition-colors duration-300 group-hover:text-white group-focus-visible:text-white motion-reduce:transition-none max-xl:text-[1.25rem]! max-xl:leading-6! sm:mb-2"
                     >
                       {stripHtml(card.title)}
                     </Heading>

@@ -28,7 +28,7 @@ export const HappyClientsSection: React.FC<HappyClientsSectionProps> = ({
       aria-labelledby="happy-clients-heading"
       tone="surface"
       spacing="none"
-      className="py-5 xl:mb-10 xl:py-10"
+      className="py-5 xl:py-[40px]"
       containerClassName="overflow-visible max-xl:overflow-x-visible max-sm:px-5! sm:max-xl:px-[var(--spacing-gutter)]! md:px-8"
     >
       <div className="flex flex-col items-start gap-20 max-xl:gap-10 md:gap-12">

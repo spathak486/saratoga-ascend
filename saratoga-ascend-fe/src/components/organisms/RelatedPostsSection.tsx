@@ -118,7 +118,7 @@ export const RelatedPostsSection: React.FC<RelatedPostsSectionProps> = ({
   return (
     <section
       aria-label={defaultTitle}
-      className={`relative w-full overflow-hidden bg-white py-5 xl:py-20 ${className}`.trim()}
+      className={`relative w-full overflow-hidden bg-white py-5 xl:py-[40px] ${className}`.trim()}
     >
       {/* Top Divider (Rectangle 40098: 1680px, 2px, #D9D9D9) */}
       <Container className="mb-10 sm:mb-14 xl:mb-16">

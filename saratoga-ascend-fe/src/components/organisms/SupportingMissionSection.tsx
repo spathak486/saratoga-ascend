@@ -28,7 +28,7 @@ function normalizeImageSrc(url?: string | null): string {
 
 /**
  * Figma 2310:5618 / gradient 2310:5619 / photo 2310:5626 (About Us).
- * Band 1920×852. White gap above + below the band: 80px (xl:my-20).
+ * Band 1920×852. Outer vertical padding: py-5 xl:py-[40px].
  * Gradient (40130): equal 70px top + bottom inset within the band (713px tall).
  * Title 160px from band top. Gap image→copy 74px. CMS props unchanged.
  */
@@ -45,7 +45,7 @@ export const SupportingMissionSection: React.FC<SupportingMissionSectionProps> =
   return (
     <section
       aria-label="Supporting the Missions"
-      className="relative isolate w-full overflow-hidden bg-white xl:my-20"
+      className="relative isolate w-full overflow-hidden bg-white py-5 xl:py-[40px]"
     >
       <div className="relative w-full xl:min-h-[clamp(32rem,44.375vw,53.25rem)]">
         {/*

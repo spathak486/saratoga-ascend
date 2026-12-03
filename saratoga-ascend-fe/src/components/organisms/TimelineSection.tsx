@@ -38,10 +38,10 @@ export const TimelineSection: React.FC<TimelineSectionProps> = ({
   return (
     <div
       id={id}
-      className={`w-full max-w-[65.875rem] scroll-mt-28 py-5 xl:py-20 ${className}`.trim()}
+      className={`w-full max-w-[65.875rem] scroll-mt-28 py-5 xl:py-0 ${className}`.trim()}
     >
       {sectionTitle && (
-        <h2 className="mb-8 font-serif text-[2rem] leading-[2.5rem] tracking-[-1px] text-[#00162D] xl:text-[2.5rem] xl:leading-[3.75rem]">
+        <h2 className="mb-8 font-serif text-section tracking-[-1px] text-[#00162D] max-xl:text-[2rem] max-xl:leading-[2.5rem]">
           {stripHtml(sectionTitle)}
         </h2>
       )}

@@ -307,7 +307,7 @@ export const TakeMissionSeriouslySection: React.FC<TakeMissionSeriouslySectionPr
     <section
       aria-label={ariaLabel}
       /* Figma Frame 613: responsive container with fluid margins */
-      className="isolate relative mx-auto w-full max-w-home bg-white px-page py-5 xl:py-20"
+      className="isolate relative mx-auto w-full max-w-home bg-white px-page py-5 xl:py-[40px]"
     >
       <div className="mx-auto flex w-full max-w-home flex-col gap-8 sm:gap-10 xl:gap-[3.75rem]">
         {hasHeading ? (
