@@ -246,7 +246,7 @@ function OrbitPill({
         </span>
         {/* Figma: Google Sans Flex Bold 28px / 28px */}
         <h3
-          className={`min-w-0 break-words font-sans text-lg font-bold max-xl:leading-[1.75rem] sm:text-xl xl:text-subtitle ${
+          className={`min-w-0 break-words font-sans text-lg font-bold leading-[1.75rem] sm:text-xl xl:text-[1.75rem] ${
             isRed ? 'text-[#F01424]' : 'text-[#2B88D9]'
           }`}
         >
@@ -395,7 +395,7 @@ export function WorkforcePlanningSection({
                     {isActive ? (
                       <div className="flex max-w-[24.875rem] flex-col justify-center">
                         {/* Figma 2308:5399 — DM Serif Text 38px, line-height normal. */}
-                        <Heading level={3} size="subtitle" tone="inherit" className="mb-[2.125rem] font-normal text-black uppercase">
+                        <Heading level={3} size="subtitle" tone="inherit" className="mb-[2.125rem] font-normal text-black uppercase text-[2.375rem]! leading-normal!">
                           <span dangerouslySetInnerHTML={{ __html: cleanHeadingHtml(card.title) }} />
                         </Heading>
                         {/* Figma 2308:5400 — Google Sans Flex 24px / 35px. */}

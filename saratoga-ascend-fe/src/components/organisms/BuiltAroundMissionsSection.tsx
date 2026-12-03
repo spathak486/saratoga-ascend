@@ -147,7 +147,7 @@ export const BuiltAroundMissionsSection: React.FC<BuiltAroundMissionsSectionProp
                       size="subtitle"
                       font="sans"
                       tone="inherit"
-                      className="mb-2 font-sans! max-xl:text-[2.5rem]! font-semibold! text-[#212121] max-xl:leading-normal! transition-colors duration-300 group-hover:text-white group-focus-visible:text-white motion-reduce:transition-none sm:mb-2.5"
+                      className="mb-2 font-sans! text-[2.5rem]! font-semibold! text-[#212121] leading-normal! transition-colors duration-300 group-hover:text-white group-focus-visible:text-white motion-reduce:transition-none sm:mb-2.5"
                     >
                       {stripHtml(card.title)}
                     </Heading>
@@ -241,7 +241,7 @@ export const BuiltAroundMissionsSection: React.FC<BuiltAroundMissionsSectionProp
                       size="subtitle"
                       font="sans"
                       tone="inherit"
-                      className="mb-1 font-sans! font-bold! text-[#212121] transition-colors duration-300 group-hover:text-white group-focus-visible:text-white motion-reduce:transition-none max-xl:text-[1.25rem]! max-xl:leading-6! sm:mb-2"
+                      className="mb-1 font-sans! text-[1.5rem]! font-bold! leading-7! text-[#212121] transition-colors duration-300 group-hover:text-white group-focus-visible:text-white motion-reduce:transition-none max-xl:text-[1.25rem]! max-xl:leading-6! sm:mb-2"
                     >
                       {stripHtml(card.title)}
                     </Heading>

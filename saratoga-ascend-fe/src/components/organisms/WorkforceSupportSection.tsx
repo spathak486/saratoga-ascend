@@ -161,7 +161,7 @@ export function WorkforceSupportSection({
                           level={3}
                           size="subtitle"
                           tone="inherit"
-                          className="flex-1 font-normal text-[#000000] max-xl:text-[1.25rem]! max-xl:leading-[1.625rem]!"
+                          className="flex-1 font-normal text-[#000000] text-[1.25rem]! leading-[1.625rem]! xl:text-[2.375rem]! xl:leading-[normal]!"
                         >
                           <span dangerouslySetInnerHTML={{ __html: cleanHeadingHtml(card.title) }} />
                         </Heading>
@@ -213,7 +213,7 @@ export function WorkforceSupportSection({
                           level={3}
                           size="subtitle"
                           tone="inherit"
-                          className="flex-1 font-normal text-[#000000] max-xl:text-[1.25rem]! max-xl:leading-[1.625rem]!"
+                          className="flex-1 font-normal text-[#000000] text-[1.25rem]! leading-[1.625rem]! xl:text-[2.375rem]! xl:leading-[normal]!"
                         >
                           <span dangerouslySetInnerHTML={{ __html: cleanHeadingHtml(card.title) }} />
                         </Heading>
