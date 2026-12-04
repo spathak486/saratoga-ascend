@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Heading, MediaFrame } from '../atoms';
 
 /** Horizontal drag past this many px counts as a swipe, not a scroll tap. */
@@ -277,39 +277,6 @@ function copyStyle(
   } as const;
 }
 
-/** Mobile quote slide — same Gentle 1022ms as desktop, parked below the card. */
-function mobileCopyStyle(
-  slideIndex: number,
-  index: number,
-  from: number,
-  dir: number,
-) {
-  const active = slideIndex === index;
-  const outgoing = slideIndex === from && from !== index;
-  const snapY =
-    (active && dir < 0 && from !== index) || (outgoing && dir > 0);
-
-  let y = '100%';
-  let opacity = 0;
-  if (active) {
-    y = '0%';
-    opacity = 1;
-  } else if (outgoing && dir > 0) {
-    y = '0%';
-  } else if (outgoing && dir < 0) {
-    y = '100%';
-  }
-
-  return {
-    transform: `translateY(${y})`,
-    opacity,
-    zIndex: active ? 10 : 0,
-    transitionProperty: 'transform, opacity',
-    transitionDuration: snapY ? `0ms, ${SLIDE_MS}ms` : `${SLIDE_MS}ms`,
-    transitionTimingFunction: GENTLE,
-  } as const;
-}
-
 /**
  * Our Happy Clients fan (Figma 2243:3543 / Group 66). Photos stay on the
  * review props. Arrow click smart-animates copy 320px on the 538px stage.
@@ -323,8 +290,10 @@ export const HappyClientsCarousel: React.FC<HappyClientsCarouselProps> = ({
   const [dir, setDir] = useState(1);
   const count = reviews.length;
   const review = reviews[index];
-  /** Pointer covers touch + tablet mouse drag (touch-only missed mouse swipes). */
+  /** Pointer covers the photo fan and the desktop stage. The red card uses native scroll-snap. */
   const pointerStart = useRef<{ x: number; y: number; id: number } | null>(null);
+  const quoteViewportRef = useRef<HTMLDivElement | null>(null);
+  const programmaticRef = useRef(false);
 
   const go = (delta: number) => {
     setDir(delta);
@@ -332,7 +301,7 @@ export const HappyClientsCarousel: React.FC<HappyClientsCarouselProps> = ({
     setIndex((current) => (current + delta + count) % count);
   };
 
-  const handlePointerDown = (event: React.PointerEvent) => {
+  const handlePointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
     if (event.pointerType === 'mouse' && event.button !== 0) return;
     pointerStart.current = {
       x: event.clientX,
@@ -341,7 +310,7 @@ export const HappyClientsCarousel: React.FC<HappyClientsCarouselProps> = ({
     };
   };
 
-  const handlePointerUp = (event: React.PointerEvent) => {
+  const handlePointerUp = (event: React.PointerEvent<HTMLDivElement>) => {
     const start = pointerStart.current;
     pointerStart.current = null;
     if (!start || start.id !== event.pointerId) return;
@@ -359,6 +328,67 @@ export const HappyClientsCarousel: React.FC<HappyClientsCarouselProps> = ({
     pointerStart.current = null;
   };
 
+  const pointerSwipe = {
+    onPointerDown: handlePointerDown,
+    onPointerUp: handlePointerUp,
+    onPointerCancel: handlePointerCancel,
+  };
+
+  useLayoutEffect(() => {
+    const viewport = quoteViewportRef.current;
+    if (!viewport) return;
+    const slide = viewport.querySelectorAll<HTMLElement>('[data-client-slide]')[index];
+    if (!slide) return;
+    programmaticRef.current = true;
+    const delta = slide.offsetLeft - viewport.scrollLeft;
+    if (Math.abs(delta) > 1) viewport.scrollLeft += delta;
+    const frame = requestAnimationFrame(() => {
+      programmaticRef.current = false;
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [index]);
+
+  useEffect(() => {
+    const viewport = quoteViewportRef.current;
+    if (!viewport) return;
+
+    let settleTimer: ReturnType<typeof setTimeout> | null = null;
+    const syncFromScroll = () => {
+      if (programmaticRef.current) return;
+      const slides = Array.from(viewport.querySelectorAll<HTMLElement>('[data-client-slide]'));
+      if (slides.length === 0) return;
+      const center = viewport.scrollLeft + viewport.clientWidth / 2;
+      let next = 0;
+      let best = Infinity;
+      slides.forEach((slide, slideIndex) => {
+        const point = slide.offsetLeft + slide.offsetWidth / 2;
+        const dist = Math.abs(point - center);
+        if (dist < best) {
+          best = dist;
+          next = slideIndex;
+        }
+      });
+      if (index === next) return;
+      setDir(next > index ? 1 : -1);
+      setFrom(index);
+      setIndex(next);
+    };
+
+    const onScroll = () => {
+      if (programmaticRef.current) return;
+      if (settleTimer) clearTimeout(settleTimer);
+      settleTimer = setTimeout(syncFromScroll, 80);
+    };
+
+    viewport.addEventListener('scroll', onScroll, { passive: true });
+    viewport.addEventListener('scrollend', syncFromScroll);
+    return () => {
+      viewport.removeEventListener('scroll', onScroll);
+      viewport.removeEventListener('scrollend', syncFromScroll);
+      if (settleTimer) clearTimeout(settleTimer);
+    };
+  }, [count, index]);
+
   if (!review) return null;
 
   const deck = fanDeck(reviews, index);
@@ -367,11 +397,11 @@ export const HappyClientsCarousel: React.FC<HappyClientsCarouselProps> = ({
     <div
       className={`relative w-full ${className}`.trim()}
       data-happy-slide={index}
-      onPointerDown={handlePointerDown}
-      onPointerUp={handlePointerUp}
-      onPointerCancel={handlePointerCancel}
     >
-      <div className="relative hidden aspect-[1680/538] min-h-[20rem] xl:block">
+      <div
+        className="relative hidden aspect-[1680/538] min-h-[20rem] touch-pan-y xl:block"
+        {...pointerSwipe}
+      >
         <div className="absolute inset-y-0 left-[34.46%] right-[8.45%] overflow-hidden rounded-[3.125rem] bg-brand-red" />
 
         {deck.map((src, photoIndex) => {
@@ -444,7 +474,10 @@ export const HappyClientsCarousel: React.FC<HappyClientsCarouselProps> = ({
 
       {/* Mobile + tablet fan. Placement from 2105:778; arrow chrome matches desktop. */}
       <div className={`xl:hidden ${MOBILE_STAGE}`}>
-        <div className="relative h-[12.625rem] w-full touch-pan-y md:h-[16.5rem] lg:h-[18.5rem]">
+        <div
+          className="relative h-[12.625rem] w-full touch-pan-y md:h-[16.5rem] lg:h-[18.5rem]"
+          {...pointerSwipe}
+        >
           {deck.map((src, photoIndex) => {
             const slot = (photoIndex + index) % MOBILE_MAIN_SLOTS.length;
             return (
@@ -482,22 +515,29 @@ export const HappyClientsCarousel: React.FC<HappyClientsCarouselProps> = ({
           })}
         </div>
 
-        <div className="relative z-[4] -mt-[3.75rem] overflow-visible rounded-[3.125rem] bg-brand-red px-8 pb-10 pt-20 md:-mt-16 md:px-10 md:pb-12 md:pt-[5.25rem] lg:px-12">
-          <div className="relative overflow-hidden px-1 md:px-2">
-            {/* Spacer keeps card height for the active quote while slides animate. */}
-            <div className="invisible" aria-hidden="true">
-              <QuoteCopy review={review} compact />
+        <div className="relative z-[4] -mt-[3.75rem] md:-mt-16">
+          <div
+            ref={quoteViewportRef}
+            className="snap-x snap-mandatory overflow-x-auto overscroll-x-contain touch-pan-x rounded-[3.125rem] [scrollbar-width:none] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white [&::-webkit-scrollbar]:hidden"
+            role="group"
+            aria-roledescription="carousel"
+            aria-label="Client stories"
+            tabIndex={0}
+          >
+            <div className="flex items-stretch">
+              {reviews.map((item, slideIndex) => (
+                <div
+                  key={`${item.role}-${item.name}-m-${slideIndex}`}
+                  data-client-slide
+                  className="w-full min-w-full shrink-0 grow-0 basis-full snap-center rounded-[3.125rem] bg-brand-red px-8 pb-10 pt-20 text-center text-white md:px-10 md:pb-12 md:pt-[5.25rem] lg:px-12"
+                  role="group"
+                  aria-roledescription="slide"
+                  aria-current={slideIndex === index ? 'true' : undefined}
+                >
+                  <QuoteCopy review={item} compact active={slideIndex === index} />
+                </div>
+              ))}
             </div>
-            {reviews.map((item, slideIndex) => (
-              <div
-                key={`${item.role}-${item.name}-m-${slideIndex}`}
-                className="absolute inset-x-0 top-0 min-w-0 px-1 motion-reduce:!transition-none md:px-2"
-                style={mobileCopyStyle(slideIndex, index, from, dir)}
-                aria-hidden={slideIndex !== index}
-              >
-                <QuoteCopy review={item} compact active={slideIndex === index} />
-              </div>
-            ))}
           </div>
 
           {/* Navigation arrows: Hidden on mobile (< md), shown on tablet (md to lg) */}

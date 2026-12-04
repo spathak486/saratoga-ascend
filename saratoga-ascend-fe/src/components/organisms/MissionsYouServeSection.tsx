@@ -266,14 +266,14 @@ export function MissionsYouServeSection({
                   }
                 }}
               >
-                <div className="flex w-max min-w-full snap-x snap-mandatory items-start gap-4 lg:gap-[6px] xl:gap-4 xl:pe-[var(--spacing-gutter)]">
+                <div className="flex w-max min-w-full snap-x snap-mandatory items-stretch gap-4 lg:gap-[6px] xl:gap-4 xl:pe-[var(--spacing-gutter)]">
                 {displayCards.map((card, idx) => {
                   const photo = cardImage(card, idx);
                   return (
                     <article
                       key={card.id ?? card.documentId ?? `mission-card-${idx}`}
                       data-mission-card
-                      className="flex max-lg:w-[100cqw] shrink-0 snap-start flex-col gap-8 rounded-panel border-[1.5px] border-brand-sky bg-[#f1f8ff] p-6 sm:p-8 lg:w-[calc((100cqw-18px)/3.164)] xl:w-[35.9375rem] xl:gap-8 xl:p-[3.375rem]"
+                      className="flex h-auto max-lg:w-[100cqw] shrink-0 snap-start flex-col self-stretch gap-8 rounded-panel border-[1.5px] border-brand-sky bg-[#f1f8ff] p-6 sm:p-8 lg:w-[calc((100cqw-18px)/3.164)] xl:w-[35.9375rem] xl:gap-8 xl:p-[3.375rem]"
                     >
                       <div className="flex min-w-0 flex-col gap-[1.3333rem]">
                         {/* 40px semibold has no Heading step. The section token caps at 72. */}
@@ -292,7 +292,7 @@ export function MissionsYouServeSection({
                         Figma 2731:11613 — 467×317.333 plate, gradient + #2B88D9
                         ellipse peeking top-left, photo bottom-aligned at 82.275%.
                       */}
-                      <div className="relative aspect-[467/317.333] w-full shrink-0 overflow-hidden rounded-2xl isolation-isolate">
+                      <div className="relative mt-auto aspect-[467/317.333] w-full shrink-0 overflow-hidden rounded-2xl isolation-isolate">
                         <div
                           className="absolute inset-0 rounded-2xl bg-white"
                           style={{

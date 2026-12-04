@@ -418,7 +418,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
   if (layout === 'who-we-serve') {
     /*
-      Figma JzRl5kAw1Yx0qUj9MTvjkm 2:1014–2:1020. Desktop photo band is 1920×699.
+      Desktop copy uses the solutions hero band (`min-h-hero-min`, vertically
+      centered) so the space above the heading matches /solutions.
       Copy stays in flow so a longer CMS title can grow the band. Below xl the
       photo sits above the copy: the floating nav would otherwise cover the
       title, and the left wash does not cover a full-width line.
@@ -458,7 +459,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           <div className="pt-[calc(6rem+env(safe-area-inset-top,0px))] xl:hidden" aria-hidden="true" />
         )}
 
-        <div className="relative mx-auto w-full max-w-home bg-[#eaf4fb] xl:flex xl:min-h-[clamp(28rem,36.40625vw,43.6875rem)] xl:items-start">
+        <div className="relative mx-auto w-full max-w-home bg-[#eaf4fb] xl:flex xl:min-h-hero-min xl:items-center">
           <div className="relative h-[clamp(14rem,52vw,22rem)] overflow-hidden xl:absolute xl:inset-0 xl:h-auto">
             {resolvedVideoSrc ? (
               <video
@@ -488,7 +489,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             />
           </div>
 
-          <Container className="relative z-10 flex min-w-0 flex-col items-start py-5 xl:py-[40px]">
+          <Container className="relative z-10 flex min-w-0 flex-col items-start py-5 xl:py-[clamp(1.5rem,2.5vw,2.5rem)]">
             {serveTitle ? (
               <Heading
                 id="who-we-serve-hero-heading"

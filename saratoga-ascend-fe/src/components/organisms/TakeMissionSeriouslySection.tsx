@@ -311,13 +311,13 @@ export const TakeMissionSeriouslySection: React.FC<TakeMissionSeriouslySectionPr
     >
       <div className="mx-auto flex w-full max-w-home flex-col gap-8 sm:gap-10 xl:gap-[3.75rem]">
         {hasHeading ? (
-          <h2 className="max-w-[87.625rem] font-serif text-section font-normal tracking-normal text-brand-navy max-xl:text-[2rem] max-xl:leading-[2.5rem] [&_p]:m-0 [&_p]:font-[inherit] [&_p]:leading-[inherit] [&_p]:text-inherit">
+          <h2 className="max-w-[87.625rem] font-serif text-section font-normal tracking-normal text-black max-xl:text-[2rem] max-xl:leading-[2.5rem] [&_p]:m-0 [&_p]:font-[inherit] [&_p]:leading-[inherit] [&_p]:text-inherit">
             <span dangerouslySetInnerHTML={{ __html: cleanHeadingHtml(title ?? '') }} />
           </h2>
         ) : null}
 
-        {/* Single column through tablet; 3×2 from xl. Desktop card gap fluid rem. */}
-        <div className="grid w-full grid-cols-1 gap-5 sm:gap-6 md:grid-cols-2 2xl:grid-cols-3 xl:gap-6 2xl:gap-8">
+        {/* One column, then two from md, then three from 2xl. Flex at every width. */}
+        <div className="flex w-full flex-col items-start gap-5 sm:gap-6 md:flex-row md:flex-wrap xl:gap-6 2xl:gap-8">
           {cards.map((card, index) => {
             const iconUrl =
               typeof card.icon === 'string'
@@ -330,9 +330,9 @@ export const TakeMissionSeriouslySection: React.FC<TakeMissionSeriouslySectionPr
               /* Figma purpose card: #F4F9FD, border #95C3EC, radius 20, icon left + copy right */
               <article
                 key={card.id || `card-${index}`}
-                className="box-border flex w-full items-start gap-4 overflow-visible rounded-media border border-[#95C3EC] bg-[#F4F9FD] p-5 sm:gap-5 sm:p-6 min-h-[10rem] xl:min-h-[11.5rem] xl:items-center xl:gap-4 2xl:gap-6 py-6 sm:py-8 xl:py-8 2xl:py-9 pl-6 sm:pl-8 xl:pl-7 2xl:pl-8 pr-5"
+                className="box-border flex w-full shrink-0 items-center gap-[23px] overflow-visible rounded-[20px] border border-[#95C3EC] bg-[#F4F9FD] py-[34px] pl-10 pr-10 md:w-[calc((100%-1.5rem)/2)] 2xl:w-[calc((100%-4rem)/3)]"
               >
-                <div className="flex size-16 shrink-0 items-center justify-center overflow-hidden rounded-[0.8125rem] border border-black bg-[#95C3EC] sm:size-20 xl:size-[5.5rem] 2xl:size-[6.5rem]" aria-hidden={iconUrl ? undefined : true}>
+                <div className="flex size-[104px] shrink-0 items-center justify-center overflow-hidden rounded-[13px] border border-black bg-[#95C3EC]" aria-hidden={iconUrl ? undefined : true}>
                   <CardIconRenderer
                     iconUrl={iconUrl}
                     altText={
@@ -345,11 +345,11 @@ export const TakeMissionSeriouslySection: React.FC<TakeMissionSeriouslySectionPr
                   />
                 </div>
 
-                <div className="flex min-w-0 flex-1 flex-col justify-center gap-2 2xl:max-w-[22.3125rem] xl:gap-2.5">
-                  <h3 className="font-serif text-[clamp(1.25rem,1.1rem+0.6vw,1.75rem)] font-normal leading-[1.64] text-black xl:text-[1.75rem] xl:leading-[2.875rem]">
+                <div className="flex min-w-0 flex-1 flex-col justify-center gap-[10px]">
+                  <h3 className="line-clamp-1 min-w-0 font-serif text-[28px] font-normal leading-[46px] text-black [&_p]:m-0">
                     <span dangerouslySetInnerHTML={{ __html: cleanHeadingHtml(card.title) }} />
                   </h3>
-                  <p className="min-w-0 break-words font-sans text-[clamp(0.95rem,0.9rem+0.25vw,1.25rem)] font-normal leading-[1.5] text-[#212121] [overflow-wrap:anywhere] max-xl:text-base! max-xl:leading-[1.375rem]! xl:text-[1.25rem] xl:leading-[1.875rem]">
+                  <p className="line-clamp-2 min-w-0 break-words font-sans text-[20px] font-normal leading-[30px] text-[#212121]">
                     {stripHtml(card.description)}
                   </p>
                 </div>

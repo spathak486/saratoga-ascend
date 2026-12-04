@@ -129,7 +129,7 @@ export const CeoMessageSection: React.FC<CeoMessageSectionProps> = ({
         <div className="relative z-10 flex w-full flex-col justify-start px-5 py-5 sm:px-8 md:px-10 lg:max-w-[50vw] lg:min-h-[546px] lg:px-[6vw] xl:py-[40px] 2xl:max-w-[927px] 2xl:pl-[135px] 2xl:pr-4">
           {title && (
             <div className="mb-5 max-w-[831px] xl:mb-10">
-              <Heading level={2} size="section" tone="navy" className="max-xl:text-[2rem] max-xl:leading-[2.5rem] [&_p]:m-0 [&_p]:font-[inherit] [&_p]:leading-[inherit] [&_p]:text-inherit">
+              <Heading level={2} size="section" tone="inherit" className="text-black max-xl:text-[2rem] max-xl:leading-[2.5rem] [&_p]:m-0 [&_p]:font-[inherit] [&_p]:leading-[inherit] [&_p]:text-inherit">
                 <span dangerouslySetInnerHTML={{ __html: cleanHeadingHtml(title) }} />
               </Heading>
             </div>

@@ -103,7 +103,7 @@ export const BuiltAroundMissionsSection: React.FC<BuiltAroundMissionsSectionProp
         <div className="relative z-10 w-full px-6 sm:px-10 lg:px-16 xl:px-[clamp(3.5rem,6.25vw,7.5rem)]">
           {/* Top Title */}
           <div className="mb-10 sm:mb-12 lg:mb-14 xl:mb-16 max-w-[90rem]">
-            <Heading level={2} size="section" tone="navy" className="font-normal tracking-tight max-xl:text-[2rem] max-xl:leading-[2.5rem] [&_p]:m-0 [&_p]:font-[inherit] [&_p]:leading-[inherit] [&_p]:text-inherit">
+            <Heading level={2} size="section" tone="inherit" className="font-normal tracking-tight text-black max-xl:text-[2rem] max-xl:leading-[2.5rem] [&_p]:m-0 [&_p]:font-[inherit] [&_p]:leading-[inherit] [&_p]:text-inherit">
               <span dangerouslySetInnerHTML={{ __html: cleanHeadingHtml(title ?? '') }} />
             </Heading>
             {finalDescription && (
@@ -222,26 +222,24 @@ export const BuiltAroundMissionsSection: React.FC<BuiltAroundMissionsSectionProp
                 <div
                   key={card.id || `card-${idx}`}
                   tabIndex={0}
-                  className="group box-border relative flex cursor-pointer items-center gap-4 sm:gap-6 p-6 sm:py-[clamp(1.5rem,1.77vw,2.125rem)] sm:px-[clamp(1.25rem,1.56vw,1.875rem)] w-full min-h-[clamp(140px,10.05vw,193px)] rounded-[1.25rem] border border-[#2B88D9] bg-[#F3F9FF] text-[#212121] shadow-[0_4px_20px_rgba(43,136,217,0.06)] transition-[background-color,box-shadow,color] duration-300 ease-out hover:bg-[#2B88D9] hover:text-white hover:shadow-[0_8px_30px_rgba(43,136,217,0.28)] focus-visible:bg-[#2B88D9] focus-visible:text-white focus-visible:shadow-[0_8px_30px_rgba(43,136,217,0.28)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-navy motion-reduce:transition-none"
+                  className="group relative box-border flex w-full min-h-[193px] cursor-pointer items-center gap-5 rounded-[20px] border border-[#2B88D9] bg-[#F3F9FF] py-[34px] pl-5 pr-[30px] text-[#212121] shadow-[0_4px_20px_rgba(43,136,217,0.06)] transition-[background-color,box-shadow,color] duration-300 ease-out hover:bg-[#2B88D9] hover:text-white hover:shadow-[0_8px_30px_rgba(43,136,217,0.28)] focus-visible:bg-[#2B88D9] focus-visible:text-white focus-visible:shadow-[0_8px_30px_rgba(43,136,217,0.28)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-navy motion-reduce:transition-none"
                 >
-                  <div className="shrink-0 flex items-center justify-center min-w-[3rem] sm:min-w-[3.5rem]">
-                    <span className="font-['Outfit',sans-serif] font-bold text-[clamp(1.75rem,1.875vw,2.25rem)] leading-[clamp(2rem,2.34vw,2.8125rem)] text-[#212121] transition-colors duration-300 group-hover:text-white group-focus-visible:text-white motion-reduce:transition-none">
-                      {cardNumber}
-                    </span>
-                  </div>
+                  <span className="shrink-0 font-sans text-[36px] font-bold leading-normal text-[#212121] transition-colors duration-300 group-hover:text-white group-focus-visible:text-white motion-reduce:transition-none">
+                    {cardNumber}
+                  </span>
 
                   <div
-                    className="h-[clamp(70px,6.35vw,122px)] w-0 border-l-2 shrink-0 border-[#000000] transition-colors duration-300 group-hover:border-white group-focus-visible:border-white motion-reduce:transition-none"
+                    className="h-[122px] w-0 shrink-0 border-l-2 border-[#000000] transition-colors duration-300 group-hover:border-white group-focus-visible:border-white motion-reduce:transition-none"
                     aria-hidden="true"
                   />
 
-                  <div className="flex-1 flex flex-col justify-center">
+                  <div className="flex min-w-0 flex-1 flex-col">
                     <Heading
                       level={3}
                       size="subtitle"
                       font="sans"
                       tone="inherit"
-                      className="mb-1 font-sans! text-[1.5rem]! font-bold! leading-7! text-[#212121] transition-colors duration-300 group-hover:text-white group-focus-visible:text-white motion-reduce:transition-none max-xl:text-[1.25rem]! max-xl:leading-6! sm:mb-2"
+                      className="mb-[14px] font-sans! text-[24px]! font-bold! leading-[28px]! text-[#212121] transition-colors duration-300 group-hover:text-white group-focus-visible:text-white motion-reduce:transition-none"
                     >
                       {stripHtml(card.title)}
                     </Heading>
@@ -249,7 +247,7 @@ export const BuiltAroundMissionsSection: React.FC<BuiltAroundMissionsSectionProp
                     <Text
                       size="body"
                       tone="inherit"
-                      className="line-clamp-4 min-w-0 break-words text-[1.25rem]! font-light! leading-7! text-[#212121] transition-colors duration-300 group-hover:text-white group-focus-visible:text-white motion-reduce:transition-none max-xl:text-base! max-xl:leading-[1.375rem]! xl:leading-[2.5rem]!"
+                      className="min-w-0 break-words font-sans text-[20px]! font-light! leading-[28px]! text-[#212121] transition-colors duration-300 group-hover:text-white group-focus-visible:text-white motion-reduce:transition-none"
                     >
                       {stripHtml(card.description)}
                     </Text>
