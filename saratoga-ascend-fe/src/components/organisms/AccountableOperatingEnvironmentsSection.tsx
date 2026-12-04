@@ -290,7 +290,7 @@ export function AccountableOperatingEnvironmentsSection({
         <div className="flex w-full flex-col justify-between gap-8 pb-[30px] md:pb-[5rem] lg:flex-row lg:items-end">
           <div className="max-w-[60rem]">
             {/* Title: DM Serif Text, 72px, line-height: 1.2, #0A0A0A */}
-            <Heading level={2} size="section" tone="navy" className="font-normal tracking-normal max-xl:text-[2rem] max-xl:leading-[2.5rem] [&_p]:m-0 [&_p]:font-[inherit] [&_p]:leading-[inherit] [&_p]:text-inherit">
+            <Heading level={2} size="section" tone="inherit" className="font-normal tracking-normal text-black max-xl:text-[2rem] max-xl:leading-[2.5rem] [&_p]:m-0 [&_p]:font-[inherit] [&_p]:leading-[inherit] [&_p]:text-inherit">
               <span dangerouslySetInnerHTML={{ __html: cleanHeadingHtml(title ?? 'Built for accountable operating environments') }} />
             </Heading>
           </div>
@@ -302,12 +302,14 @@ export function AccountableOperatingEnvironmentsSection({
               onClick={() => handleScroll('left')}
               disabled={!canScrollLeft}
               aria-label="Previous card"
-              className={`flex h-[4.125rem] w-[4.125rem] items-center justify-center rounded-full border-[1.375px] border-black shadow-[0px_1.375px_2.75px_rgba(16,24,40,0.05)] transition-all duration-200 sm:max-lg:h-[60px] sm:max-lg:w-[60px] ${
-                canScrollLeft
-                  ? 'cursor-pointer bg-white text-black hover:bg-[#F3F4F6] active:scale-95'
-                  : 'cursor-not-allowed bg-white/60 text-black opacity-40'
+              className={`group relative flex h-[4.125rem] w-[4.125rem] items-center justify-center overflow-hidden rounded-full border-[1.375px] border-black bg-white text-black shadow-[0px_1.375px_1.375px_rgba(16,24,40,0.05)] transition-[border-color,color] duration-200 ease-out hover:border-transparent hover:text-white focus-visible:border-transparent focus-visible:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-navy motion-reduce:transition-none sm:max-lg:h-[60px] sm:max-lg:w-[60px] ${
+                canScrollLeft ? 'cursor-pointer' : 'cursor-not-allowed opacity-40'
               }`}
             >
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 rounded-full bg-[linear-gradient(270deg,var(--color-brand-cta-from)_0.475%,var(--color-brand-cta-to)_102.45%)] opacity-0 transition-opacity duration-200 ease-out group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none"
+              />
               <svg
                 width="33"
                 height="33"
@@ -317,6 +319,7 @@ export function AccountableOperatingEnvironmentsSection({
                 strokeWidth="2.75"
                 strokeLinecap="round"
                 strokeLinejoin="round"
+                className="relative z-10"
               >
                 <path d="M20 24L12 16.5L20 9" />
               </svg>
@@ -327,12 +330,14 @@ export function AccountableOperatingEnvironmentsSection({
               onClick={() => handleScroll('right')}
               disabled={!canScrollRight}
               aria-label="Next card"
-              className={`flex h-[4.125rem] w-[4.125rem] items-center justify-center rounded-full border-[1.375px] border-black shadow-[0px_1.375px_2.75px_rgba(16,24,40,0.05)] transition-all duration-200 sm:max-lg:h-[60px] sm:max-lg:w-[60px] ${
-                canScrollRight
-                  ? 'cursor-pointer bg-white text-black hover:bg-[#F3F4F6] active:scale-95'
-                  : 'cursor-not-allowed bg-white/60 text-black opacity-40'
+              className={`group relative flex h-[4.125rem] w-[4.125rem] items-center justify-center overflow-hidden rounded-full border-[1.375px] border-black bg-white text-black shadow-[0px_1.375px_1.375px_rgba(16,24,40,0.05)] transition-[border-color,color] duration-200 ease-out hover:border-transparent hover:text-white focus-visible:border-transparent focus-visible:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-navy motion-reduce:transition-none sm:max-lg:h-[60px] sm:max-lg:w-[60px] ${
+                canScrollRight ? 'cursor-pointer' : 'cursor-not-allowed opacity-40'
               }`}
             >
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 rounded-full bg-[linear-gradient(270deg,var(--color-brand-cta-from)_0.475%,var(--color-brand-cta-to)_102.45%)] opacity-0 transition-opacity duration-200 ease-out group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none"
+              />
               <svg
                 width="33"
                 height="33"
@@ -342,6 +347,7 @@ export function AccountableOperatingEnvironmentsSection({
                 strokeWidth="2.75"
                 strokeLinecap="round"
                 strokeLinejoin="round"
+                className="relative z-10"
               >
                 <path d="M13 24L21 16.5L13 9" />
               </svg>
@@ -434,8 +440,7 @@ export function AccountableOperatingEnvironmentsSection({
                       : 'bg-[rgba(217,217,217,0.2)]'
                   }`}
                 >
-                  {/* Title: DM Serif Text 32 / Primary-Blue #022E4C */}
-                  <Heading level={3} size="statLabel" font="sans" tone="inherit" className="mb-3 font-bold text-[#022E4C] md:mb-4 max-xl:text-[1.25rem]! max-xl:leading-[1.625rem]! xl:text-[1.5rem]! xl:leading-7!">
+                  <Heading level={3} size="statLabel" font="sans" tone="inherit" className="mb-3 font-bold text-black md:mb-4 max-xl:text-[1.25rem]! max-xl:leading-[1.625rem]! xl:text-[1.5rem]! xl:leading-7!">
                     <span dangerouslySetInnerHTML={{ __html: cleanHeadingHtml(card.title) }} />
                   </Heading>
 

@@ -222,7 +222,7 @@ export function ExploreCapabilitiesSection({
       {/* Title + carousel controls — Figma title y=80, cards y=226 → 60px gap after 86px title */}
       <div className="mx-auto mb-10 flex max-w-[105rem] flex-col gap-6 xl:mb-[3.75rem] lg:flex-row lg:items-end lg:justify-between">
         <div className="max-w-[85.6875rem] min-w-0">
-          <h2 className="font-serif text-section font-normal tracking-tight text-brand-navy max-xl:text-[2rem] max-xl:leading-[2.5rem] [&_p]:m-0 [&_p]:font-[inherit] [&_p]:leading-[inherit] [&_p]:text-inherit">
+          <h2 className="font-serif text-section font-normal tracking-tight text-black max-xl:text-[2rem] max-xl:leading-[2.5rem] [&_p]:m-0 [&_p]:font-[inherit] [&_p]:leading-[inherit] [&_p]:text-inherit">
             <span dangerouslySetInnerHTML={{ __html: cleanHeadingHtml(title ?? '') }} />
           </h2>
         </div>

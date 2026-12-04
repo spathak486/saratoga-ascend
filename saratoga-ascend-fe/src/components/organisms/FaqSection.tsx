@@ -44,8 +44,8 @@ export const FaqSection: React.FC<FaqSectionProps> = ({
                 id="faq-heading"
                 level={2}
                 size="section"
-                tone="navy"
-                className="text-left max-xl:text-[2rem] max-xl:leading-[2.5rem] [&_p]:m-0 [&_p]:font-[inherit] [&_p]:leading-[inherit] [&_p]:text-inherit"
+                tone="inherit"
+                className="text-left text-black max-xl:text-[2rem] max-xl:leading-[2.5rem] [&_p]:m-0 [&_p]:font-[inherit] [&_p]:leading-[inherit] [&_p]:text-inherit"
               >
                 <span dangerouslySetInnerHTML={{ __html: cleanHeadingHtml(title ?? 'Any Questions?') }} />
               </Heading>

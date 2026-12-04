@@ -279,7 +279,7 @@ export const MissionVisionPromiseSection: React.FC<MissionVisionPromiseSectionPr
         {/* Frame 2147226356 / Frame 610: Header Section */}
         <div className="mb-8 flex max-w-[105rem] flex-col items-start gap-3 lg:mb-[clamp(2rem,3.125vw,3.75rem)]">
           {/* Heading: Figma DM Serif Text, 72px, line-height: 120% (86px), color: #000000 */}
-          <h2 className="font-serif font-normal text-section text-brand-navy tracking-tight max-xl:text-[2rem] max-xl:leading-[2.5rem] [&_p]:m-0 [&_p]:font-[inherit] [&_p]:leading-[inherit] [&_p]:text-inherit">
+          <h2 className="font-serif font-normal text-section text-black tracking-tight max-xl:text-[2rem] max-xl:leading-[2.5rem] [&_p]:m-0 [&_p]:font-[inherit] [&_p]:leading-[inherit] [&_p]:text-inherit">
             <span dangerouslySetInnerHTML={{ __html: cleanHeadingHtml(title ?? '') }} />
           </h2>
 

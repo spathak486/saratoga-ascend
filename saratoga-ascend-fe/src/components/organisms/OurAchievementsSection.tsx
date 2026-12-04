@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import { usePathname } from 'next/navigation';
 import { cleanHeadingHtml, stripHtml } from '@/lib/utils/text';
 import { Container, GlobalImage, Text } from '../atoms';
 import {
@@ -31,9 +32,9 @@ const DESKTOP_OVERLAY =
 const MOBILE_OVERLAY =
   'linear-gradient(264.65deg, rgba(15, 61, 96, 0.8) 29.327%, rgba(240, 20, 36, 0.8) 100%)';
 
-/** Same white 60×60 circular control as the Healthcare feature carousel
- *  (`phase5-feature-prev.svg`) — both directions load the one asset, and
- *  "next" is mirrored in CSS since the source file only points one way. */
+/** Figma 1899:2374 — 66px ring, 1.375px white stroke, 33px chevron.
+ *  Hover fills the circle with the CTA stops reversed (blue at the left,
+ *  red at the right) and keeps the chevron white. */
 function BandArrow({
   direction,
   onClick,
@@ -43,18 +44,6 @@ function BandArrow({
   onClick: () => void;
   className?: string;
 }) {
-  const icon = (
-    <GlobalImage
-      src="/images/phase5/phase5-feature-prev.svg"
-      alt=""
-      fill
-      sizes="60px"
-      aria-hidden
-      className="object-contain!"
-      containerClassName="size-full bg-transparent!"
-    />
-  );
-
   return (
     <button
       type="button"
@@ -62,13 +51,28 @@ function BandArrow({
       onClick={onClick}
       onPointerDown={(event) => event.stopPropagation()}
       onPointerUp={(event) => event.stopPropagation()}
-      className={`flex cursor-pointer items-center justify-center rounded-full transition-transform duration-100 ease-out hover:scale-105 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:transition-none motion-reduce:hover:scale-100 ${className}`.trim()}
+      className={`group flex cursor-pointer items-center justify-center rounded-full border-[1.375px] border-white bg-transparent text-white shadow-[0_1.375px_1.375px_rgba(16,24,40,0.05)] transition-[border-color] duration-200 ease-out hover:border-transparent focus-visible:border-transparent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:transition-none ${className}`.trim()}
     >
-      {direction === 'next' ? (
-        <span className="relative flex size-full -scale-y-100 rotate-180">{icon}</span>
-      ) : (
-        icon
-      )}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 rounded-full bg-[linear-gradient(270deg,var(--color-brand-cta-from)_0.475%,var(--color-brand-cta-to)_102.45%)] opacity-0 transition-opacity duration-200 ease-out group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none"
+      />
+      <svg
+        width="19.25"
+        height="11"
+        viewBox="0 0 19.2502 11.0001"
+        fill="none"
+        className={`relative z-10 ${direction === 'next' ? '-rotate-90' : 'rotate-90'}`}
+        aria-hidden="true"
+      >
+        <path
+          d="M17.8751 1.37515C17.8751 1.37515 11.7991 9.62507 9.62503 9.62509C7.45099 9.62511 1.37509 1.37509 1.37509 1.37509"
+          stroke="currentColor"
+          strokeWidth="2.75"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
     </button>
   );
 }
@@ -220,6 +224,7 @@ export const OurAchievementsSection: React.FC<OurAchievementsSectionProps> = ({
   } = useInViewReplay<HTMLDivElement>();
 
   const [activeMobileIndex, setActiveMobileIndex] = React.useState(0);
+  const flushTop = usePathname() === '/about-us';
 
   const headingText = title?.trim() ? title : 'Our Achievements';
 
@@ -308,7 +313,11 @@ export const OurAchievementsSection: React.FC<OurAchievementsSectionProps> = ({
   return (
     <section
       aria-labelledby="our-achievements-heading"
-      className="relative isolate py-5 xl:py-[40px]"
+      className={
+        flushTop
+          ? 'relative isolate pb-5 xl:pb-[40px]'
+          : 'relative isolate py-5 xl:py-[40px]'
+      }
     >
       <h2 id="our-achievements-heading" className="sr-only">
         {stripHtml(headingText)}
@@ -366,12 +375,12 @@ export const OurAchievementsSection: React.FC<OurAchievementsSectionProps> = ({
           <BandArrow
             direction="prev"
             onClick={desktop.scrollPrev}
-            className="absolute top-[41.93%] left-[1.1875rem] z-10 size-[4.125rem] border-[1.375px] border-white"
+            className="absolute top-[41.93%] left-[1.1875rem] z-10 size-[4.125rem]"
           />
           <BandArrow
             direction="next"
             onClick={desktop.scrollNext}
-            className="absolute top-[41.93%] right-[1.1875rem] z-10 size-[4.125rem] border-[1.375px] border-white"
+            className="absolute top-[41.93%] right-[1.1875rem] z-10 size-[4.125rem]"
           />
         </div>
       </div>
@@ -410,12 +419,12 @@ export const OurAchievementsSection: React.FC<OurAchievementsSectionProps> = ({
                 <BandArrow
                   direction="prev"
                   onClick={mobile.scrollPrev}
-                  className="hidden md:flex absolute top-[calc(2rem+7.5rem)] left-0 z-50 size-12 -translate-y-1/2 border-[1.375px] border-white bg-black/25 shadow-md backdrop-blur-[2px] md:top-[calc(4rem+5.625rem)] md:left-1 md:size-[3.4375rem]"
+                  className="absolute top-[calc(2rem+7.5rem)] left-0 z-50 hidden size-12 -translate-y-1/2 md:top-[calc(4rem+5.625rem)] md:left-1 md:flex md:size-[3.4375rem]"
                 />
                 <BandArrow
                   direction="next"
                   onClick={mobile.scrollNext}
-                  className="hidden md:flex absolute top-[calc(2rem+7.5rem)] right-0 z-50 size-12 -translate-y-1/2 border-[1.375px] border-white bg-black/25 shadow-md backdrop-blur-[2px] md:top-[calc(4rem+5.625rem)] md:right-1 md:size-[3.4375rem]"
+                  className="absolute top-[calc(2rem+7.5rem)] right-0 z-50 hidden size-12 -translate-y-1/2 md:top-[calc(4rem+5.625rem)] md:right-1 md:flex md:size-[3.4375rem]"
                 />
 
                 {/* Mobile Dots Pagination */}

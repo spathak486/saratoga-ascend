@@ -125,7 +125,7 @@ export function WorkforceSupportSection({
         {/* Title: 72px DM Serif Text, fluid clamp for 100% and 125% OS zoom */}
         <div className="mb-10 xl:mb-[3.75rem] max-w-[83.5rem]">
           <h2
-            className="font-serif text-section font-normal tracking-tight text-brand-navy max-xl:text-[2rem] max-xl:leading-[2.5rem] [&_p]:m-0 [&_p]:font-[inherit] [&_p]:leading-[inherit] [&_p]:text-inherit"
+            className="font-serif text-section font-normal tracking-tight text-black max-xl:text-[2rem] max-xl:leading-[2.5rem] [&_p]:m-0 [&_p]:font-[inherit] [&_p]:leading-[inherit] [&_p]:text-inherit"
             style={{ fontFamily: "'DM Serif Text', serif" }}
           >
             <span dangerouslySetInnerHTML={{ __html: cleanHeadingHtml(title ?? '') }} />

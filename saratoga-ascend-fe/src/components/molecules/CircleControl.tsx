@@ -150,6 +150,10 @@ const tones: Record<CircleControlTone, ToneConfig> = {
   },
 };
 
+/** Same hover as Our Achievements: reversed CTA fill, ring gone, mark stays white. */
+const HOVER_FILL =
+  'pointer-events-none absolute inset-0 rounded-full bg-[linear-gradient(270deg,var(--color-brand-cta-from)_0.475%,var(--color-brand-cta-to)_102.45%)] opacity-0 transition-opacity duration-200 ease-out group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none';
+
 export const CircleControl: React.FC<CircleControlProps> = ({
   label,
   direction,
@@ -165,15 +169,31 @@ export const CircleControl: React.FC<CircleControlProps> = ({
       type={type}
       aria-label={label}
       style={config.outerStyle}
-      className={`${config.size} flex shrink-0 cursor-pointer items-center justify-center p-0 focus-visible:outline-2 focus-visible:outline-offset-2 ${config.focus} ${
-        config.outerStyle ? 'rounded-full' : 'border-0 bg-transparent'
+      className={`group ${config.size} flex shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-full p-0 hover:border-transparent! focus-visible:border-transparent! focus-visible:outline-2 focus-visible:outline-offset-2 ${config.focus} ${
+        config.outerStyle ? '' : 'border-0 bg-transparent'
       } ${className}`.trim()}
       {...props}
     >
-      <svg viewBox={config.viewBox} className={config.iconClassName ?? 'block size-full'} aria-hidden="true">
-        {config.circle && <circle {...config.circle} />}
-        <path d={config.paths[direction]} fill={config.fills[direction]} />
-      </svg>
+      <span className="relative flex size-full items-center justify-center">
+        <span aria-hidden="true" className={HOVER_FILL} />
+        <svg
+          viewBox={config.viewBox}
+          className={`relative z-10 ${config.iconClassName ?? 'block size-full'}`}
+          aria-hidden="true"
+        >
+          {config.circle ? (
+            <circle
+              {...config.circle}
+              className="transition-[fill,stroke] duration-200 ease-out group-hover:fill-transparent group-hover:stroke-transparent group-focus-visible:fill-transparent group-focus-visible:stroke-transparent motion-reduce:transition-none"
+            />
+          ) : null}
+          <path
+            d={config.paths[direction]}
+            fill={config.fills[direction]}
+            className="transition-[fill] duration-200 ease-out group-hover:fill-white group-focus-visible:fill-white motion-reduce:transition-none"
+          />
+        </svg>
+      </span>
     </button>
   );
 };

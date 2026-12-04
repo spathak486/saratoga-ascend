@@ -58,7 +58,7 @@ export const KeyTakeawaysSection: React.FC<KeyTakeawaysSectionProps> = ({
 
     case 'blue':
       containerStyles = 'rounded-[1rem] border-l-4 border-[#2B88D9] bg-[#F2F6F9] p-5 sm:rounded-[1.25rem] sm:p-7 xl:p-[2.625rem]';
-      titleStyles = 'mb-3 font-serif text-section tracking-[-1px] text-[#022E4C] max-xl:text-[2rem] max-xl:leading-[2.5rem] xl:mb-4';
+      titleStyles = 'mb-3 font-serif text-section tracking-[-1px] text-black max-xl:text-[2rem] max-xl:leading-[2.5rem] xl:mb-4';
       bodyStyles = 'font-sans text-[clamp(16px,1.25vw,22px)] font-normal text-[#2B2B2B]';
       break;
 
