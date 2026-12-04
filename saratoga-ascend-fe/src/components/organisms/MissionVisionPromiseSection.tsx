@@ -254,7 +254,7 @@ export const MissionVisionPromiseSection: React.FC<MissionVisionPromiseSectionPr
     <section
       aria-label={finalTitle}
       /* Figma: width: 1920px; height: 990px; background: #F6F6F6; */
-      className="relative mx-auto my-0 flex w-full max-w-[120rem] flex-col justify-center overflow-hidden bg-[#F6F6F6] py-5 xl:py-20 lg:min-h-[clamp(850px,51.56vw,990px)]"
+      className="relative mx-auto my-0 flex w-full max-w-[120rem] flex-col justify-center overflow-hidden bg-[#F6F6F6] py-5 xl:py-[40px] lg:min-h-[clamp(850px,51.56vw,990px)]"
     >
       {/* Background Graphic: Figma ChatGPT Image Oct 5, 2026, 10_17_40 PM 1 */}
       <div className="absolute inset-0 w-full h-full pointer-events-none select-none z-0">
@@ -279,7 +279,7 @@ export const MissionVisionPromiseSection: React.FC<MissionVisionPromiseSectionPr
         {/* Frame 2147226356 / Frame 610: Header Section */}
         <div className="mb-8 flex max-w-[105rem] flex-col items-start gap-3 lg:mb-[clamp(2rem,3.125vw,3.75rem)]">
           {/* Heading: Figma DM Serif Text, 72px, line-height: 120% (86px), color: #000000 */}
-          <h2 className="font-serif font-normal text-section text-brand-navy tracking-tight max-xl:text-[2rem] max-xl:leading-[2.5rem] [&_p]:m-0 [&_p]:font-[inherit] [&_p]:leading-[inherit] [&_p]:text-inherit">
+          <h2 className="font-serif font-normal text-section text-black tracking-tight max-xl:text-[2rem] max-xl:leading-[2.5rem] [&_p]:m-0 [&_p]:font-[inherit] [&_p]:leading-[inherit] [&_p]:text-inherit">
             <span dangerouslySetInnerHTML={{ __html: cleanHeadingHtml(title ?? '') }} />
           </h2>
 

@@ -140,7 +140,7 @@ export const MissionSection: React.FC<MissionSectionProps> = ({
       aria-label={title ? undefined : 'Four decades of healthcare solutions'}
       tone="surface"
       spacing="none"
-      className="overflow-hidden py-5 xl:mb-10 xl:py-[1.875rem] max-xl:bg-[linear-gradient(to_bottom,#f2f5f9_38.935%,#ffccd1_100%)]"
+      className="overflow-hidden py-5 xl:py-[40px] max-xl:bg-[linear-gradient(to_bottom,#f2f5f9_38.935%,#ffccd1_100%)]"
       style={{ backgroundColor: '#ffe6e8' }}
     >
       <div className="grid grid-cols-1 items-start gap-10 max-xl:gap-[1.875rem] xl:grid-cols-[minmax(0,960fr)_minmax(0,641fr)] xl:gap-[4.9375rem]">
@@ -150,8 +150,8 @@ export const MissionSection: React.FC<MissionSectionProps> = ({
               id="about-us-heading"
               level={2}
               size="section"
-              tone="navy"
-              className="max-xl:text-[2rem] max-xl:leading-[2.5rem] [&_p]:m-0 [&_p]:font-[inherit] [&_p]:leading-[inherit] [&_p]:text-inherit"
+              tone="inherit"
+              className="text-black max-xl:text-[2rem] max-xl:leading-[2.5rem] [&_p]:m-0 [&_p]:font-[inherit] [&_p]:leading-[inherit] [&_p]:text-inherit"
             >
               <span dangerouslySetInnerHTML={{ __html: cleanHeadingHtml(title) }} />
             </Heading>
@@ -159,7 +159,7 @@ export const MissionSection: React.FC<MissionSectionProps> = ({
 
           {description ? (
             <div
-              className="font-sans text-[clamp(1.125rem,0.95rem+0.7vw,1.625rem)] leading-[1.3846] font-normal text-[#475569] max-xl:text-base max-xl:leading-[1.375rem] [&_p]:m-0"
+              className="font-sans text-[clamp(1.125rem,0.95rem+0.7vw,1.625rem)] font-normal text-[#475569] max-xl:text-base max-xl:leading-[1.375rem] min-[120rem]:leading-[2.5rem] [&_p]:m-0"
               dangerouslySetInnerHTML={{ __html: description }}
             />
           ) : null}

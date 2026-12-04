@@ -14,6 +14,13 @@ import {
 } from '../molecules/CardCarousel';
 import { cleanHeadingHtml, stripHtml } from '@/lib/utils/text';
 
+/** Same hover as Our Achievements: reversed CTA fill, ring gone, chevron stays white. */
+const SPECIALITY_ARROW =
+  'group hidden cursor-pointer items-center justify-center rounded-full border-[1.375px] border-solid border-white bg-black/20 text-white drop-shadow-[0px_1.375px_1.375px_rgba(16,24,40,0.05)] backdrop-blur-xs transition-[border-color] duration-200 ease-out hover:border-transparent focus-visible:border-transparent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:transition-none lg:flex absolute z-20 top-1/2 -translate-y-1/2 size-[3.5rem] lg:size-[4.125rem]';
+
+const SPECIALITY_ARROW_FILL =
+  'pointer-events-none absolute inset-0 rounded-full bg-[linear-gradient(270deg,var(--color-brand-cta-from)_0.475%,var(--color-brand-cta-to)_102.45%)] opacity-0 transition-opacity duration-200 ease-out group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none';
+
 export interface SpecialityJobItem {
   id?: string;
   documentId?: string;
@@ -247,7 +254,7 @@ export const JobsBySpecialitySection: React.FC<JobsBySpecialitySectionProps> = (
   return (
     <section
       aria-label="Jobs by Speciality"
-      className="relative w-full overflow-hidden py-5 xl:mb-10 xl:py-10"
+      className="relative w-full overflow-hidden py-5 xl:py-[40px]"
       style={{
         backgroundImage: 'linear-gradient(142.22deg, rgb(248, 250, 252) 0%, rgb(241, 245, 249) 100%)',
       }}
@@ -258,12 +265,12 @@ export const JobsBySpecialitySection: React.FC<JobsBySpecialitySectionProps> = (
         {(displayTitle || displayDescription) && (
           <div className="flex w-full flex-col gap-[0.75rem] items-start justify-center">
             {displayTitle && (
-              <h2 className="font-serif text-[2rem] leading-[2.5rem] font-normal text-brand-navy xl:text-[4.5rem] xl:leading-[1.2] [&_p]:m-0 [&_p]:font-[inherit] [&_p]:leading-[inherit] [&_p]:text-inherit">
+              <h2 className="font-serif text-section font-normal text-black max-xl:text-[2rem] max-xl:leading-[2.5rem] [&_p]:m-0 [&_p]:font-[inherit] [&_p]:leading-[inherit] [&_p]:text-inherit">
                 <span dangerouslySetInnerHTML={{ __html: cleanHeadingHtml(displayTitle) }} />
               </h2>
             )}
             {displayDescription && (
-              <p className="max-w-[93.75rem] font-sans text-base font-normal leading-[1.375rem] text-[#0A0A0A] xl:text-[1.875rem] xl:leading-[1.3334]">
+              <p className="max-w-[93.75rem] font-sans text-section-lead font-normal text-[#0A0A0A] max-xl:text-base max-xl:leading-[1.375rem] min-[120rem]:leading-[2.5rem]">
                 {stripHtml(displayDescription)}
               </p>
             )}
@@ -383,9 +390,10 @@ export const JobsBySpecialitySection: React.FC<JobsBySpecialitySectionProps> = (
                 type="button"
                 onClick={() => step(-1)}
                 aria-label="Previous speciality slide"
-                className="hidden lg:flex absolute z-20 top-1/2 -translate-y-1/2 left-4 sm:left-6 lg:left-[47.5rem] size-[3.5rem] lg:size-[4.125rem] items-center justify-center rounded-full border-[1.375px] border-solid border-white bg-black/20 text-white drop-shadow-[0px_1.375px_1.375px_rgba(16,24,40,0.05)] backdrop-blur-xs hover:bg-white hover:text-black transition-all cursor-pointer"
+                className={`${SPECIALITY_ARROW} left-4 sm:left-6 lg:left-[47.5rem]`}
               >
-                <svg className="size-6 rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
+                <span aria-hidden="true" className={SPECIALITY_ARROW_FILL} />
+                <svg className="relative z-10 size-6 rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
                 </svg>
               </button>
@@ -397,9 +405,10 @@ export const JobsBySpecialitySection: React.FC<JobsBySpecialitySectionProps> = (
                 type="button"
                 onClick={() => step(1)}
                 aria-label="Next speciality slide"
-                className="hidden lg:flex absolute z-20 top-1/2 -translate-y-1/2 right-4 sm:right-6 lg:right-[2.5rem] size-[3.5rem] lg:size-[4.125rem] items-center justify-center rounded-full border-[1.375px] border-solid border-white bg-black/20 text-white drop-shadow-[0px_1.375px_1.375px_rgba(16,24,40,0.05)] backdrop-blur-xs hover:bg-white hover:text-black transition-all cursor-pointer"
+                className={`${SPECIALITY_ARROW} right-4 sm:right-6 lg:right-[2.5rem]`}
               >
-                <svg className="size-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
+                <span aria-hidden="true" className={SPECIALITY_ARROW_FILL} />
+                <svg className="relative z-10 size-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
                 </svg>
               </button>

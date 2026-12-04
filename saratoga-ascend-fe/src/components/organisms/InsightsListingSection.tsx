@@ -113,7 +113,7 @@ export const InsightsListingSection: React.FC<InsightsListingSectionProps> = ({
   }, [pastPerformance]);
 
   return (
-    <section className="w-full bg-white py-5 xl:py-20">
+    <section className="w-full bg-white py-5 xl:py-[40px]">
       <div className="container mx-auto px-4 md:px-8 max-w-[105rem]">
         {/* Main Section Header */}
         {(mainHeading || mainSubheading) && (
@@ -124,7 +124,7 @@ export const InsightsListingSection: React.FC<InsightsListingSectionProps> = ({
               </h1>
             )}
             {mainSubheading && (
-              <p className="font-sans text-section-lead font-normal text-[#0A0A0A] max-xl:text-base max-xl:leading-[1.375rem]">
+              <p className="font-sans text-section-lead font-normal text-[#0A0A0A] max-xl:text-base max-xl:leading-[1.375rem] min-[120rem]:leading-[2.5rem]">
                 {mainSubheading}
               </p>
             )}
@@ -139,12 +139,12 @@ export const InsightsListingSection: React.FC<InsightsListingSectionProps> = ({
               <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 w-full">
                 <div className="flex flex-col items-start gap-3 max-w-3xl">
                   {blogTitle && (
-                                                                             <h2 className="text-[clamp(28px,2.5vw,44px)] font-serif font-normal text-[#0A0A0A]">
+                                                                             <h2 className="font-serif text-section font-normal text-[#0A0A0A] max-xl:text-[2rem] max-xl:leading-[2.5rem]">
                       {blogTitle}
                     </h2>
                   )}
                   {blogDescription && (
-                                                                             <p className="text-[clamp(16px,1.2vw,20px)] text-[#555555] font-sans font-normal">
+                                                                             <p className="font-sans text-section-lead font-normal text-[#555555] max-xl:text-base max-xl:leading-[1.375rem] min-[120rem]:leading-[2.5rem]">
                       {blogDescription}
                     </p>
                   )}
@@ -200,12 +200,12 @@ export const InsightsListingSection: React.FC<InsightsListingSectionProps> = ({
               <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 w-full">
                 <div className="flex flex-col items-start gap-3 max-w-3xl">
                   {newsTitle && (
-                    <h2 className="text-[clamp(28px,2.5vw,44px)] font-serif font-normal text-[#0A0A0A]">
+                    <h2 className="font-serif text-section font-normal text-[#0A0A0A] max-xl:text-[2rem] max-xl:leading-[2.5rem]">
                       {newsTitle}
                     </h2>
                   )}
                   {newsDescription && (
-                    <p className="text-[clamp(16px,1.2vw,20px)] text-[#555555] font-sans font-normal">
+                    <p className="font-sans text-section-lead font-normal text-[#555555] max-xl:text-base max-xl:leading-[1.375rem] min-[120rem]:leading-[2.5rem]">
                       {newsDescription}
                     </p>
                   )}
@@ -261,12 +261,12 @@ export const InsightsListingSection: React.FC<InsightsListingSectionProps> = ({
               <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 w-full">
                 <div className="flex flex-col items-start gap-3 max-w-3xl">
                   {pastPerformanceTitle && (
-                    <h2 className="text-[clamp(28px,2.5vw,44px)] font-serif font-normal text-[#0A0A0A]">
+                    <h2 className="font-serif text-section font-normal text-[#0A0A0A] max-xl:text-[2rem] max-xl:leading-[2.5rem]">
                       {pastPerformanceTitle}
                     </h2>
                   )}
                   {pastPerformanceDescription && (
-                    <p className="text-[clamp(16px,1.2vw,20px)] text-[#555555] font-sans font-normal">
+                    <p className="font-sans text-section-lead font-normal text-[#555555] max-xl:text-base max-xl:leading-[1.375rem] min-[120rem]:leading-[2.5rem]">
                       {pastPerformanceDescription}
                     </p>
                   )}

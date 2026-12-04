@@ -267,7 +267,7 @@ export function OurCapabilitiesSection({
     <section
       aria-label={title || highlightTitle || 'Our Capabilities'}
       /* Responsive fluid container */
-      className="relative w-full max-w-home mx-auto min-h-[42rem] lg:min-h-[45.125rem] bg-[#F9F9F9] py-5 xl:pt-[5.125rem] xl:pb-20 overflow-hidden flex flex-col justify-start"
+      className="relative w-full max-w-home mx-auto min-h-[42rem] lg:min-h-[45.125rem] bg-[#F9F9F9] py-5 xl:py-[40px] overflow-hidden flex flex-col justify-start"
     >
       {/* Background Graphic Blueprint / Grid Overlay (Figma Group 2085665682) */}
       <div
@@ -284,15 +284,15 @@ export function OurCapabilitiesSection({
       <div className="relative z-10 w-full flex flex-col lg:flex-row items-start justify-between gap-10 lg:gap-6">
         
         {/* Left Column: Title & Description */}
-        <div className="w-full lg:w-[45%] xl:w-[50rem] shrink-0 px-6 sm:px-10 lg:pl-page lg:pr-6 flex flex-col justify-start xl:pt-[3.3125rem]">
+        <div className="flex w-full shrink-0 flex-col justify-start pl-[var(--spacing-gutter)] pr-6 sm:pr-10 lg:w-[45%] xl:w-[50rem] xl:pt-[3.3125rem]">
           {/* Main Title: DM Serif Text */}
-          <h2 className="font-serif text-section text-brand-navy font-normal mb-5 max-xl:text-[2rem] max-xl:leading-[2.5rem] [&_p]:m-0 [&_p]:font-[inherit] [&_p]:leading-[inherit] [&_p]:text-inherit">
+          <h2 className="font-serif text-section text-black font-normal mb-5 max-xl:text-[2rem] max-xl:leading-[2.5rem] [&_p]:m-0 [&_p]:font-[inherit] [&_p]:leading-[inherit] [&_p]:text-inherit">
             <span dangerouslySetInnerHTML={{ __html: cleanHeadingHtml(title ?? '') }} />
           </h2>
 
           {/* Subtitle Description */}
           {description && (
-            <p className="max-w-[44.4375rem] font-sans text-[1.625rem] font-normal leading-9 text-[#475569] max-xl:text-base max-xl:leading-[1.375rem]">
+            <p className="max-w-[44.4375rem] font-sans text-section-lead font-normal text-[#475569] max-xl:text-base max-xl:leading-[1.375rem]">
               {stripHtml(description)}
             </p>
           )}
@@ -302,7 +302,7 @@ export function OurCapabilitiesSection({
         <div className="w-full lg:w-[55%] xl:flex-1 min-w-0 flex flex-col">
           <div
             ref={scrollContainerRef}
-            className="flex flex-row gap-5 overflow-x-auto scroll-smooth px-6 scroll-px-6 pt-2 pb-8 scrollbar-none sm:px-10 sm:scroll-px-10 lg:pl-0 lg:pr-page lg:scroll-px-0"
+            className="scrollbar-none flex flex-row gap-5 overflow-x-auto scroll-smooth pl-[var(--spacing-gutter)] pr-[var(--spacing-gutter)] pt-2 pb-8 scroll-pl-[var(--spacing-gutter)] lg:pl-0 lg:scroll-pl-0"
             style={{ scrollSnapType: 'x mandatory' }}
           >
             {cards.map((card, index) => {
@@ -377,7 +377,7 @@ export function OurCapabilitiesSection({
           </div>
 
           {/* Bottom Carousel Controls: Progress Track & Navigation Buttons */}
-          <div className="mt-6 px-6 sm:px-10 lg:pl-0 lg:pr-page flex flex-col sm:flex-row items-center justify-between gap-4 sm:gap-6">
+          <div className="mt-6 flex flex-col items-center justify-between gap-4 pl-[var(--spacing-gutter)] pr-[var(--spacing-gutter)] sm:flex-row sm:gap-6 lg:pl-0">
             
             {/* Scroll Progress Bar (hidden on mobile < md, replaced by dots below) */}
             <div className="hidden md:block flex-1 max-w-[41.1875rem] h-[0.375rem] bg-[#D9D9D9] rounded-full overflow-hidden relative">
@@ -397,12 +397,14 @@ export function OurCapabilitiesSection({
                 onClick={() => handleScroll('left')}
                 disabled={!canScrollLeft}
                 aria-label="Previous capability"
-                className={`flex items-center justify-center size-[3.375rem] rounded-full border-[1.375px] border-[#000000] shadow-sm transition-all duration-200 sm:max-lg:size-[60px] lg:size-[3.875rem] ${
-                  canScrollLeft
-                    ? 'bg-white hover:bg-[#F3F4F6] active:scale-95 text-[#000000] cursor-pointer'
-                    : 'bg-white/60 opacity-40 cursor-not-allowed text-[#000000]'
+                className={`group relative flex items-center justify-center size-[3.375rem] overflow-hidden rounded-full border-[1.375px] border-black bg-white text-black shadow-[0_1.375px_1.375px_rgba(16,24,40,0.05)] transition-[border-color,color] duration-200 ease-out hover:border-transparent hover:text-white focus-visible:border-transparent focus-visible:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-navy motion-reduce:transition-none sm:max-lg:size-[60px] lg:size-[3.875rem] ${
+                  canScrollLeft ? 'cursor-pointer' : 'cursor-not-allowed opacity-40'
                 }`}
               >
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 rounded-full bg-[linear-gradient(270deg,var(--color-brand-cta-from)_0.475%,var(--color-brand-cta-to)_102.45%)] opacity-0 transition-opacity duration-200 ease-out group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none"
+                />
                 <svg
                   width="28"
                   height="28"
@@ -412,6 +414,7 @@ export function OurCapabilitiesSection({
                   strokeWidth="2.75"
                   strokeLinecap="round"
                   strokeLinejoin="round"
+                  className="relative z-10"
                 >
                   <path d="M20 24L12 16.5L20 9" />
                 </svg>
@@ -422,12 +425,14 @@ export function OurCapabilitiesSection({
                 onClick={() => handleScroll('right')}
                 disabled={!canScrollRight}
                 aria-label="Next capability"
-                className={`flex items-center justify-center size-[3.375rem] rounded-full border-[1.375px] border-[#000000] shadow-sm transition-all duration-200 sm:max-lg:size-[60px] lg:size-[3.875rem] ${
-                  canScrollRight
-                    ? 'bg-white hover:bg-[#F3F4F6] active:scale-95 text-[#000000] cursor-pointer'
-                    : 'bg-white/60 opacity-40 cursor-not-allowed text-[#000000]'
+                className={`group relative flex items-center justify-center size-[3.375rem] overflow-hidden rounded-full border-[1.375px] border-black bg-white text-black shadow-[0_1.375px_1.375px_rgba(16,24,40,0.05)] transition-[border-color,color] duration-200 ease-out hover:border-transparent hover:text-white focus-visible:border-transparent focus-visible:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-navy motion-reduce:transition-none sm:max-lg:size-[60px] lg:size-[3.875rem] ${
+                  canScrollRight ? 'cursor-pointer' : 'cursor-not-allowed opacity-40'
                 }`}
               >
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 rounded-full bg-[linear-gradient(270deg,var(--color-brand-cta-from)_0.475%,var(--color-brand-cta-to)_102.45%)] opacity-0 transition-opacity duration-200 ease-out group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none"
+                />
                 <svg
                   width="28"
                   height="28"
@@ -437,6 +442,7 @@ export function OurCapabilitiesSection({
                   strokeWidth="2.75"
                   strokeLinecap="round"
                   strokeLinejoin="round"
+                  className="relative z-10"
                 >
                   <path d="M13 24L21 16.5L13 9" />
                 </svg>

@@ -119,7 +119,7 @@ export function DefenseSection({
   return (
     <section
       aria-label={cleanTitle ? cleanTitle.replace(/<[^>]*>/g, '') : 'Defense Section'}
-      className="relative w-full max-w-[120rem] mx-auto py-5 xl:py-20 px-4 sm:px-6 md:px-8 xl:px-12 2xl:px-[7.5rem] overflow-hidden"
+      className="relative w-full max-w-[120rem] mx-auto py-5 xl:py-[40px] px-4 sm:px-6 md:px-8 xl:px-12 2xl:px-[7.5rem] overflow-hidden"
     >
       {/* Inner Card Container: Responsive flex/grid container across 100% and 125% scales */}
       <div className="box-border relative flex w-full max-w-[105rem] mx-auto min-h-[31.25rem] flex-col justify-start overflow-hidden rounded-[1.5rem] bg-[#EEEEEE] p-6 sm:rounded-[1.875rem] sm:p-8 xl:min-h-[45rem] xl:px-10 xl:py-24 2xl:min-h-[53.125rem] 2xl:px-14">
@@ -201,7 +201,7 @@ export function DefenseSection({
             {/* Title: DM Serif Text */}
             {cleanTitle && (
               <h2
-                className="font-serif text-section font-normal text-[#212121] tracking-[-0.01em] [&_span[style*='color']]:font-semibold max-xl:text-[2rem] max-xl:leading-[2.5rem] xl:text-[3.333rem]! xl:leading-[1.37]!"
+                className="font-serif text-section font-normal text-[#212121] tracking-[-0.01em] [&_span[style*='color']]:font-semibold max-xl:text-[2rem] max-xl:leading-[2.5rem]"
                 style={{ fontFamily: "'DM Serif Text', serif" }}
                 dangerouslySetInnerHTML={{ __html: cleanTitle }}
               />
@@ -210,7 +210,7 @@ export function DefenseSection({
             {/* Description: Google Sans Flex */}
             {description && (
               <p
-                className="mt-4 font-sans text-[1.5rem] font-normal leading-[2.5rem] text-[#000000] max-w-full max-xl:text-base max-xl:leading-[1.375rem] xl:mt-10 xl:max-w-[40rem] 2xl:max-w-[44.5rem]"
+                className="mt-4 font-sans text-section-lead font-normal min-[120rem]:leading-[2.5rem] text-[#000000] max-w-full max-xl:text-base max-xl:leading-[1.375rem] xl:mt-10 xl:max-w-[40rem] 2xl:max-w-[44.5rem]"
                 style={{ fontFamily: "'Google Sans Flex', sans-serif" }}
               >
                 {stripHtml(description)}

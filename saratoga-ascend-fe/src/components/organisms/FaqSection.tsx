@@ -33,7 +33,7 @@ export const FaqSection: React.FC<FaqSectionProps> = ({
   return (
     <section
       aria-labelledby="faq-heading"
-      className="w-full bg-brand-surface py-5 xl:py-20"
+      className="w-full bg-brand-surface py-5 xl:py-[40px]"
     >
       <Container size="home" className="max-sm:px-6!">
         <div className="flex flex-col items-stretch gap-10 xl:flex-row xl:items-stretch xl:gap-10">
@@ -44,8 +44,8 @@ export const FaqSection: React.FC<FaqSectionProps> = ({
                 id="faq-heading"
                 level={2}
                 size="section"
-                tone="navy"
-                className="text-left max-xl:text-[2rem] max-xl:leading-[2.5rem] [&_p]:m-0 [&_p]:font-[inherit] [&_p]:leading-[inherit] [&_p]:text-inherit"
+                tone="inherit"
+                className="text-left text-black max-xl:text-[2rem] max-xl:leading-[2.5rem] [&_p]:m-0 [&_p]:font-[inherit] [&_p]:leading-[inherit] [&_p]:text-inherit"
               >
                 <span dangerouslySetInnerHTML={{ __html: cleanHeadingHtml(title ?? 'Any Questions?') }} />
               </Heading>

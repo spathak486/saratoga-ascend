@@ -105,7 +105,7 @@ export const ContractVehiclesSection: React.FC<ContractVehiclesSectionProps> = (
       aria-labelledby="contract-vehicles-heading"
       tone="surface"
       spacing="none"
-      className="py-5 xl:mb-[1.9375rem] xl:py-10"
+      className="py-5 xl:py-[40px]"
     >
       <div className="flex flex-col gap-10 max-xl:gap-5">
         {(title || description) && (

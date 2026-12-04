@@ -108,7 +108,7 @@ export function WorkforceSupportSection({
   return (
     <section
       aria-label={title || 'Workforce support where it matters most.'}
-      className="relative mx-auto w-full max-w-[120rem] overflow-hidden bg-[#FAFAFA] px-page py-5 xl:py-20 max-sm:px-6!"
+      className="relative mx-auto w-full max-w-[120rem] overflow-hidden bg-[#FAFAFA] px-page py-5 xl:py-[40px] max-sm:px-6!"
     >
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
         <GlobalImage
@@ -125,7 +125,7 @@ export function WorkforceSupportSection({
         {/* Title: 72px DM Serif Text, fluid clamp for 100% and 125% OS zoom */}
         <div className="mb-10 xl:mb-[3.75rem] max-w-[83.5rem]">
           <h2
-            className="font-serif text-section font-normal tracking-tight text-brand-navy max-xl:text-[2rem] max-xl:leading-[2.5rem] [&_p]:m-0 [&_p]:font-[inherit] [&_p]:leading-[inherit] [&_p]:text-inherit"
+            className="font-serif text-section font-normal tracking-tight text-black max-xl:text-[2rem] max-xl:leading-[2.5rem] [&_p]:m-0 [&_p]:font-[inherit] [&_p]:leading-[inherit] [&_p]:text-inherit"
             style={{ fontFamily: "'DM Serif Text', serif" }}
           >
             <span dangerouslySetInnerHTML={{ __html: cleanHeadingHtml(title ?? '') }} />
@@ -161,7 +161,7 @@ export function WorkforceSupportSection({
                           level={3}
                           size="subtitle"
                           tone="inherit"
-                          className="flex-1 font-normal text-[1.25rem]! leading-[1.625rem]! text-[#000000] xl:text-[2.375rem]! xl:leading-[normal]!"
+                          className="flex-1 font-normal text-[#000000] text-[1.25rem]! leading-[1.625rem]! xl:text-[2.375rem]! xl:leading-[normal]!"
                         >
                           <span dangerouslySetInnerHTML={{ __html: cleanHeadingHtml(card.title) }} />
                         </Heading>
@@ -213,7 +213,7 @@ export function WorkforceSupportSection({
                           level={3}
                           size="subtitle"
                           tone="inherit"
-                          className="flex-1 font-normal text-[1.25rem]! leading-[1.625rem]! text-[#000000] xl:text-[2.375rem]! xl:leading-[normal]!"
+                          className="flex-1 font-normal text-[#000000] text-[1.25rem]! leading-[1.625rem]! xl:text-[2.375rem]! xl:leading-[normal]!"
                         >
                           <span dangerouslySetInnerHTML={{ __html: cleanHeadingHtml(card.title) }} />
                         </Heading>

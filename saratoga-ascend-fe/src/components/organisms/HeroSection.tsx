@@ -405,7 +405,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               <Text
                 size="lead"
                 tone="navy"
-                className="max-w-[min(100%,48.6875rem)] font-medium tracking-normal max-xl:text-base! max-xl:font-normal! max-xl:leading-[1.375rem]!"
+                className="max-w-[min(100%,48.6875rem)] font-medium tracking-normal max-xl:text-[1.25rem]! max-xl:font-normal! max-xl:leading-[1.625rem]!"
               >
                 {lede}
               </Text>
@@ -418,7 +418,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
   if (layout === 'who-we-serve') {
     /*
-      Figma JzRl5kAw1Yx0qUj9MTvjkm 2:1014–2:1020. Desktop photo band is 1920×699.
+      Desktop copy uses the solutions hero band (`min-h-hero-min`, vertically
+      centered) so the space above the heading matches /solutions.
       Copy stays in flow so a longer CMS title can grow the band. Below xl the
       photo sits above the copy: the floating nav would otherwise cover the
       title, and the left wash does not cover a full-width line.
@@ -458,7 +459,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           <div className="pt-[calc(6rem+env(safe-area-inset-top,0px))] xl:hidden" aria-hidden="true" />
         )}
 
-        <div className="relative mx-auto w-full max-w-home bg-[#eaf4fb] xl:flex xl:min-h-[clamp(28rem,36.40625vw,43.6875rem)] xl:items-start">
+        <div className="relative mx-auto w-full max-w-home bg-[#eaf4fb] xl:flex xl:min-h-hero-min xl:items-center">
           <div className="relative h-[clamp(14rem,52vw,22rem)] overflow-hidden xl:absolute xl:inset-0 xl:h-auto">
             {resolvedVideoSrc ? (
               <video
@@ -488,7 +489,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             />
           </div>
 
-          <Container className="relative z-10 flex min-w-0 flex-col items-start py-5 xl:py-20">
+          <Container className="relative z-10 flex min-w-0 flex-col items-start py-5 xl:py-[clamp(1.5rem,2.5vw,2.5rem)]">
             {serveTitle ? (
               <Heading
                 id="who-we-serve-hero-heading"
@@ -504,7 +505,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               <Text
                 size="lead"
                 tone="navy"
-                className="mt-5 max-w-[min(100%,48.6875rem)] min-w-0 font-medium tracking-normal break-words max-xl:text-base max-xl:font-normal max-xl:leading-[1.375rem] xl:mt-10"
+                className="mt-5 max-w-[min(100%,48.6875rem)] min-w-0 font-medium tracking-normal break-words max-xl:text-[1.25rem]! max-xl:font-normal! max-xl:leading-[1.625rem]! xl:mt-10"
               >
                 {lede}
               </Text>
@@ -609,7 +610,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             />
           )}
 
-          <div className="relative z-10 px-page py-5 max-sm:px-6! xl:w-full xl:py-[clamp(3rem,5.46875vw,6.5625rem)]">
+          <div className="relative z-10 px-page py-5 max-sm:px-6! xl:w-full xl:py-[40px]">
             <div className="flex w-full max-w-[58.1875rem] flex-col">
               <Heading
                 id="workforce-cta-heading"
@@ -622,9 +623,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               </Heading>
 
               <Text
-                size="lead"
+                size="sectionLead"
                 tone="inherit"
-                className="mt-5 max-w-[58.1875rem] font-normal leading-[2.5rem] text-black max-xl:text-base max-xl:leading-[1.375rem] xl:mt-[1.875rem]"
+                className="mt-5 max-w-[58.1875rem] font-normal text-black max-xl:text-[1.25rem]! max-xl:leading-[1.625rem]! min-[120rem]:leading-[2.5rem] xl:mt-[1.875rem]"
               >
                 {rawDesc}
               </Text>
@@ -694,9 +695,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         <section
           aria-labelledby={title ? 'service-hero-heading' : undefined}
           aria-label={title ? undefined : 'Healthcare workforce solutions'}
-          className={`relative flex w-full flex-col overflow-hidden bg-[#eaf4fb] px-page py-5 max-xl:min-h-[28rem] max-sm:px-6! xl:min-h-[clamp(36rem,44.427vw,53.3125rem)] ${
-            layout === 'federal' ? 'xl:pt-20 xl:pb-[11.75rem]' : 'xl:pt-[7.875rem] xl:pb-20'
-          }`}
+          className="relative flex w-full flex-col overflow-hidden bg-[#eaf4fb] px-page py-5 max-xl:min-h-[28rem] max-sm:px-6! xl:min-h-[clamp(36rem,44.427vw,53.3125rem)] xl:py-[40px]"
         >
           <div
             className="pointer-events-none absolute inset-0 bg-cover bg-right"
@@ -720,7 +719,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               </Heading>
             ) : null}
             {lede || subTitle ? (
-              <p className="max-w-[min(100%,48.6875rem)] min-w-0 font-sans text-body-lg font-medium text-brand-navy max-xl:text-base! max-xl:font-normal! max-xl:leading-[1.375rem]!">
+              <p className="max-w-[min(100%,48.6875rem)] min-w-0 font-sans text-body-lg font-medium text-brand-navy max-xl:text-[1.25rem]! max-xl:font-normal! max-xl:leading-[1.625rem]!">
                 {lede || stripHtml(subTitle)}
               </p>
             ) : null}
@@ -778,9 +777,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         ) : null}
       <section className="w-full">
         <div
-          className={`mx-auto w-full max-w-home px-page pb-5 xl:pb-[3.1875rem] ${
-            crumbLabel ? 'pt-0' : 'py-5 xl:pt-0'
-          }`}
+          className="mx-auto w-full max-w-home px-page py-5 xl:py-[40px]"
         >
           {/* Figma 1899:2241 Group 262: 1680×868, radius 26px; text frame bottom inset ~30.5px.
               xl min-height is Figma 868px (54.25rem) — do not cap with dvh (that made local shorter). */}
@@ -862,7 +859,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-navy';
 
     return (
-      <section className="relative flex w-full justify-center overflow-hidden bg-white px-page py-section">
+      <section className="relative flex w-full justify-center overflow-hidden bg-white px-page py-5 xl:py-[40px]">
         {/* Figma 563:1383 Frame 2147225834: 1680×654, radius 40, inset ~54. Stack meta under title through tablet. */}
         <div className="relative flex min-h-[20rem] w-full max-w-[105rem] flex-col justify-end overflow-hidden rounded-[1.5rem] p-5 shadow-sm sm:min-h-[26rem] sm:rounded-[2rem] sm:p-8 md:min-h-[34rem] md:p-10 xl:min-h-[40.875rem] xl:rounded-[2.5rem] xl:p-[3.375rem]">
           {/* Background image & Fallback */}
@@ -904,9 +901,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             <div className="max-w-[55.5rem] flex-1">
               <Heading
                 level={1}
-                size="section"
+                size="hero"
                 tone="inherit"
-                className="tracking-tight text-[#000000]"
+                className="tracking-tight text-[#000000] max-xl:leading-[2.5rem]"
               >
                 {title || 'How we support state and local agencies'}
               </Heading>
@@ -1260,7 +1257,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               <Text
                 size="lead"
                 tone="navy"
-                className={`min-w-0 font-medium tracking-normal ${isHomeHero ? 'max-xl:text-[1.5rem]! max-xl:leading-[1.6]!' : 'max-xl:text-base! max-xl:font-normal! max-xl:leading-[1.375rem]!'}`}
+                className="min-w-0 font-medium tracking-normal max-xl:text-[1.25rem]! max-xl:font-normal! max-xl:leading-[1.625rem]!"
                 style={isAboutHero ? aboutLedeStyle : ledeStyle}
               >
                 {lede}

@@ -110,7 +110,7 @@ export const PastPerformanceSection: React.FC<PastPerformanceSectionProps> = ({
       aria-labelledby="past-performance-heading"
       tone="surface"
       spacing="none"
-      className="py-5 xl:mb-[2.125rem] xl:py-10"
+      className="py-5 xl:py-[40px]"
       containerClassName="max-sm:px-5!"
     >
       <div className="flex flex-col gap-10 max-xl:gap-[1.875rem]">
@@ -121,8 +121,8 @@ export const PastPerformanceSection: React.FC<PastPerformanceSectionProps> = ({
                 id="past-performance-heading"
                 level={2}
                 size="section"
-                tone="navy"
-                className="max-xl:text-[2rem] max-xl:leading-[2.5rem] [&_p]:m-0 [&_p]:font-[inherit] [&_p]:leading-[inherit] [&_p]:text-inherit"
+                tone="inherit"
+                className="text-black max-xl:text-[2rem] max-xl:leading-[2.5rem] [&_p]:m-0 [&_p]:font-[inherit] [&_p]:leading-[inherit] [&_p]:text-inherit"
               >
                 <span dangerouslySetInnerHTML={{ __html: cleanHeadingHtml(heading) }} />
               </Heading>

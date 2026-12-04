@@ -100,7 +100,7 @@ export function IntegratedCapabilitiesSection({
       tone="surface"
       spacing="none"
       aria-labelledby={cleanTitle ? 'integrated-capabilities-heading' : undefined}
-      className="py-5 xl:py-20"
+      className="py-5 xl:py-[40px]"
     >
       {/*
         Figma 2712:10986 is 1920×1153. Copy column is 933px, then a 24px gap,
@@ -123,9 +123,9 @@ export function IntegratedCapabilitiesSection({
 
           {description ? (
             <Text
-              size="lead"
+              size="sectionLead"
               tone="inherit"
-              className="mt-3 max-w-[min(100%,54.5rem)] font-normal text-black leading-[2.5rem]! max-xl:text-base! max-xl:leading-[1.375rem]!"
+              className="mt-3 max-w-[min(100%,54.5rem)] font-normal text-black min-[120rem]:leading-[2.5rem] max-xl:text-base! max-xl:leading-[1.375rem]!"
             >
               {stripHtml(description)}
             </Text>
@@ -141,7 +141,7 @@ export function IntegratedCapabilitiesSection({
             <Text
               size="lead"
               tone="inherit"
-              className="mt-[clamp(0.75rem,0.598rem+0.647vw,1.375rem)] max-w-[min(100%,58.3125rem)] font-normal text-black leading-[2.5rem]! max-xl:text-base! max-xl:leading-[1.375rem]!"
+              className="mt-[clamp(0.75rem,0.598rem+0.647vw,1.375rem)] max-w-[min(100%,58.3125rem)] font-normal text-black min-[120rem]:leading-[2.5rem] max-xl:text-base! max-xl:leading-[1.375rem]!"
             >
               {stripHtml(subdescription)}
             </Text>

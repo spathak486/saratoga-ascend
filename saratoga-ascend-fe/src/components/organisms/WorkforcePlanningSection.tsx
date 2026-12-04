@@ -323,11 +323,11 @@ export function WorkforcePlanningSection({
 
   if (variant === 'accordion') {
     return (
-      <section className="relative mx-auto flex w-full max-w-[120rem] flex-col justify-between overflow-hidden bg-white px-6 py-5 xl:py-20 sm:px-8 lg:min-h-[43.125rem] lg:px-[7.5rem]">
+      <section className="relative mx-auto flex w-full max-w-[120rem] flex-col justify-between overflow-hidden bg-white px-6 py-5 xl:min-h-0 xl:py-[40px] sm:px-8 lg:min-h-[43.125rem] lg:px-[7.5rem]">
         <div className="w-full">
           {/* Figma: DM Serif Text Regular 72 / 1.2 */}
           <div className="mb-14 max-w-[54.875rem] sm:mb-16 lg:mb-20">
-            <h2 className="font-serif text-section font-normal tracking-normal text-brand-navy max-xl:text-[2rem] max-xl:leading-[2.5rem] [&_p]:m-0 [&_p]:font-[inherit] [&_p]:leading-[inherit] [&_p]:text-inherit">
+            <h2 className="font-serif text-section font-normal tracking-normal text-black max-xl:text-[2rem] max-xl:leading-[2.5rem] [&_p]:m-0 [&_p]:font-[inherit] [&_p]:leading-[inherit] [&_p]:text-inherit">
               <span dangerouslySetInnerHTML={{ __html: cleanHeadingHtml(title ?? 'From Workforce Planning to Ongoing Support') }} />
             </h2>
           </div>
@@ -399,7 +399,7 @@ export function WorkforcePlanningSection({
                           <span dangerouslySetInnerHTML={{ __html: cleanHeadingHtml(card.title) }} />
                         </Heading>
                         {/* Figma 2308:5400 — Google Sans Flex 24px / 35px. */}
-                        <Text size="body" tone="inherit" className="line-clamp-4 min-w-0 break-words font-medium text-black text-[1.5rem]! leading-[2.1875rem]!">
+                        <Text size="body" tone="inherit" className="line-clamp-4 min-w-0 break-words font-medium text-black text-[1.5rem]! min-[120rem]:leading-[2.5rem]">
                           {stripHtml(card.description)}
                         </Text>
                       </div>
@@ -424,11 +424,11 @@ export function WorkforcePlanningSection({
   return (
     <section
       aria-label={stripHtml(title) || 'From Workforce Planning to Ongoing Support'}
-      className="relative mx-auto w-full max-w-home overflow-x-clip bg-white px-page py-5 xl:py-20 max-sm:px-6!"
+      className="relative mx-auto w-full max-w-home overflow-x-clip bg-white px-page py-5 xl:py-[40px] max-sm:px-6!"
     >
       {/* Title — Figma 72px DM Serif; 80px gap to orbital content */}
       <div className="mb-8 w-full text-center sm:mb-10 xl:mb-20">
-        <Heading level={2} size="section" tone="navy" className="mx-auto max-w-[90.125rem] font-normal max-xl:text-[2rem] max-xl:leading-[2.5rem] [&_p]:m-0 [&_p]:font-[inherit] [&_p]:leading-[inherit] [&_p]:text-inherit">
+        <Heading level={2} size="section" tone="inherit" className="mx-auto max-w-[90.125rem] font-normal text-black max-xl:text-[2rem] max-xl:leading-[2.5rem] [&_p]:m-0 [&_p]:font-[inherit] [&_p]:leading-[inherit] [&_p]:text-inherit">
           <span dangerouslySetInnerHTML={{ __html: cleanHeadingHtml(title ?? 'From Workforce Planning to Ongoing Support') }} />
         </Heading>
       </div>

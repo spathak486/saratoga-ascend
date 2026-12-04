@@ -118,7 +118,7 @@ export const RelatedPostsSection: React.FC<RelatedPostsSectionProps> = ({
   return (
     <section
       aria-label={defaultTitle}
-      className={`relative w-full overflow-hidden bg-white py-5 xl:py-20 ${className}`.trim()}
+      className={`relative w-full overflow-hidden bg-white py-5 xl:py-[40px] ${className}`.trim()}
     >
       {/* Top Divider (Rectangle 40098: 1680px, 2px, #D9D9D9) */}
       <Container className="mb-10 sm:mb-14 xl:mb-16">
@@ -128,7 +128,7 @@ export const RelatedPostsSection: React.FC<RelatedPostsSectionProps> = ({
       <Container>
         {/* Header Row */}
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <h2 className="font-serif text-section font-normal text-brand-navy max-xl:text-[2rem]! max-xl:leading-[2.5rem]! [&_p]:m-0 [&_p]:font-[inherit] [&_p]:leading-[inherit] [&_p]:text-inherit">
+          <h2 className="font-serif text-section font-normal text-black max-xl:text-[2rem]! max-xl:leading-[2.5rem]! [&_p]:m-0 [&_p]:font-[inherit] [&_p]:leading-[inherit] [&_p]:text-inherit">
             <span dangerouslySetInnerHTML={{ __html: cleanHeadingHtml(defaultTitle) }} />
           </h2>
 

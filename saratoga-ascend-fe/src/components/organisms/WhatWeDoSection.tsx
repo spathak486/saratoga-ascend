@@ -111,7 +111,7 @@ export const WhatWeDoSection: React.FC<WhatWeDoSectionProps> = ({
       aria-labelledby="what-we-do-heading"
       tone="surface"
       spacing="none"
-      className="py-5 xl:mb-[0.9375rem] xl:py-10"
+      className="py-5 xl:py-[40px]"
       containerClassName="overflow-x-visible"
     >
       <div className="flex w-full flex-col gap-8 sm:gap-10">
@@ -121,8 +121,8 @@ export const WhatWeDoSection: React.FC<WhatWeDoSectionProps> = ({
               id="what-we-do-heading"
               level={2}
               size="section"
-              tone="navy"
-              className="max-xl:text-[2rem] max-xl:leading-[2.5rem] [&_p]:m-0 [&_p]:font-[inherit] [&_p]:leading-[inherit] [&_p]:text-inherit"
+              tone="inherit"
+              className="text-black max-xl:text-[2rem] max-xl:leading-[2.5rem] [&_p]:m-0 [&_p]:font-[inherit] [&_p]:leading-[inherit] [&_p]:text-inherit"
             >
               <span dangerouslySetInnerHTML={{ __html: cleanHeadingHtml(title) }} />
             </Heading>

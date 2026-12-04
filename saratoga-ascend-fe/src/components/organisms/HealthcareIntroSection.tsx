@@ -98,7 +98,8 @@ export const HealthcareIntroSection: React.FC<HealthcareIntroSectionProps> = ({
     <Section
       aria-labelledby="healthcare-intro-heading"
       tone="surface"
-      spacing="md"
+      spacing="none"
+      className="py-5 xl:py-[40px]"
     >
       <div className="grid gap-block lg:grid-cols-[0.9fr_1.6fr_0.85fr] lg:items-start lg:gap-[clamp(2rem,3.5vw,3.5rem)]">
         <MediaFrame

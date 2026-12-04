@@ -224,17 +224,17 @@ export const JobListingSection: React.FC<JobListingSectionProps> = ({
   const hasMore = visibleCount < jobs.length;
 
   return (
-    <section id="our-openings" className="w-full bg-[#FFFFFF] py-5 xl:py-20 px-6 md:px-10 xl:px-[5rem]">
+    <section id="our-openings" className="w-full bg-[#FFFFFF] py-5 xl:py-[40px] px-6 md:px-10 xl:px-[5rem]">
       <div className="max-w-[105rem] mx-auto flex flex-col gap-10">
         {/* Header & Meta Row (Group 2085665770) */}
         <div className="flex flex-col gap-6">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div>
-              <Heading level={2} size="section" tone="navy" className="max-xl:text-[2rem]! max-xl:leading-[2.5rem]! [&_p]:m-0 [&_p]:font-[inherit] [&_p]:leading-[inherit] [&_p]:text-inherit">
+              <Heading level={2} size="section" tone="inherit" className="text-black max-xl:text-[2rem]! max-xl:leading-[2.5rem]! [&_p]:m-0 [&_p]:font-[inherit] [&_p]:leading-[inherit] [&_p]:text-inherit">
                 <span dangerouslySetInnerHTML={{ __html: cleanHeadingHtml(heading) }} />
               </Heading>
               {subheading && (
-                <p className="mt-4 max-w-[56.25rem] font-sans text-body-lg font-medium leading-[1.6] text-[#1C1C1C] max-xl:text-base! max-xl:font-normal! max-xl:leading-[1.375rem]!">
+                <p className="mt-4 max-w-[56.25rem] font-sans text-section-lead font-normal text-[#1C1C1C] max-xl:text-base! max-xl:font-normal! max-xl:leading-[1.375rem]! min-[120rem]:leading-[2.5rem]">
                   {subheading}
                 </p>
               )}

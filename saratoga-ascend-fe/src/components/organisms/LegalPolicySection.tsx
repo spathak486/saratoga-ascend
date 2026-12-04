@@ -34,14 +34,14 @@ export const LegalPolicySection: React.FC<LegalPolicySectionProps> = ({
   return (
     <section className="bg-white text-ink" style={themeStyle}>
       {title ? (
-        <div className="bg-cta-gradient px-page py-5 xl:py-20 text-center">
-          <h1 className="mx-auto max-w-[68.75rem] text-balance font-serif text-[clamp(2rem,1.2rem+3.4vw,5.625rem)] text-white">
+        <div className="bg-cta-gradient px-page py-5 xl:py-[40px] text-center">
+          <h1 className="mx-auto max-w-[68.75rem] text-balance font-serif text-hero text-white">
             {title}
           </h1>
         </div>
       ) : null}
 
-      <Container className="mx-auto max-w-home py-5 xl:py-20">
+      <Container className="mx-auto max-w-home py-5 xl:py-[40px]">
         {html ? (
           withToc ? (
             <div className="grid items-start gap-10 lg:grid-cols-[minmax(16rem,32.75rem)_minmax(0,1fr)] lg:gap-16 xl:gap-[6.5rem]">
@@ -50,13 +50,13 @@ export const LegalPolicySection: React.FC<LegalPolicySectionProps> = ({
                 headings={headings}
               />
               <div
-                className="legal-body min-w-0 w-full"
+                className="legal-body min-w-0 w-full min-[120rem]:[&_p]:leading-[2.5rem]"
                 dangerouslySetInnerHTML={{ __html: html }}
               />
             </div>
           ) : (
             <div
-              className="legal-body w-full"
+              className="legal-body w-full min-[120rem]:[&_p]:leading-[2.5rem]"
               dangerouslySetInnerHTML={{ __html: html }}
             />
           )

@@ -97,7 +97,7 @@ export function DirectAccessSection({
   }
 
   return (
-    <section className="relative w-full bg-[#FAFAFA] py-5 xl:py-20 overflow-hidden">
+    <section className="relative w-full bg-[#FAFAFA] py-5 xl:py-[40px] overflow-hidden">
       <div className="mx-auto w-full max-w-[120rem] px-4 sm:px-6 md:px-8 xl:px-12 2xl:px-[7.5rem]">
         
         {/* Header Block: Group 2085665802 (Title + Description CKEditor) */}
@@ -112,7 +112,7 @@ export function DirectAccessSection({
 
           {cleanDesc ? (
             <div
-              className="mt-3 max-w-[84rem] font-sans text-[1.5rem] font-normal leading-[2.5rem] text-[#000000] max-xl:text-base! max-xl:leading-[1.375rem]! [&_p]:mb-4 [&_p]:text-[1.5rem] [&_p]:leading-[2.5rem] [&_p]:max-xl:text-base! [&_p]:max-xl:leading-[1.375rem]! last:[&_p]:mb-0 [&_span[style*='color']]:font-semibold"
+              className="mt-3 max-w-[84rem] font-sans text-section-lead font-normal text-[#000000] max-xl:text-base! max-xl:leading-[1.375rem]! [&_p]:mb-4 [&_p]:text-section-lead [&_p]:max-xl:text-base! [&_p]:max-xl:leading-[1.375rem]! last:[&_p]:mb-0 [&_span[style*='color']]:font-semibold"
               style={{ fontFamily: "'Google Sans Flex', sans-serif" }}
               dangerouslySetInnerHTML={{ __html: cleanDesc }}
             />

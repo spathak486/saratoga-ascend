@@ -134,7 +134,7 @@ export const ClientLogosSection: React.FC<ClientLogosectionProps> = ({
     <section
       aria-labelledby={heading ? 'client-logos-heading' : undefined}
       aria-label={heading ? undefined : 'Our clients'}
-      className="overflow-hidden py-5 xl:py-10"
+      className="overflow-hidden py-5 xl:py-[40px]"
       style={{
         backgroundImage:
           'linear-gradient(159.05deg, var(--color-brand-surface-muted) 0%, var(--color-brand-surface-sunk) 100%)',
@@ -149,8 +149,8 @@ export const ClientLogosSection: React.FC<ClientLogosectionProps> = ({
                   id="client-logos-heading"
                   level={2}
                   size="section"
-                  tone="navy"
-                  className="max-xl:text-[2rem] max-xl:leading-[2.5rem] [&_p]:m-0 [&_p]:font-[inherit] [&_p]:leading-[inherit] [&_p]:text-inherit"
+                  tone="inherit"
+                  className="text-black max-xl:text-[2rem] max-xl:leading-[2.5rem] [&_p]:m-0 [&_p]:font-[inherit] [&_p]:leading-[inherit] [&_p]:text-inherit"
                 >
                   <span dangerouslySetInnerHTML={{ __html: cleanHeadingHtml(heading) }} />
                 </Heading>

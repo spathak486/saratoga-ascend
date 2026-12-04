@@ -97,9 +97,8 @@ export const LatestNewsSection = async ({
   return (
     <section
       aria-labelledby="latest-news-heading"
-      className="bg-latest-news relative overflow-hidden py-5 xl:pt-10 xl:pb-[4.9375rem]"
+      className="bg-latest-news relative overflow-hidden py-5 xl:py-[40px]"
     >
-      {/* Desktop padding from Figma 1899:2610 — 40px top, 40px header→cards, 79px bottom */}
       <Container className="max-sm:px-5! sm:max-xl:px-[var(--spacing-gutter)]! md:px-8">
         <div className="flex flex-col items-start gap-3 xl:gap-[0.75rem]">
           <Heading

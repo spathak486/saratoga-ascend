@@ -79,7 +79,7 @@ export const AchievementsSection: React.FC<AchievementsSectionProps> = ({
       tone="navy"
       spacing="none"
       bleed
-      className="isolate overflow-hidden pb-[clamp(2.5rem,4vw,3.5rem)] md:min-h-[43rem]"
+      className="isolate overflow-hidden py-5 xl:py-[40px] md:min-h-[43rem]"
     >
       {/* Footage, colour wash, then a lighter pass — stacked below the content
           so the band reads as one image rather than three layers. */}

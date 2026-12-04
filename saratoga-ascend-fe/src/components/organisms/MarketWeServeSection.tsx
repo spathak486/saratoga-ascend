@@ -36,7 +36,7 @@ export const MarketWeServeSection: React.FC<MarketWeServeSectionProps> = ({
       aria-labelledby="market-we-serve-heading"
       tone="surface"
       spacing="none"
-      className="mt-0 py-5 xl:mb-10 xl:py-10"
+      className="mt-0 py-5 xl:py-[40px]"
     >
       <div className="flex flex-col gap-10">
         {(title || description) ? (

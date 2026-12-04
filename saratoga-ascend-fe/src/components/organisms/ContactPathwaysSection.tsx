@@ -76,7 +76,7 @@ export const ContactPathwaysSection: React.FC<ContactPathwaysSectionProps> = ({
     tone="surface"
     spacing="none"
     bleed
-    className="bg-section-wash py-5 xl:py-20"
+    className="bg-section-wash py-5 xl:py-[40px]"
   >
     <Container className="flex flex-col gap-10 xl:gap-[3.75rem]">
       <div className="flex max-w-[57.3125rem] flex-col gap-3">
@@ -84,8 +84,8 @@ export const ContactPathwaysSection: React.FC<ContactPathwaysSectionProps> = ({
           id="contact-pathways-heading"
           level={2}
           size="section"
-          tone="navy"
-          className="max-xl:text-[2rem]! max-xl:leading-[2.5rem]! [&_p]:m-0 [&_p]:font-[inherit] [&_p]:leading-[inherit] [&_p]:text-inherit"
+          tone="inherit"
+          className="text-black max-xl:text-[2rem]! max-xl:leading-[2.5rem]! [&_p]:m-0 [&_p]:font-[inherit] [&_p]:leading-[inherit] [&_p]:text-inherit"
         >
           {title ? (
             <span dangerouslySetInnerHTML={{ __html: cleanHeadingHtml(title) }} />
@@ -98,7 +98,7 @@ export const ContactPathwaysSection: React.FC<ContactPathwaysSectionProps> = ({
           )}
         </Heading>
         {description ? (
-          <p className="font-sans text-section-lead font-normal text-ink max-xl:text-base! max-xl:leading-[1.375rem]!">{stripHtml(description)}</p>
+          <p className="font-sans text-section-lead font-normal text-ink max-xl:text-base! max-xl:leading-[1.375rem]! min-[120rem]:leading-[2.5rem]">{stripHtml(description)}</p>
         ) : null}
       </div>
 
