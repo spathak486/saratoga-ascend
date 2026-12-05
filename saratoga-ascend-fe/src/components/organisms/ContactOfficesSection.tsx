@@ -65,7 +65,7 @@ const DEFAULT_OFFICES: ContactOffice[] = [
 
 function OfficeDetail({ detail }: { detail: ContactOfficeDetail }) {
   return (
-    <p className="font-sans text-base leading-[1.375rem] text-brand-on-dark xl:text-[2rem] xl:leading-8">
+    <p className="font-sans text-[18px] leading-[32px] text-brand-on-dark">
       <span className="font-medium">{stripHtml(detail.label)}:</span>{' '}
       {detail.parts.map((part, idx) =>
         part.href ? (
@@ -99,7 +99,7 @@ export const ContactOfficesSection: React.FC<ContactOfficesSectionProps> = ({
     tone="surface"
     spacing="none"
     bleed
-    className="overflow-hidden py-5 xl:py-[40px]"
+    className="overflow-hidden pt-0 pb-5 xl:pb-[40px]"
   >
     <div className="relative min-h-[42rem] xl:min-h-[calc(100vw*820/1922)]">
       <GlobalImage
@@ -120,10 +120,10 @@ export const ContactOfficesSection: React.FC<ContactOfficesSectionProps> = ({
             className="w-max max-w-full rounded-[1.667rem] border-2 border-ink bg-[rgb(35_35_35/0.7)] px-6 py-5 backdrop-blur-[0.1875rem] xl:px-10"
           >
             <div className="flex flex-col gap-2.5">
-              <h3 className="font-serif text-base leading-[1.375rem] text-brand-on-dark uppercase xl:text-[2rem] xl:leading-8">
+              <h3 className="font-serif text-[28px] leading-[32px] font-normal text-brand-on-dark uppercase">
                 {stripHtml(office.name)}
               </h3>
-              <p className="font-sans text-base leading-[1.375rem] text-brand-on-dark xl:text-[2rem] xl:leading-8">{stripHtml(office.address)}</p>
+              <p className="font-sans text-[18px] leading-[32px] text-brand-on-dark">{stripHtml(office.address)}</p>
               {office.details.map((detail) => (
                 <OfficeDetail key={stripHtml(detail.label)} detail={detail} />
               ))}

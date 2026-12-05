@@ -104,16 +104,14 @@ export function DirectAccessSection({
         <div className="w-full max-w-[94.5rem] flex flex-col">
           {cleanTitle ? (
             <h2
-              className="font-serif text-section font-normal text-[#F01424] tracking-tight [&_p]:m-0 [&_p]:font-inherit [&_p]:text-inherit [&_span[style*='color']]:font-semibold max-xl:text-[2rem]! max-xl:leading-[2.5rem]!"
-              style={{ fontFamily: "'DM Serif Text', serif" }}
+              className="font-serif text-section font-normal tracking-tight text-brand-red [&_*]:font-serif! [&_p]:m-0 [&_p]:font-inherit [&_p]:text-inherit max-xl:text-[2rem]! max-xl:leading-[2.5rem]!"
               dangerouslySetInnerHTML={{ __html: cleanTitle }}
             />
           ) : null}
 
           {cleanDesc ? (
             <div
-              className="mt-3 max-w-[84rem] font-sans text-section-lead font-normal text-[#000000] max-xl:text-base! max-xl:leading-[1.375rem]! [&_p]:mb-4 [&_p]:text-section-lead [&_p]:max-xl:text-base! [&_p]:max-xl:leading-[1.375rem]! last:[&_p]:mb-0 [&_span[style*='color']]:font-semibold"
-              style={{ fontFamily: "'Google Sans Flex', sans-serif" }}
+              className="mt-3 max-w-[84rem] font-sans text-section-lead font-normal text-black max-xl:text-base! max-xl:leading-[1.375rem]! [&_*]:font-sans! [&_p]:mb-4 [&_p]:font-inherit [&_p]:text-inherit [&_p]:max-xl:text-base! [&_p]:max-xl:leading-[1.375rem]! last:[&_p]:mb-0"
               dangerouslySetInnerHTML={{ __html: cleanDesc }}
             />
           ) : null}
@@ -130,12 +128,12 @@ export function DirectAccessSection({
               return (
                 <div
                   key={`direct-access-card-${idx}`}
-                  className="relative w-full pt-[3.625rem] flex flex-col items-center"
+                  className="relative flex w-full flex-col items-center pt-[3.125rem] xl:pt-[3.625rem]"
                 >
-                  {/* Floating Top Circular Badge (Ellipse 2579: 116px x 116px, bg: #2B88D9) */}
-                  <div className="absolute top-0 z-20 w-[6.25rem] h-[6.25rem] 2xl:w-[7.25rem] 2xl:h-[7.25rem] rounded-full bg-[#2B88D9] flex items-center justify-center shadow-sm">
+                  {/* Center of the 100px / 116px disc sits on the card's top edge at every width. */}
+                  <div className="absolute left-1/2 top-[3.125rem] z-20 flex size-[6.25rem] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-brand-sky xl:top-[3.625rem] xl:size-[7.25rem]">
                     {fullIconUrl ? (
-                      <div className="relative w-[3rem] h-[3rem] 2xl:w-[3.25rem] 2xl:h-[3.25rem]">
+                      <div className="relative size-10 xl:size-[3.25rem]">
                         <GlobalImage
                           src={fullIconUrl}
                           alt={card.title || 'Benefit icon'}
@@ -146,17 +144,15 @@ export function DirectAccessSection({
                         />
                       </div>
                     ) : (
-                      <DefaultBenefitIcon index={idx} />
+                      <span className="[&_svg]:size-9 xl:[&_svg]:size-11">
+                        <DefaultBenefitIcon index={idx} />
+                      </span>
                     )}
                   </div>
 
-                  {/* White Card Box (Frame 2085664342: bg #FFFFFF, border 1.27px solid #2B88D9, border-radius 15.3px) */}
-                  <div className="box-border w-full min-h-[10rem] 2xl:min-h-[11.3125rem] bg-[#FFFFFF] border-[1.27px] border-[#2B88D9] rounded-[0.9563rem] pt-[3.625rem] pb-6 px-4 sm:px-6 flex items-center justify-center text-center shadow-xs">
+                  <div className="box-border flex min-h-[10rem] w-full items-center justify-center rounded-[0.9563rem] border-[1.27px] border-brand-sky bg-white px-4 pt-[3.125rem] pb-6 text-center sm:px-6 xl:min-h-[11.3125rem] xl:pt-[3.625rem]">
                     {cardTitle ? (
-                      <h3
-                        className="font-serif text-[1.375rem] sm:text-[1.5rem] 2xl:text-[1.75rem] font-normal text-[#000000] max-w-[20.625rem]"
-                        style={{ fontFamily: "'DM Serif Text', serif" }}
-                      >
+                      <h3 className="max-w-[18.6875rem] font-serif text-[1.75rem] font-normal leading-none text-black">
                         {cardTitle}
                       </h3>
                     ) : null}
@@ -169,10 +165,9 @@ export function DirectAccessSection({
 
         {/* Bottom Callout Banner: Frame 2147226561 (Gradient 10% red to 10% blue, rounded 10px) */}
         {cleanCallout ? (
-          <div className="mt-12 sm:mt-16 2xl:mt-[3.75rem] w-full max-w-[95.5625rem] mx-auto min-h-[4.5rem] 2xl:h-[5.5rem] px-6 sm:px-8 2xl:px-[1.875rem] py-4 2xl:py-[1.4375rem] rounded-[0.625rem] bg-gradient-to-r from-[rgba(211,30,45,0.1)] to-[rgba(42,145,220,0.1)] flex items-center justify-center text-center">
+          <div className="mx-auto mt-10 flex w-full max-w-[95.5625rem] items-center justify-center rounded-[0.625rem] border border-brand-cta-from bg-[linear-gradient(99.46deg,rgba(211,30,45,0.1)_0.47%,rgba(42,145,220,0.1)_102.45%)] px-4 py-4 text-center sm:mt-12 sm:px-6 xl:mt-[3.75rem] xl:px-[1.875rem] xl:py-[1.4375rem]">
             <div
-              className="font-sans font-normal text-[1rem] sm:text-[1.25rem] 2xl:text-[1.5rem] text-[#000000] max-w-[91.6875rem] [&_p]:m-0 [&_span[style*='color']]:font-semibold"
-              style={{ fontFamily: "'Google Sans Flex', sans-serif" }}
+              className="max-w-[91.6875rem] font-sans text-body-lg font-normal text-black xl:leading-10 [&_*]:font-sans! [&_p]:m-0"
               dangerouslySetInnerHTML={{ __html: cleanCallout }}
             />
           </div>

@@ -133,14 +133,24 @@ export function FederalProcurementPathwaysSection({
                     ) : null}
                   </div>
 
-                  {/* Accordion Chevron Toggle */}
+                  {/* Closed: chevron down. Open: same chevron rotated up, still blue so it stays visible. */}
                   <span
-                    className={`mt-1 flex size-10 shrink-0 items-center justify-center rounded-full border border-[#2B88D9] bg-white text-[#2B88D9] shadow-sm transition-all duration-300 sm:size-12 ${
-                      isCardOpen ? 'rotate-180 bg-[#2B88D9] text-white shadow-md' : 'hover:bg-[#F1F8FE]'
+                    className={`mt-1 flex size-10 shrink-0 items-center justify-center rounded-full border border-[#2B88D9] bg-white text-[#2B88D9] shadow-sm transition-shadow duration-300 motion-reduce:transition-none sm:size-12 ${
+                      isCardOpen ? 'shadow-md' : 'hover:bg-[#F1F8FE]'
                     }`}
                     aria-hidden="true"
                   >
-                    <svg className="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                    <svg
+                      className={`size-6 transition-transform duration-300 motion-reduce:transition-none ${
+                        isCardOpen ? 'rotate-180' : ''
+                      }`}
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
                       <polyline points="6 9 12 15 18 9" />
                     </svg>
                   </span>
