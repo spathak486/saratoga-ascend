@@ -42,3 +42,4 @@ export * from './AuthorCard';
 export * from './RelatedTopicsCard';
 
 export * from './TrendingSidebarSection';
+export * from './PageBreadcrumb';

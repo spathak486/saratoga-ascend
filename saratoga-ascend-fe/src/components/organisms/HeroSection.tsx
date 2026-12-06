@@ -4,6 +4,7 @@ import { cleanHeadingHtml } from '@/lib/utils/text';
 import { Container, GlobalImage, Heading, Section, Text } from '../atoms';
 import { GeneralLink } from '../atoms/GeneralLink';
 import { CtaButton } from '../molecules/CtaButton';
+import { PageBreadcrumb } from '../molecules/PageBreadcrumb';
 import { JobSearchHero } from './JobSearchHero';
 
 const HERO_BG = '/images/hero-final-bg.png';
@@ -64,6 +65,29 @@ function withContactExcellenceBreak(title: string): string {
   return source.replace(
     /(\bDecades?)([^\S\n]+)(Of Excellence\b)/gi,
     (_match, decade: string, _space: string, phrase: string) => `${decade}\n${phrase}`,
+  );
+}
+
+/**
+ * Solutions layout only (Figma 2633:8911). The live CMS title is the plain
+ * sentence "Building Mission- Ready Healthcare Workforces", including the
+ * space after the hyphen. Paint the CMS words as two runs: "Building Mission"
+ * and "-Ready" in brand red, then " Healthcare Workforces" in ink. The stray
+ * space is the match, not a painted gap — the Figma run is "-Ready".
+ * Any other title returns null and keeps the shared heading path.
+ */
+function solutionsMissionHeading(title: string): React.ReactNode | null {
+  const plain = normalizeBreaks(title).replace(/[ \t\n]+/g, ' ').trim();
+  const match = plain.match(/^(Building Mission)- (Ready)( Healthcare Workforces)$/);
+  if (!match) return null;
+  const [, mission, ready, rest] = match;
+  return (
+    <>
+      <span className="text-brand-red">{mission}</span>
+      <br />
+      <span className="text-brand-red">{`-${ready}`}</span>
+      <span className="text-ink">{rest}</span>
+    </>
   );
 }
 
@@ -158,7 +182,7 @@ export interface HeroSectionProps {
    * aboutCopyStyle, no contact wash). `who-we-serve` is Figma 2:1015.
    */
   layout?: 'contact' | 'about' | 'who-we-serve' | 'solutions' | 'federal';
-  /** CMS page title for the Who We Serve breadcrumb. */
+  /** CMS page title. Interior pages render Home / this label. */
   breadcrumbLabel?: string;
 }
 
@@ -191,6 +215,10 @@ const aboutCopyStyle: React.CSSProperties = {
 const headingStyle: React.CSSProperties = {
   maxWidth: 'min(100%, 61.9375rem)',
 };
+
+/** Homepage mobile lede: 20px / 26px, normal weight. Shared by every page hero. */
+const heroLedeMobileClass =
+  'max-xl:text-[1.25rem]! max-xl:font-normal! max-xl:leading-[1.625rem]!';
 
 const ledeStyle: React.CSSProperties = {
   marginTop: 'clamp(1.25rem, 2.448vw, 2.9375rem)',
@@ -359,20 +387,22 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
     const contactTitle = title ? withContactExcellenceBreak(title).trim() : '';
 
     return (
-      <Section
-        aria-labelledby={contactTitle ? 'contact-hero-heading' : undefined}
-        aria-label={contactTitle ? undefined : 'Contact'}
-        tone="surface"
-        spacing="none"
-        bleed
-        className="overflow-hidden"
-      >
+      <>
+        {breadcrumbLabel ? <PageBreadcrumb label={breadcrumbLabel} /> : null}
+        <Section
+          aria-labelledby={contactTitle ? 'contact-hero-heading' : undefined}
+          aria-label={contactTitle ? undefined : 'Contact'}
+          tone="surface"
+          spacing="none"
+          bleed
+          className="overflow-hidden"
+        >
         {/*
-          Min height follows the 1920×723 photo. The band may grow with the
-          copy, and object-contain keeps the whole photo on the wash.
-          pt-24 below xl clears the fixed nav pill; desktop has no extra offset.
+          Band height is the shared hero size (`min-h-hero-min`). The band may
+          grow with the copy, and object-contain keeps the whole photo on the wash.
+          pt-28 below xl clears the fixed nav pill when no breadcrumb is above.
         */}
-        <div className="relative flex min-h-[calc(100vw*723/1920)] items-center bg-[#eaf4fb] max-xl:pt-28">
+        <div className={`relative flex min-h-hero-min items-center bg-[#eaf4fb] ${breadcrumbLabel ? '' : 'max-xl:pt-28'}`}>
           <div className="pointer-events-none absolute inset-0" aria-hidden={photoAlt ? undefined : true}>
             {resolvedVideoSrc ? (
               <video
@@ -418,7 +448,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               <Text
                 size="lead"
                 tone="navy"
-                className="max-w-[min(100%,48.6875rem)] font-sans font-medium tracking-normal max-xl:text-[20px]! max-xl:leading-[1.6]!"
+                className={`max-w-[min(100%,48.6875rem)] font-sans font-medium tracking-normal ${heroLedeMobileClass}`}
               >
                 {lede}
               </Text>
@@ -426,12 +456,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           </Container>
         </div>
       </Section>
+      </>
     );
   }
 
   if (layout === 'who-we-serve') {
     /*
-      Desktop copy uses the solutions hero band (`min-h-hero-min`, vertically
+      Desktop copy uses the shared hero band (`min-h-hero-min`, vertically
       centered) so the space above the heading matches /solutions.
       Copy stays in flow so a longer CMS title can grow the band. Below xl the
       photo sits above the copy: the floating nav would otherwise cover the
@@ -453,27 +484,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         className="bg-white"
       >
         {breadcrumbLabel ? (
-          <Container className="pt-[calc(6rem+env(safe-area-inset-top,0px))] pb-4 xl:pt-4 xl:pb-6">
-            <nav aria-label="Breadcrumb">
-              <p className="font-sans text-sm font-medium leading-normal text-black">
-                <GeneralLink
-                  href="/"
-                  variant="unstyled"
-                  className="rounded-sm hover:text-brand-red focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-navy"
-                >
-                  Home
-                </GeneralLink>
-                <span aria-hidden="true"> / </span>
-                <span aria-current="page">{breadcrumbLabel}</span>
-              </p>
-            </nav>
-          </Container>
+          <PageBreadcrumb label={breadcrumbLabel} />
         ) : (
           <div className="pt-[calc(6rem+env(safe-area-inset-top,0px))] xl:hidden" aria-hidden="true" />
         )}
 
-        <div className="relative mx-auto w-full max-w-home bg-[#eaf4fb] xl:flex xl:min-h-hero-min xl:items-center">
-          <div className="relative h-[clamp(14rem,52vw,22rem)] overflow-hidden xl:absolute xl:inset-0 xl:h-auto">
+        <div className="relative mx-auto flex w-full min-h-hero-min max-w-home flex-col bg-[#eaf4fb] xl:flex-row xl:items-center">
+          <div className="relative min-h-48 flex-1 overflow-hidden xl:absolute xl:inset-0 xl:h-auto xl:min-h-0 xl:flex-none">
             {resolvedVideoSrc ? (
               <video
                 className="absolute inset-0 size-full object-cover object-right"
@@ -518,7 +535,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               <Text
                 size="lead"
                 tone="navy"
-                className="mt-5 max-w-[min(100%,48.6875rem)] min-w-0 font-medium tracking-normal break-words max-xl:text-[1.25rem]! max-xl:font-normal! max-xl:leading-[1.625rem]! xl:mt-10"
+                className={`mt-5 max-w-[min(100%,48.6875rem)] min-w-0 font-medium tracking-normal break-words xl:mt-10 ${heroLedeMobileClass}`}
               >
                 {lede}
               </Text>
@@ -531,17 +548,20 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
   if (variant === 'banner_job_search' || variant === 'banner-job-search') {
     return (
-      <Suspense fallback={null}>
-        <JobSearchHero
-          title={title || 'Find Your Next Opportunity'}
-          description={
-            stripHtml(description) ||
-            'Explore open positions across healthcare, technology, science and operations.'
-          }
-          imageSrc={helixSrc}
-          imageAlt={mediaAlt}
-        />
-      </Suspense>
+      <>
+        {breadcrumbLabel ? <PageBreadcrumb label={breadcrumbLabel} /> : null}
+        <Suspense fallback={null}>
+          <JobSearchHero
+            title={title || 'Find Your Next Opportunity'}
+            description={
+              stripHtml(description) ||
+              'Explore open positions across healthcare, technology, science and operations.'
+            }
+            imageSrc={helixSrc}
+            imageAlt={mediaAlt}
+          />
+        </Suspense>
+      </>
     );
   }
 
@@ -590,19 +610,21 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       'box-border inline-flex h-12 w-full items-center justify-center gap-3 rounded-button px-6 py-3 text-center font-sans text-button font-medium leading-[1.5] transition-[opacity,background-color,color] duration-300 ease-out motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 sm:w-auto xl:h-[clamp(3rem,3.125vw,3.75rem)]';
 
     return (
+      <>
+        {breadcrumbLabel ? <PageBreadcrumb label={breadcrumbLabel} /> : null}
       <section
         aria-labelledby="workforce-cta-heading"
-        className="relative mx-auto w-full max-w-[120rem] overflow-hidden bg-[#f4f8fc]"
+        className="relative mx-auto mt-10 w-full max-w-[120rem] overflow-hidden bg-[#f4f8fc] xl:mt-0"
       >
         {/*
-          Figma 1:712 is 1920×640. From xl the band keeps that ratio so the
-          portrait and the left wash stay in frame. Below xl the photo sits
-          above the copy so the type is not painted on the faces.
+          Figma 1:712 was 1920×640. The band now uses the shared hero size
+          (`min-h-hero-min`) at every breakpoint. Below xl the photo fills the
+          space above the copy so the type is not painted on the faces.
         */}
-        <div className="xl:relative xl:flex xl:min-h-[clamp(26.6875rem,33.333vw,40rem)] xl:items-center">
+        <div className="relative flex min-h-hero-min flex-col xl:flex-row xl:items-center">
           {resolvedVideoSrc ? (
             <video
-              className="h-52 w-full object-cover object-right sm:h-64 md:h-80 xl:absolute xl:inset-0 xl:h-full xl:object-center"
+              className="min-h-48 w-full flex-1 object-cover object-right sm:min-h-64 xl:absolute xl:inset-0 xl:h-full xl:min-h-0 xl:flex-none xl:object-center"
               autoPlay
               muted
               loop
@@ -619,7 +641,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               priority
               sizes="100vw"
               className="object-cover object-right xl:object-center"
-              containerClassName="h-52 w-full bg-transparent sm:h-64 md:h-80 xl:absolute xl:inset-0 xl:h-full"
+              containerClassName="min-h-48 w-full flex-1 bg-transparent sm:min-h-64 xl:absolute xl:inset-0 xl:h-full xl:min-h-0 xl:flex-none"
             />
           )}
 
@@ -638,7 +660,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               <Text
                 size="sectionLead"
                 tone="inherit"
-                className="mt-5 max-w-[58.1875rem] font-normal text-black max-xl:text-[1.25rem]! max-xl:leading-[1.625rem]! min-[120rem]:leading-[2.5rem] xl:mt-[1.875rem]"
+                className="mt-5 max-w-[58.1875rem] font-normal text-black max-xl:text-base max-xl:leading-[1.375rem] min-[120rem]:leading-[2.5rem] xl:mt-[1.875rem]"
               >
                 {rawDesc}
               </Text>
@@ -663,7 +685,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                       </svg>
                     </span>
                   }
-                  className={`${buttonClass} border border-brand-navy bg-white/80 text-brand-navy hover:bg-brand-navy hover:text-white focus-visible:outline-brand-navy`}
+                  className={`${buttonClass} btn-hover-cta border border-brand-navy bg-white/80 text-brand-navy focus-visible:outline-brand-navy`}
                 >
                   {secondaryLabel}
                 </GeneralLink>
@@ -672,12 +694,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           </div>
         </div>
       </section>
+      </>
     );
   }
 
   if (variant === 'default') {
-    /* Service / solutions hero (Figma 2633:8907 / 567:1855): breadcrumb above
-       (2633:8906 — Home / page title), then 1920×853 band. */
+    /* Service / solutions hero. Breadcrumb sits above the shared hero band. */
     const photo = helixSrc ? `url(${JSON.stringify(helixSrc)})` : 'none';
     const crumbLabel =
       breadcrumbLabel ||
@@ -686,21 +708,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
     return (
       <div className="bg-white">
         {crumbLabel ? (
-          <Container className="pt-[calc(6rem+env(safe-area-inset-top,0px))] pb-4 xl:pt-4 xl:pb-[0.875rem]">
-            <nav aria-label="Breadcrumb">
-              <p className="font-sans text-sm font-medium leading-normal text-black">
-                <GeneralLink
-                  href="/"
-                  variant="unstyled"
-                  className="rounded-sm hover:text-brand-red focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-navy"
-                >
-                  Home
-                </GeneralLink>
-                <span aria-hidden="true"> / </span>
-                <span aria-current="page">{crumbLabel}</span>
-              </p>
-            </nav>
-          </Container>
+          <PageBreadcrumb label={crumbLabel} />
         ) : (
           <div className="pt-[calc(6rem+env(safe-area-inset-top,0px))] xl:hidden" aria-hidden="true" />
         )}
@@ -708,7 +716,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         <section
           aria-labelledby={title ? 'service-hero-heading' : undefined}
           aria-label={title ? undefined : 'Healthcare workforce solutions'}
-          className="relative flex w-full flex-col overflow-hidden bg-[#eaf4fb] px-page py-5 max-xl:min-h-[28rem] max-sm:px-6! xl:min-h-[clamp(36rem,44.427vw,53.3125rem)] xl:py-[40px]"
+          className="relative flex min-h-hero-min w-full flex-col overflow-hidden bg-[#eaf4fb] px-page py-5 max-sm:px-6! xl:py-[40px]"
         >
           <div
             className="pointer-events-none absolute inset-0 bg-cover bg-right"
@@ -732,7 +740,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               </Heading>
             ) : null}
             {lede || subTitle ? (
-              <p className="max-w-[min(100%,48.6875rem)] min-w-0 font-sans text-body-lg font-medium text-brand-navy max-xl:text-[1.25rem]! max-xl:font-normal! max-xl:leading-[1.625rem]!">
+              <p className={`max-w-[min(100%,48.6875rem)] min-w-0 font-sans text-body-lg font-medium text-brand-navy ${heroLedeMobileClass}`}>
                 {lede || stripHtml(subTitle)}
               </p>
             ) : null}
@@ -765,36 +773,18 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
     // Figma 2633:8906 — 14px medium, 16px under the header, 20px before the hero.
     // get_motion_context returned no tracks for this text node.
     const crumbLabel =
-      layout === 'solutions'
-        ? breadcrumbLabel || stripHtml(title) || 'Solutions'
-        : undefined;
+      breadcrumbLabel ||
+      (layout === 'solutions' ? stripHtml(title) || 'Solutions' : undefined);
 
     return (
       <>
-        {crumbLabel ? (
-          <Container className="pt-[calc(6rem+env(safe-area-inset-top,0px))] pb-5 xl:pt-4">
-            <nav aria-label="Breadcrumb">
-              <p className="font-sans text-sm font-medium leading-normal text-black">
-                <GeneralLink
-                  href="/"
-                  variant="unstyled"
-                  className="rounded-sm hover:text-brand-red focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-navy"
-                >
-                  Home
-                </GeneralLink>
-                <span aria-hidden="true"> / </span>
-                <span aria-current="page">{crumbLabel}</span>
-              </p>
-            </nav>
-          </Container>
-        ) : null}
+        {crumbLabel ? <PageBreadcrumb label={crumbLabel} /> : null}
       <section className="w-full">
         <div
           className="mx-auto w-full max-w-home px-page py-5 xl:py-[40px]"
         >
-          {/* Figma 1899:2241 Group 262: 1680×868, radius 26px; text frame bottom inset ~30.5px.
-              xl min-height is Figma 868px (54.25rem) — do not cap with dvh (that made local shorter). */}
-          <div className="relative isolate flex w-full flex-col justify-end rounded-[1.25rem] bg-neutral-900 shadow-lg sm:rounded-[1.625rem] min-h-[min(22rem,70dvh)] md:min-h-[min(32rem,75dvh)] xl:min-h-[54.25rem]">
+          {/* Shared hero height. Text frame stays at the bottom of the card. */}
+          <div className="relative isolate flex min-h-hero-min w-full flex-col justify-end rounded-[1.25rem] bg-neutral-900 shadow-lg sm:rounded-[1.625rem]">
             <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]" aria-hidden="true">
               {resolvedVideoSrc ? (
                 <video
@@ -846,7 +836,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 <Text
                   size="cardCopy"
                   tone="onDark"
-                  className="min-w-0 break-words xl:max-w-[55.125rem] xl:flex-1"
+                  className={`min-w-0 break-words xl:max-w-[55.125rem] xl:flex-1 ${heroLedeMobileClass}`}
                 >
                   {lede}
                 </Text>
@@ -876,9 +866,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-navy';
 
     return (
+      <>
+        {breadcrumbLabel ? <PageBreadcrumb label={breadcrumbLabel} /> : null}
       <section className="relative flex w-full justify-center overflow-hidden bg-white px-page py-5 xl:py-[40px]">
-        {/* Figma 563:1383 Frame 2147225834: 1680×654, radius 40, inset ~54. Stack meta under title through tablet. */}
-        <div className="relative flex min-h-[20rem] w-full max-w-[105rem] flex-col justify-end overflow-hidden rounded-[1.5rem] p-5 shadow-sm sm:min-h-[26rem] sm:rounded-[2rem] sm:p-8 md:min-h-[34rem] md:p-10 xl:min-h-[40.875rem] xl:rounded-[2.5rem] xl:p-[3.375rem]">
+        {/* Shared hero height. Stack meta under the title through tablet. */}
+        <div className="relative flex min-h-hero-min w-full max-w-[105rem] flex-col justify-end overflow-hidden rounded-[1.5rem] p-5 shadow-sm sm:rounded-[2rem] sm:p-8 md:p-10 xl:rounded-[2.5rem] xl:p-[3.375rem]">
           {/* Background image & Fallback */}
           {resolvedVideoSrc ? (
             <video
@@ -1160,61 +1152,40 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           </div>
         </div>
       </section>
+      </>
     );
   }
-
-  /* About keeps homebanner CMS title/lede/CTA; only band height/centering differs. */
   const isAboutHero = layout === 'about';
   const isSolutionsHero = layout === 'solutions';
   const isHomeHero = !layout;
+  const solutionsHeading = isSolutionsHero ? solutionsMissionHeading(title ?? '') : null;
   // Figma 2633:8906 — 14px medium, 16px under the header, 20px before the hero.
   // get_motion_context returned no tracks for this text node.
-  const crumbLabel = isSolutionsHero
-    ? breadcrumbLabel || 'Solutions'
-    : undefined;
+  const crumbLabel = breadcrumbLabel || (isSolutionsHero ? 'Solutions' : undefined);
 
   return (
     <>
-      {crumbLabel ? (
-        <Container className="bg-white pt-[calc(6rem+env(safe-area-inset-top,0px))] pb-5 xl:pt-4">
-          <nav aria-label="Breadcrumb">
-            <p className="font-sans text-sm font-medium leading-normal text-black">
-              <GeneralLink
-                href="/"
-                variant="unstyled"
-                className="rounded-sm hover:text-brand-red focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-navy"
-              >
-                Home
-              </GeneralLink>
-              <span aria-hidden="true"> / </span>
-              <span aria-current="page">{crumbLabel}</span>
-            </p>
-          </nav>
-        </Container>
-      ) : null}
+      {crumbLabel ? <PageBreadcrumb label={crumbLabel} /> : null}
     <Section
       id="overview"
       aria-labelledby="hero-heading"
       tone="surface"
       spacing="none"
       bleed
-      className={`overflow-hidden ${isAboutHero || isSolutionsHero ? '' : 'min-[90rem]:-mt-nav-h'}`}
+      className={`overflow-hidden ${isAboutHero || isSolutionsHero || crumbLabel ? '' : 'min-[90rem]:-mt-nav-h'}`}
     >
       {/*
-        Homepage: underlap nav. At 90rem the title inset is 280px (Figma
-        1899:2108 at y=340, below the 60px utility band) and the band is
-        840px (900px frame minus that utility). About sits below the sticky
-        header. Figma 2310:5553 is 899 including nav; the photo band
-        (2310:5554) is 1920×723. aboutCopyStyle pins the 164px / 153px
-        insets at 1920. Mobile nav clearance stays on the outer wrapper.
+        Homepage underlaps the nav. Every page hero uses `min-h-hero-min`
+        (512px to 900px). About sits below the sticky header. Mobile nav
+        clearance stays on the outer wrapper.
       */}
-      <div className={isSolutionsHero ? '' : 'max-xl:pt-28'}>
+      <div className={crumbLabel ? '' : 'max-xl:pt-28'}>
         <div
           className={
             isAboutHero
-              ? 'relative flex min-h-[clamp(28rem,calc(100vw*723/1920),45.1875rem)] flex-col justify-start max-xl:justify-end max-xl:pb-10'
+              ? 'relative flex min-h-hero-min flex-col justify-start max-xl:justify-end max-xl:pb-10'
               : isHomeHero
-                ? 'relative flex min-h-hero-min flex-col justify-center max-xl:justify-end max-xl:pb-5 min-[90rem]:min-h-[clamp(32rem,43.75vw,52.5rem)] min-[90rem]:justify-start'
+                ? 'relative flex min-h-hero-min flex-col justify-center max-xl:justify-end max-xl:pb-5 min-[90rem]:justify-start'
                 : isSolutionsHero
                   ? 'relative flex min-h-hero-min flex-col justify-center max-xl:justify-end max-xl:pb-10'
                   : 'relative flex min-h-hero-min flex-col justify-center max-xl:justify-end max-xl:pb-10 min-[90rem]:pt-nav-h'
@@ -1263,10 +1234,16 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 level={1}
                 size="hero"
                 tone="inherit"
-                className="min-w-0 max-w-full tracking-normal max-xl:text-[2rem]! max-xl:leading-[2.5rem]! [&_p]:m-0 [&_p]:font-[inherit] [&_p]:leading-[inherit] [&_p]:text-inherit"
-                style={headingStyle}
+                className={`min-w-0 max-w-full tracking-normal max-xl:text-[2rem]! max-xl:leading-[2.5rem]! [&_p]:m-0 [&_p]:font-[inherit] [&_p]:leading-[inherit] [&_p]:text-inherit ${solutionsHeading ? 'text-ink' : 'text-black'}`}
+                style={
+                  solutionsHeading
+                    ? { maxWidth: 'min(100%, 64.5625rem)' }
+                    : headingStyle
+                }
               >
-                <span dangerouslySetInnerHTML={{ __html: cleanHeadingHtml(title ?? '') }} />
+                {solutionsHeading ?? (
+                  <span dangerouslySetInnerHTML={{ __html: cleanHeadingHtml(title ?? '') }} />
+                )}
               </Heading>
             ) : null}
 
@@ -1274,7 +1251,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               <Text
                 size="lead"
                 tone="navy"
-                className="min-w-0 font-medium tracking-normal max-xl:text-[1.25rem]! max-xl:font-normal! max-xl:leading-[1.625rem]!"
+                className={`min-w-0 font-medium tracking-normal ${heroLedeMobileClass}`}
                 style={isAboutHero ? aboutLedeStyle : ledeStyle}
               >
                 {lede}

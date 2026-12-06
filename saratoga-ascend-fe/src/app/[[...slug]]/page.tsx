@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { renderRegisteredSection } from '@/lib/registry/homeRegistry';
 import { getPageBySlug, getAllPageSlugs } from '@/lib/services';
+import { PageBreadcrumb } from '@/components/molecules/PageBreadcrumb';
+import { stripHtml } from '@/lib/utils/text';
 
 interface DynamicPageProps {
   params: Promise<{ slug?: string[] }>;
@@ -368,7 +370,10 @@ export default async function DynamicPage({ params }: DynamicPageProps) {
     );
 
     const bannerNode = bannerSection
-      ? renderRegisteredSection(bannerSection, 0, { contextData: blogContext })
+      ? renderRegisteredSection(bannerSection, 0, {
+          showBreadcrumb: true,
+          contextData: blogContext,
+        })
       : null;
 
     // Collect headings from all content sections (LegalContent body, KeyTakeaways titles, etc.)
@@ -498,8 +503,11 @@ export default async function DynamicPage({ params }: DynamicPageProps) {
     const hasTopics = Boolean(topicsSection) && relatedTopicsList.length > 0;
     const hasSidebar = allHeadings.length > 0 || hasTopics || Boolean(trendingSection) || Boolean(leftCtaSection);
 
+    const articleCrumb = stripHtml(pageData.pageTitle || pageData.title);
+
     return (
       <main id="main" className={`min-h-screen ${toneClass}`.trim()}>
+        {!bannerNode && articleCrumb ? <PageBreadcrumb label={articleCrumb} /> : null}
         {bannerNode}
         {/* Figma 563:1296: 120px gutters (px-page), ~80px band above content, TOC 578 + ~48 gap + article 1054. Stack through tablet; 2-col from xl. */}
         <Container className="py-8 sm:py-10 xl:py-[40px]">
@@ -585,13 +593,19 @@ export default async function DynamicPage({ params }: DynamicPageProps) {
               : isFederalPage && idx === firstBannerIndex
                 ? 'federal'
                 : undefined,
+        showBreadcrumb: slugPath !== '' && idx === firstBannerIndex,
         contextData: pageData,
       },
     ),
   );
 
+  const pageCrumb = stripHtml(pageData.pageTitle || pageData.title);
+
   return (
     <main id="main" className={`min-h-screen ${toneClass}`.trim()}>
+      {slugPath !== '' && firstBannerIndex < 0 && pageCrumb ? (
+        <PageBreadcrumb label={pageCrumb} />
+      ) : null}
       {rendered}
     </main>
   );

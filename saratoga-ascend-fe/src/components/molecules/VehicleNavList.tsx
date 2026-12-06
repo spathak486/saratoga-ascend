@@ -39,7 +39,7 @@ export const VehicleNavList: React.FC<VehicleNavListProps> = ({
             className={`flex min-h-[5.375rem] w-full items-center justify-between gap-4 px-8 text-left text-body-lg font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-navy ${
               active
                 ? 'rounded-media border-2 border-brand-sky-bright bg-brand-sky-wash text-brand-navy-panel max-xl:min-h-0 max-xl:rounded-xl max-xl:border-0 max-xl:px-5 max-xl:py-3 max-xl:text-[1.375rem] max-xl:leading-8'
-                : 'text-slate-body max-xl:min-h-0 max-xl:px-5 max-xl:py-3 max-xl:text-[1.125rem] max-xl:leading-8'
+                : 'text-slate-body max-xl:min-h-0 max-xl:px-5 max-xl:py-3 max-xl:text-[1.125rem] max-md:leading-[23px] md:max-xl:leading-8'
             }`}
             onClick={() => {
               if (active) {

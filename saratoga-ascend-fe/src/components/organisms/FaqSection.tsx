@@ -45,7 +45,7 @@ export const FaqSection: React.FC<FaqSectionProps> = ({
                 level={2}
                 size="section"
                 tone="inherit"
-                className="text-left text-black max-xl:text-[2rem] max-xl:leading-[2.5rem] [&_p]:m-0 [&_p]:font-[inherit] [&_p]:leading-[inherit] [&_p]:text-inherit"
+                className="text-left text-brand-cta-from max-xl:text-[2rem] max-xl:leading-[2.5rem] [&_p]:m-0 [&_p]:font-[inherit] [&_p]:leading-[inherit] [&_p]:text-inherit"
               >
                 <span dangerouslySetInnerHTML={{ __html: cleanHeadingHtml(title ?? 'Any Questions?') }} />
               </Heading>
@@ -53,7 +53,7 @@ export const FaqSection: React.FC<FaqSectionProps> = ({
                 <Text
                   size="sectionLead"
                   tone="inherit"
-                  className="max-w-[41.0625rem] text-left text-ink max-xl:text-base max-xl:leading-[1.375rem]"
+                  className="max-w-[41.0625rem] text-left text-ink max-xl:text-base max-xl:leading-[1.375rem] xl:text-[25px] xl:leading-[30px]"
                 >
                   {lead}
                 </Text>
@@ -74,7 +74,7 @@ export const FaqSection: React.FC<FaqSectionProps> = ({
                   <Text
                     size="lead"
                     tone="inherit"
-                    className="font-medium text-slate-body"
+                    className="font-sans font-medium tracking-normal text-slate-body xl:text-[1.25rem] xl:leading-[1.5]"
                   >
                     {supportCta.subTitle}
                   </Text>
