@@ -54,6 +54,19 @@ function normalizeBreaks(value: string): string {
     .replace(/&nbsp;/g, ' ');
 }
 
+/**
+ * Contact layout only. When the CMS title is one string, "Of Excellence"
+ * would sit on the same line as "Decades". Keep the CMS words and put
+ * "Of Excellence" on the next line. An existing break is left as-is.
+ */
+function withContactExcellenceBreak(title: string): string {
+  const source = normalizeBreaks(title);
+  return source.replace(
+    /(\bDecades?)([^\S\n]+)(Of Excellence\b)/gi,
+    (_match, decade: string, _space: string, phrase: string) => `${decade}\n${phrase}`,
+  );
+}
+
 function titleWithAccent(title: string, accent?: string | null): React.ReactNode {
   const source = normalizeBreaks(title).trim();
   const phrase = accent ? normalizeBreaks(accent).replace(/\s+/g, ' ').trim() : '';
@@ -343,7 +356,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
   if (layout === 'contact') {
     const photoAlt = mediaAlt || '';
-    const contactTitle = title ? normalizeBreaks(title).trim() : '';
+    const contactTitle = title ? withContactExcellenceBreak(title).trim() : '';
 
     return (
       <Section
@@ -396,16 +409,16 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 level={1}
                 size="hero"
                 tone="ink"
-                className="max-w-[min(100%,64.5625rem)] tracking-normal max-xl:text-[2rem]! max-xl:leading-[2.5rem]!"
+                className="max-w-[min(100%,64.5625rem)] tracking-normal max-xl:text-[32px]! max-xl:leading-[1.15]!"
               >
-                {titleWithAccent(title ?? '', stripHtml(subTitle))}
+                {titleWithAccent(contactTitle, stripHtml(subTitle))}
               </Heading>
             ) : null}
             {lede ? (
               <Text
                 size="lead"
                 tone="navy"
-                className="max-w-[min(100%,48.6875rem)] font-medium tracking-normal max-xl:text-[1.25rem]! max-xl:font-normal! max-xl:leading-[1.625rem]!"
+                className="max-w-[min(100%,48.6875rem)] font-sans font-medium tracking-normal max-xl:text-[20px]! max-xl:leading-[1.6]!"
               >
                 {lede}
               </Text>
@@ -745,9 +758,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
   if (variant === 'gradient') {
     /*
-      Zoom 100–200%: fixed rem min-heights + overflow-hidden clipped stacked
-      copy; fixed title width + missing min-w-0 caused horizontal overflow in
-      the xl row at 125–150%. Media stays clipped to the radius; copy can grow.
+      The title stays one line from xl. A fixed 21.75rem column wrapped it.
+      The description column shrinks instead. Below xl the title may wrap.
+      Media stays clipped to the radius; copy can grow.
     */
     // Figma 2633:8906 — 14px medium, 16px under the header, 20px before the hero.
     // get_motion_context returned no tracks for this text node.
@@ -813,9 +826,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   level={2}
                   size="feature"
                   tone="onDark"
-                  className="min-w-0 break-words xl:w-[21.75rem] xl:shrink-0 [&_p]:m-0 [&_p]:font-[inherit] [&_p]:leading-[inherit] [&_p]:text-inherit"
+                  className="min-w-0 max-w-full break-words xl:w-max xl:shrink-0 xl:whitespace-nowrap xl:break-normal [&_p]:m-0 [&_p]:font-[inherit] [&_p]:leading-[inherit] [&_p]:text-inherit"
                 >
-                  <span dangerouslySetInnerHTML={{ __html: cleanHeadingHtml(title) }} />
+                  <span
+                    dangerouslySetInnerHTML={{
+                      __html: cleanHeadingHtml(title).replace(/<br\s*\/?>/gi, ' '),
+                    }}
+                  />
                 </Heading>
               ) : null}
               {title && lede ? (

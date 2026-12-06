@@ -1421,3 +1421,13 @@ body {
   line-height: inherit;
   display: inline;
 }
+
+/*
+  Navy heading text is black. This sits under utilities, so a red, blue, or
+  white heading class still wins. Red words inside a heading stay red.
+*/
+@layer base {
+  :is(h1, h2, h3, h4, h5, h6):not(.text-white):not(.text-brand-on-dark) {
+    color: #000;
+  }
+}

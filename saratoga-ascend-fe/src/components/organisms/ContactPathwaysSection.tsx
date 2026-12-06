@@ -76,7 +76,7 @@ export const ContactPathwaysSection: React.FC<ContactPathwaysSectionProps> = ({
     tone="surface"
     spacing="none"
     bleed
-    className="bg-section-wash py-5 xl:py-[40px]"
+    className="bg-section-wash pt-5 pb-[80px] xl:pt-[40px]"
   >
     <Container className="flex flex-col gap-10 xl:gap-[3.75rem]">
       <div className="flex max-w-[57.3125rem] flex-col gap-3">

@@ -19,7 +19,7 @@ export type HeadingSize =
 
 export type HeadingFont = 'serif' | 'sans';
 
-/** Headings are near-black in this design; navy is for body copy. */
+/** Navy headings render black. Red accents stay red. */
 export type HeadingTone = 'ink' | 'navy' | 'red' | 'onDark' | 'inherit';
 
 export interface HeadingProps extends React.HTMLAttributes<HTMLHeadingElement> {
@@ -55,7 +55,7 @@ const sizeStyles: Record<HeadingSize, string> = {
 
 const toneStyles: Record<HeadingTone, string> = {
   ink: 'text-ink',
-  navy: 'text-brand-navy',
+  navy: 'text-black',
   red: 'text-brand-red',
   onDark: 'text-brand-on-dark',
   inherit: '',
