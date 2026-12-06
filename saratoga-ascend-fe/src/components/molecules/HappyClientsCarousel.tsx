@@ -290,7 +290,7 @@ export const HappyClientsCarousel: React.FC<HappyClientsCarouselProps> = ({
   const [dir, setDir] = useState(1);
   const count = reviews.length;
   const review = reviews[index];
-  /** Pointer covers the photo fan and the desktop stage. The red card uses native scroll-snap. */
+  /** Pointer covers the photo fan, the desktop stage, and the mobile red card. */
   const pointerStart = useRef<{ x: number; y: number; id: number } | null>(null);
   const quoteViewportRef = useRef<HTMLDivElement | null>(null);
   const programmaticRef = useRef(false);
@@ -308,11 +308,29 @@ export const HappyClientsCarousel: React.FC<HappyClientsCarouselProps> = ({
       y: event.clientY,
       id: event.pointerId,
     };
+    event.currentTarget.setPointerCapture(event.pointerId);
+  };
+
+  const handlePointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
+    const start = pointerStart.current;
+    if (!start || start.id !== event.pointerId) return;
+    const dx = event.clientX - start.x;
+    const dy = event.clientY - start.y;
+    /* Release a vertical drag so the page can still scroll. */
+    if (Math.abs(dy) > 12 && Math.abs(dy) > Math.abs(dx)) {
+      if (event.currentTarget.hasPointerCapture(event.pointerId)) {
+        event.currentTarget.releasePointerCapture(event.pointerId);
+      }
+      pointerStart.current = null;
+    }
   };
 
   const handlePointerUp = (event: React.PointerEvent<HTMLDivElement>) => {
     const start = pointerStart.current;
     pointerStart.current = null;
+    if (event.currentTarget.hasPointerCapture(event.pointerId)) {
+      event.currentTarget.releasePointerCapture(event.pointerId);
+    }
     if (!start || start.id !== event.pointerId) return;
 
     const dx = event.clientX - start.x;
@@ -330,6 +348,7 @@ export const HappyClientsCarousel: React.FC<HappyClientsCarouselProps> = ({
 
   const pointerSwipe = {
     onPointerDown: handlePointerDown,
+    onPointerMove: handlePointerMove,
     onPointerUp: handlePointerUp,
     onPointerCancel: handlePointerCancel,
   };
@@ -518,11 +537,12 @@ export const HappyClientsCarousel: React.FC<HappyClientsCarouselProps> = ({
         <div className="relative z-[4] -mt-[3.75rem] md:-mt-16">
           <div
             ref={quoteViewportRef}
-            className="snap-x snap-mandatory overflow-x-auto overscroll-x-contain touch-pan-x rounded-[3.125rem] [scrollbar-width:none] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white [&::-webkit-scrollbar]:hidden"
+            className="snap-x snap-mandatory overflow-x-hidden overscroll-y-auto touch-pan-y rounded-[3.125rem] [scrollbar-width:none] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white [&::-webkit-scrollbar]:hidden"
             role="group"
             aria-roledescription="carousel"
             aria-label="Client stories"
             tabIndex={0}
+            {...pointerSwipe}
           >
             <div className="flex items-stretch">
               {reviews.map((item, slideIndex) => (

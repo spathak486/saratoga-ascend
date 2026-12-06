@@ -114,7 +114,7 @@ export const WhatWeDoSection: React.FC<WhatWeDoSectionProps> = ({
       className="py-5 xl:py-[40px]"
       containerClassName="overflow-x-visible"
     >
-      <div className="flex w-full flex-col gap-8 sm:gap-10">
+      <div className="flex w-full flex-col gap-10">
         <div className="flex w-full flex-col items-start gap-6 xl:flex-row xl:items-center xl:justify-between">
           <div className="flex w-full max-w-[91.875rem] flex-col gap-3">
             <Heading
@@ -122,7 +122,7 @@ export const WhatWeDoSection: React.FC<WhatWeDoSectionProps> = ({
               level={2}
               size="section"
               tone="inherit"
-              className="text-black max-xl:text-[2rem] max-xl:leading-[2.5rem] [&_p]:m-0 [&_p]:font-[inherit] [&_p]:leading-[inherit] [&_p]:text-inherit"
+              className="text-brand-cta-from max-xl:text-[2rem] max-xl:leading-[2.5rem] [&_p]:m-0 [&_p]:font-[inherit] [&_p]:leading-[inherit] [&_p]:text-inherit"
             >
               <span dangerouslySetInnerHTML={{ __html: cleanHeadingHtml(title) }} />
             </Heading>
@@ -158,11 +158,7 @@ export const WhatWeDoSection: React.FC<WhatWeDoSectionProps> = ({
                 data-what-we-do-card
                 className="flex w-full shrink-0 snap-start flex-col gap-6 rounded-[1.25rem] border-[1.5px] border-[#BDE4FF] bg-white p-6 shadow-[0px_0px_20px_rgba(0,0,0,0.08)] sm:p-8 xl:grid xl:w-[min(69.9375rem,62.17%)] xl:grid-cols-[min(27.6875rem,39.6%)_minmax(0,1fr)] xl:items-stretch xl:gap-[clamp(3rem,4.2vw,4.9375rem)] xl:px-[clamp(1.5rem,2.2vw,2.4375rem)] xl:py-[clamp(1.5rem,2vw,2.1875rem)]"
               >
-                {/*
-                  Figma 1899:2186 — image (443×506) + Learn More. When CMS text is
-                  taller, the image flex-grows so the button stays on the card
-                  bottom (no empty gap) and copy is not clipped.
-                */}
+                {/* Portrait on the left. Learn More sits under the photo, full width of that column. */}
                 <div className="flex w-full flex-col gap-[0.875rem] xl:h-full">
                   <div className="relative aspect-[443/506] w-full overflow-hidden rounded-xl border border-[#BDE4FF] xl:min-h-0 xl:flex-1">
                     <GlobalImage
@@ -184,17 +180,20 @@ export const WhatWeDoSection: React.FC<WhatWeDoSectionProps> = ({
                 </div>
 
                 <div className="flex min-w-0 flex-col gap-5 xl:gap-[clamp(1.25rem,1.65vw,1.875rem)]">
-                  {/* Figma 1899:2187 — DM Serif 60 / 1.2, which is Heading size="feature". */}
-                  <Heading level={3} size="feature" tone="ink" className="min-w-0 break-words">
+                  <Heading
+                    level={3}
+                    size="feature"
+                    tone="ink"
+                    className="min-w-0 break-words font-normal"
+                  >
                     {line.heading}
                   </Heading>
-                  {/* Figma 1899:2189 — 24px / 32px. No text step uses both, so the ratio stays local. */}
                   <p className="min-w-0 break-words font-sans text-[clamp(1.125rem,0.95rem+0.6vw,1.5rem)] leading-[1.3333] text-brand-navy">
                     {line.blurb}
                   </p>
                   <div className="flex flex-col gap-4">
                     {line.features.map((feature) => (
-                      <div key={feature} className="flex items-center gap-3.5 sm:gap-4">
+                      <div key={feature} className="flex items-center gap-4">
                         <div className="flex size-9 shrink-0 items-center justify-center rounded-full bg-[#E0F2FE] sm:size-10">
                           <svg
                             width="16"
@@ -214,8 +213,7 @@ export const WhatWeDoSection: React.FC<WhatWeDoSectionProps> = ({
                             />
                           </svg>
                         </div>
-                        {/* Figma 1899:2195 — 26px / 32px, the text-tick step. */}
-                        <span className="min-w-0 break-words font-sans text-tick text-brand-cta-to">
+                        <span className="min-w-0 break-words font-sans text-base leading-[1.375rem] font-normal text-brand-cta-to xl:text-[1.625rem] xl:leading-8">
                           {feature}
                         </span>
                       </div>

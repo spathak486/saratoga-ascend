@@ -73,7 +73,7 @@ export function FederalProcurementPathwaysSection({
     >
       {/* Top Header Area (CKEditor Title & Description) */}
       {(cleanTitle || cleanDesc) && (
-        <div className="mx-auto mb-10 flex w-full max-w-[105rem] flex-col items-start xl:mb-14">
+        <div className="mx-auto mb-6 flex w-full max-w-[105rem] flex-col items-start xl:mb-14">
           {cleanTitle ? (
             <div
               className="ck-content max-w-[94.5rem] font-serif text-section font-normal tracking-tight text-[#000000] [&_p]:m-0 [&_p]:font-inherit [&_p]:text-inherit [&_h1]:m-0 [&_h1]:font-inherit [&_h1]:text-inherit [&_h2]:m-0 [&_h2]:font-inherit [&_h2]:text-inherit [&_h3]:m-0 [&_h3]:font-inherit [&_h3]:text-inherit max-xl:text-[2rem]! max-xl:leading-[2.5rem]!"
@@ -94,7 +94,7 @@ export function FederalProcurementPathwaysSection({
 
       {/* Multiple Order Landing Cards: completely dynamic from BE */}
       {displayCards.length > 0 && (
-        <div className="mx-auto flex w-full max-w-[105rem] flex-col gap-8 xl:gap-12">
+        <div className="mx-auto flex w-full max-w-[105rem] flex-col gap-2 xl:gap-12">
           {displayCards.map((card, cardIndex) => {
             const isCardOpen = expandedCardIndices.includes(cardIndex);
             const ctaLabel = card.cta?.label?.trim() || '';
@@ -104,7 +104,7 @@ export function FederalProcurementPathwaysSection({
             return (
               <div
                 key={card.documentId || card.id || `card-${cardIndex}`}
-                className="relative box-border flex w-full flex-col rounded-[1.5rem] border border-black/80 bg-gradient-to-b from-[#F1F8FE] to-[#FFFFFF] p-6 shadow-[0px_0px_20px_rgba(0,0,0,0.12)] transition-shadow duration-300 hover:shadow-[0px_4px_24px_rgba(0,0,0,0.16)] sm:rounded-[2rem] sm:p-10 xl:p-[40px_60px]"
+                className="relative box-border flex w-full flex-col rounded-[1.5rem] border border-black/80 bg-gradient-to-b from-[#F1F8FE] to-[#FFFFFF] p-3 shadow-[0px_0px_20px_rgba(0,0,0,0.12)] transition-shadow duration-300 hover:shadow-[0px_4px_24px_rgba(0,0,0,0.16)] sm:rounded-[2rem] xl:p-[40px_60px]"
               >
                 {/* Accordion Card Header */}
                 <button
@@ -116,7 +116,7 @@ export function FederalProcurementPathwaysSection({
                   <div className="flex flex-col pr-4">
                     {card.cardTitle ? (
                       <h3
-                        className="font-sans text-subtitle font-semibold text-[#000000] transition-colors group-hover:text-[#2B88D9]"
+                        className="font-sans text-subtitle font-semibold text-[#000000] transition-colors group-hover:text-[#2B88D9] max-xl:text-[1.25rem]! max-xl:leading-[1.625rem]!"
                         style={{ fontFamily: "'Google Sans Flex', sans-serif" }}
                       >
                         {card.cardTitle}
@@ -159,10 +159,10 @@ export function FederalProcurementPathwaysSection({
                 {/* Accordion Card Collapsible Body */}
                 <div
                   className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${
-                    isCardOpen ? 'mt-6 grid-rows-[1fr] opacity-100 sm:mt-8' : 'grid-rows-[0fr] opacity-0 pointer-events-none'
+                    isCardOpen ? 'mt-4 grid-rows-[1fr] opacity-100 xl:mt-8' : 'grid-rows-[0fr] opacity-0 pointer-events-none'
                   }`}
                 >
-                  <div className="overflow-hidden">
+                  <div className="min-h-0 overflow-hidden">
                     {/* Inside: Description + CTA Button Row */}
                     {(card.description || ctaLabel) && (
                       <div className="flex w-full flex-col items-start justify-between gap-6 pt-2 lg:flex-row lg:items-center">
@@ -180,7 +180,7 @@ export function FederalProcurementPathwaysSection({
                               href={ctaHref}
                               shape="square"
                               buttonVariant="cta"
-                              className="min-h-[3.5rem] px-6 text-[1.125rem] sm:min-h-[3.75rem] sm:px-7 sm:text-[1.25rem]"
+                              className="min-h-[3.5rem] px-6 text-[1.125rem] leading-[23px] sm:min-h-[3.75rem] sm:px-7 sm:text-[1.25rem] sm:leading-[1.5]"
                             >
                               {ctaLabel}
                             </CtaButton>
@@ -228,7 +228,7 @@ export function FederalProcurementPathwaysSection({
                                 <div className="flex flex-col pr-4">
                                   {item.title ? (
                                     <h4
-                                      className="font-sans text-subtitle font-semibold text-[#212121]"
+                                      className="font-sans text-subtitle font-semibold text-[#212121] max-xl:text-[1.25rem]! max-xl:leading-[1.625rem]!"
                                       style={{ fontFamily: "'Google Sans Flex', sans-serif" }}
                                     >
                                       {item.title}
@@ -251,7 +251,7 @@ export function FederalProcurementPathwaysSection({
                                     <div className="rounded-[1rem] border border-[#DAE5ED] bg-white/70 p-4 sm:p-6 xl:p-8">
                                       {item.categoryLabel ? (
                                         <h5
-                                          className="font-sans text-subtitle font-semibold text-[#212121]"
+                                          className="font-sans text-subtitle font-semibold text-[#212121] max-xl:text-[1.25rem]! max-xl:leading-[1.625rem]!"
                                           style={{ fontFamily: "'Google Sans Flex', sans-serif" }}
                                         >
                                           {item.categoryLabel}

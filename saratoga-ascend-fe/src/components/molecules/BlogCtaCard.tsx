@@ -161,7 +161,7 @@ export const BlogCtaCard: React.FC<BlogCtaCardProps> = ({
               href={finalHref}
               target={finalTarget}
               rel={finalTarget === '_blank' ? 'noopener noreferrer' : undefined}
-              className="group inline-flex min-h-[3.5rem] w-full items-center justify-center gap-3 rounded-[0.5rem] px-6 py-4 font-sans text-[1.125rem] font-medium leading-[1.5] text-white shadow-[0px_1px_2px_rgba(16,24,40,0.05)] transition-all duration-300 hover:opacity-95 hover:shadow-[0px_4px_12px_rgba(42,145,220,0.25)] sm:min-h-[3.75rem] sm:w-[13.75rem] xl:text-[1.25rem] xl:leading-[1.875rem]"
+              className="group inline-flex min-h-[3.5rem] w-full items-center justify-center gap-3 rounded-[0.5rem] px-6 py-4 font-sans text-[1.125rem] font-medium leading-[23px] text-white shadow-[0px_1px_2px_rgba(16,24,40,0.05)] transition-all duration-300 hover:opacity-95 hover:shadow-[0px_4px_12px_rgba(42,145,220,0.25)] sm:min-h-[3.75rem] sm:w-[13.75rem] md:leading-[1.5] xl:text-[1.25rem] xl:leading-[1.875rem]"
               style={{
                 background: 'linear-gradient(90.55deg, #D31E2D 0.47%, #2A91DC 102.45%)',
                 fontFamily: "'Google Sans Flex', sans-serif",
@@ -238,7 +238,7 @@ export const BlogCtaCard: React.FC<BlogCtaCardProps> = ({
             href={finalHref}
             target={finalTarget}
             rel={finalTarget === '_blank' ? 'noopener noreferrer' : undefined}
-            className="group inline-flex items-center justify-center gap-3 px-6 py-4 rounded-[0.5rem] text-white font-sans font-medium text-[1.125rem] xl:text-[1.25rem] leading-[1.875rem] transition-all duration-300 hover:opacity-95 shadow-[0px_1px_2px_rgba(16,24,40,0.05)] w-full sm:w-auto min-h-[3.75rem]"
+            className="group inline-flex items-center justify-center gap-3 px-6 py-4 rounded-[0.5rem] text-white font-sans font-medium text-[1.125rem] leading-[23px] md:leading-[1.875rem] xl:text-[1.25rem] transition-all duration-300 hover:opacity-95 shadow-[0px_1px_2px_rgba(16,24,40,0.05)] w-full sm:w-auto min-h-[3.75rem]"
             style={{
               background: 'linear-gradient(90.55deg, #D31E2D 0.47%, #2A91DC 102.45%)',
               fontFamily: "'Google Sans Flex', sans-serif",

@@ -108,7 +108,7 @@ export function WorkforceSupportSection({
   return (
     <section
       aria-label={title || 'Workforce support where it matters most.'}
-      className="relative mx-auto w-full max-w-[120rem] overflow-hidden bg-[#FAFAFA] px-page py-5 xl:py-[40px] max-sm:px-6!"
+      className="relative mx-auto w-full max-w-[120rem] overflow-hidden bg-[#FAFAFA] px-page py-5 max-sm:px-6! xl:py-[40px]"
     >
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
         <GlobalImage
@@ -126,7 +126,6 @@ export function WorkforceSupportSection({
         <div className="mb-10 xl:mb-[3.75rem] max-w-[83.5rem]">
           <h2
             className="font-serif text-section font-normal tracking-tight text-black max-xl:text-[2rem] max-xl:leading-[2.5rem] [&_p]:m-0 [&_p]:font-[inherit] [&_p]:leading-[inherit] [&_p]:text-inherit"
-            style={{ fontFamily: "'DM Serif Text', serif" }}
           >
             <span dangerouslySetInnerHTML={{ __html: cleanHeadingHtml(title ?? '') }} />
           </h2>

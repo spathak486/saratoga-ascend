@@ -264,13 +264,12 @@ export function WorkforceDeliverySection({
   return (
     <section
       aria-label={title || 'Workforce delivery built on accountability.'}
-      className="relative mx-auto w-full max-w-[120rem] bg-white py-5 xl:py-[40px] px-page overflow-hidden max-sm:px-6!"
+      className="relative mx-auto w-full max-w-[120rem] bg-white px-page py-5 max-sm:px-6! xl:py-[40px] overflow-hidden"
     >
       {/* Header Container (Group 2085665728: fluid clamp matching standard design system) */}
       <div className="mb-10 w-full max-w-[84.625rem] xl:mb-[3.75rem]">
         <h2
           className="font-serif text-section font-normal tracking-tight text-black max-xl:text-[2rem] max-xl:leading-[2.5rem] [&_p]:m-0 [&_p]:font-[inherit] [&_p]:leading-[inherit] [&_p]:text-inherit"
-          style={{ fontFamily: "'DM Serif Text', serif" }}
         >
           <span dangerouslySetInnerHTML={{ __html: cleanHeadingHtml(title ?? '') }} />
         </h2>

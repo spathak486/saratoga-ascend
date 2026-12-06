@@ -265,7 +265,7 @@ export const JobsBySpecialitySection: React.FC<JobsBySpecialitySectionProps> = (
         {(displayTitle || displayDescription) && (
           <div className="flex w-full flex-col gap-[0.75rem] items-start justify-center">
             {displayTitle && (
-              <h2 className="font-serif text-section font-normal text-black max-xl:text-[2rem] max-xl:leading-[2.5rem] [&_p]:m-0 [&_p]:font-[inherit] [&_p]:leading-[inherit] [&_p]:text-inherit">
+              <h2 className="font-serif text-section font-normal text-brand-cta-from max-xl:text-[2rem] max-xl:leading-[2.5rem] [&_p]:m-0 [&_p]:font-[inherit] [&_p]:leading-[inherit] [&_p]:text-inherit">
                 <span dangerouslySetInnerHTML={{ __html: cleanHeadingHtml(displayTitle) }} />
               </h2>
             )}
@@ -298,7 +298,7 @@ export const JobsBySpecialitySection: React.FC<JobsBySpecialitySectionProps> = (
             </div>
 
             {/* Left Content Area (Figma Frame 767 / Frame 768: left 40px, width 718px, gap 30px) */}
-            <div className="relative z-10 flex h-full w-full max-w-full lg:w-[44.875rem] lg:max-w-[45vw] xl:max-w-[44.875rem] flex-col justify-center gap-[1.875rem] px-6 py-8 sm:px-10 lg:pl-[2.5rem] lg:pr-4 lg:py-[1.25rem]">
+            <div className="relative z-10 flex h-full w-full max-w-full lg:w-[44.875rem] lg:max-w-[45vw] xl:max-w-[44.875rem] flex-col justify-center gap-[1.875rem] px-6 py-8 sm:px-10 lg:pl-[5rem] lg:pr-4 lg:py-[1.25rem]">
               <motion.div
                 key={`slide-content-${safeIndex}`}
                 initial={{ opacity: 0, y: 8 }}
@@ -308,7 +308,7 @@ export const JobsBySpecialitySection: React.FC<JobsBySpecialitySectionProps> = (
               >
                 {/* Frame 768: Title + Role Subtitle */}
                 <div className="flex flex-col gap-3 sm:gap-4 lg:gap-[1.875rem]">
-                  <h3 className="font-serif text-[clamp(2.25rem,1.8rem+3vw,5.625rem)] font-normal text-[#FFFEFE] break-words max-xl:text-[2rem]! max-xl:leading-[2.5rem]!">
+                  <h3 className="font-serif text-hero font-normal tracking-normal text-[#FFFEFE] break-words max-xl:text-[2rem]! max-xl:leading-[2.5rem]!">
                     {currentSlide.name}
                   </h3>
                   {currentSlide.roleTitle && (
@@ -330,7 +330,7 @@ export const JobsBySpecialitySection: React.FC<JobsBySpecialitySectionProps> = (
               <div className="flex w-full justify-center lg:justify-start">
                 <Link
                   href={currentSlide.ctaHref || `/careers/search-jobs?speciality=${currentSlide.slug}`}
-                  className="inline-flex h-auto min-h-[3.25rem] sm:min-h-[3.75rem] min-w-[10rem] sm:min-w-[11.25rem] max-w-full items-center justify-center rounded-full bg-[#2A91DC] px-6 py-3.5 sm:py-4 text-center font-sans text-[1.125rem] sm:text-[1.25rem] font-medium leading-[1.5] text-white whitespace-normal sm:whitespace-nowrap shadow-[0px_1px_2px_0px_rgba(16,24,40,0.05)] transition-colors hover:bg-[#1E74C0] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                  className="inline-flex h-auto min-h-[3.25rem] sm:min-h-[3.75rem] min-w-[10rem] sm:min-w-[11.25rem] max-w-full items-center justify-center rounded-full bg-[#2A91DC] px-6 py-3.5 sm:py-4 text-center font-sans text-[1.125rem] leading-[23px] sm:text-[1.25rem] sm:leading-[1.5] font-medium text-white whitespace-normal sm:whitespace-nowrap shadow-[0px_1px_2px_0px_rgba(16,24,40,0.05)] transition-colors hover:bg-[#1E74C0] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                 >
                   {currentSlide.ctaLabel || 'Explore Jobs'}
                 </Link>
@@ -366,13 +366,13 @@ export const JobsBySpecialitySection: React.FC<JobsBySpecialitySectionProps> = (
             </div>
 
             {/* Doctor Cutout (Figma node I1899:2261;123:7655: w: 700px, h: 1068px, bottom: 0) */}
-            <div className="pointer-events-none absolute bottom-0 right-0 top-0 hidden lg:block w-[43.75rem] max-w-[45vw] z-10 overflow-hidden">
+            <div className="pointer-events-none absolute bottom-0 top-0 z-10 hidden items-end justify-center overflow-hidden lg:flex lg:left-1/2 lg:right-[5rem]">
               <motion.div
                 key={`doctor-${safeIndex}`}
                 initial={{ opacity: 0, x: 20 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-                className="relative size-full"
+                className="relative h-full w-[43.75rem] max-w-full"
               >
                 <Image
                   src={doctorSrc}
@@ -405,7 +405,7 @@ export const JobsBySpecialitySection: React.FC<JobsBySpecialitySectionProps> = (
                 type="button"
                 onClick={() => step(1)}
                 aria-label="Next speciality slide"
-                className={`${SPECIALITY_ARROW} right-4 sm:right-6 lg:right-[2.5rem]`}
+                className={`${SPECIALITY_ARROW} right-4 sm:right-6 lg:right-[5rem]`}
               >
                 <span aria-hidden="true" className={SPECIALITY_ARROW_FILL} />
                 <svg className="relative z-10 size-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">

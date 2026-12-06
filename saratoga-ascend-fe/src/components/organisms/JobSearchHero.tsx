@@ -108,7 +108,7 @@ export const JobSearchHero: React.FC<JobSearchHeroProps> = ({
   return (
     <section
       aria-label={stripHtml(title)}
-      className="relative w-full max-w-[120rem] mx-auto min-h-[35rem] md:min-h-[40rem] xl:min-h-[45.1875rem] overflow-hidden flex items-center bg-[#EAF4FB]"
+      className="relative mx-auto flex min-h-hero-min w-full max-w-[120rem] items-center overflow-hidden bg-[#EAF4FB]"
     >
       {/* Background Image */}
       <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
@@ -140,7 +140,7 @@ export const JobSearchHero: React.FC<JobSearchHeroProps> = ({
           </h1>
 
           {/* Subtitle / Lede: Google Sans Flex, 24px on desktop, 16/22 below xl */}
-          <p className="mt-4 max-w-[37.4375rem] font-sans text-body-lg font-normal text-[#022E4C] max-xl:text-[1.25rem]! max-xl:font-normal! max-xl:leading-[1.625rem]! sm:mt-6 xl:font-medium">
+          <p className="mt-4 max-w-[37.4375rem] font-sans text-body-lg text-[#022E4C] max-xl:text-[1.25rem]! max-xl:font-normal! max-xl:leading-[1.625rem]! sm:mt-6 xl:font-medium">
             {stripHtml(description)}
           </p>
 
