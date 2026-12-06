@@ -109,19 +109,17 @@ export function ServiceLifecycleSection({
   return (
     <section
       aria-label={`${title || 'Healthcare Workforce Solutions'} ${subtitle || 'Across the Service Lifecycle'}`.trim()}
-      className="relative mx-auto flex w-full max-w-[120rem] flex-col items-center overflow-hidden bg-[#FAFAFA] px-6 py-5 xl:py-[40px] sm:px-8 xl:px-[7.5rem]"
+      className="relative mx-auto flex w-full max-w-[120rem] flex-col items-center overflow-hidden bg-[#FAFAFA] px-6 py-5 sm:px-8 xl:px-[7.5rem] xl:py-[40px]"
     >
       <div className="mx-auto mb-8 flex w-full max-w-[71.3125rem] flex-col items-center text-center xl:mb-12">
         <h2
-          className="max-w-[69.3125rem] font-serif text-section font-normal tracking-normal text-black max-xl:text-[2rem] max-xl:leading-[2.5rem] [&_p]:m-0 [&_p]:font-[inherit] [&_p]:leading-[inherit] [&_p]:text-inherit"
-          style={{ fontFamily: "'DM Serif Text', serif" }}
+          className="max-w-[69.3125rem] font-serif text-section font-normal tracking-normal text-brand-red max-xl:text-[2rem] max-xl:leading-[2.5rem] [&_p]:m-0 [&_p]:font-[inherit] [&_p]:leading-[inherit] [&_p]:text-inherit"
         >
           <span dangerouslySetInnerHTML={{ __html: cleanHeadingHtml(title) }} />
         </h2>
         {subtitle ? (
           <h3
             className="mt-1 max-w-[69.3125rem] font-serif text-section font-normal tracking-normal text-[#000000] max-xl:text-[2rem] max-xl:leading-[2.5rem]"
-            style={{ fontFamily: "'DM Serif Text', serif" }}
           >
             {stripHtml(subtitle)}
           </h3>
@@ -132,7 +130,6 @@ export function ServiceLifecycleSection({
             size="sectionLead"
             tone="inherit"
             className="mt-3 max-w-[71.3125rem] min-[120rem]:leading-[2.5rem] text-[#212121] max-xl:text-base max-xl:leading-[1.375rem]"
-            style={{ fontFamily: "'Google Sans Flex', sans-serif" }}
           >
             {stripHtml(description)}
           </Text>
@@ -155,12 +152,11 @@ export function ServiceLifecycleSection({
                       key={key}
                       type="button"
                       onClick={() => setActiveId(key)}
-                      className={`box-border flex h-auto min-h-[3.25rem] max-w-full cursor-pointer items-center justify-center rounded-[1rem] px-6 py-2.5 text-center text-[1rem] font-medium leading-none transition-all duration-300 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#022542] motion-reduce:transition-none sm:h-[3.5rem] sm:whitespace-nowrap sm:text-[1.125rem] xl:text-[1.25rem] ${
+                      className={`box-border flex h-auto min-h-[3.25rem] max-w-full cursor-pointer items-center justify-center rounded-[1rem] px-6 py-2.5 text-center font-sans text-[1rem] font-medium leading-none transition-all duration-300 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#022542] motion-reduce:transition-none sm:h-[3.5rem] sm:whitespace-nowrap sm:text-[1.125rem] sm:leading-[23px] md:leading-none xl:text-[1.25rem] ${
                         selected
                           ? 'border-2 border-[#2B88D9] bg-[#EEF7FE] text-[#2B88D9] font-bold shadow-[0px_4px_12px_rgba(43,136,217,0.12)]'
                           : 'border border-[#DAE5ED] bg-white text-[#2F2F2F] hover:border-[#95C3EC] hover:bg-[#F9FBFE]'
                       }`}
-                      style={{ fontFamily: "'Google Sans Flex', sans-serif" }}
                     >
                       {stripHtml(tab.label)}
                     </button>
@@ -178,14 +174,12 @@ export function ServiceLifecycleSection({
               <div className="mb-6 xl:mb-[clamp(1.25rem,1rem+0.5vw,1.75rem)]">
                 <h3
                   className="font-serif text-[clamp(1.75rem,1.3rem+1.2vw,2.5rem)] font-normal text-[#022542]"
-                  style={{ fontFamily: "'DM Serif Text', serif" }}
                 >
                   {stripHtml(active.heading)}
                 </h3>
                 <span className="mt-3 mb-4 block h-[1px] w-[10.9rem] max-w-full bg-[#022542]" aria-hidden="true" />
                 <p
                   className="max-w-[55.6875rem] font-sans text-[clamp(1rem,0.85rem+0.4vw,1.5rem)] font-normal text-[#000000]"
-                  style={{ fontFamily: "'Google Sans Flex', sans-serif" }}
                 >
                   {stripHtml(active.subheading)}
                 </p>
@@ -194,7 +188,6 @@ export function ServiceLifecycleSection({
                 <span className="h-[1.4375rem] w-[0.375rem] rounded-[0.375rem] bg-[#006CAF]" />
                 <h4
                   className="font-sans text-[clamp(1.125rem,0.95rem+0.35vw,1.375rem)] font-semibold text-[#000000]"
-                  style={{ fontFamily: "'Google Sans Flex', sans-serif" }}
                 >
                   {stripHtml(active.categoriesLabel) || 'Workforce categories'}
                 </h4>
@@ -209,20 +202,17 @@ export function ServiceLifecycleSection({
                     <div className="flex items-start gap-2.5">
                       <span
                         className="shrink-0 font-sans text-[clamp(1.125rem,0.95rem+0.35vw,1.375rem)] font-semibold text-[#2B88D9]"
-                        style={{ fontFamily: "'Google Sans Flex', sans-serif" }}
                       >
                         {category.number || (index < 9 ? `0${index + 1}` : `${index + 1}`)}
                       </span>
                       <h5
                         className="font-sans text-[clamp(1.125rem,0.95rem+0.35vw,1.375rem)] font-semibold text-[#2B88D9]"
-                        style={{ fontFamily: "'Google Sans Flex', sans-serif" }}
                       >
                         {stripHtml(category.title)}
                       </h5>
                     </div>
                     <p
                       className="mt-2.5 font-sans text-[clamp(0.875rem,0.78rem+0.3vw,1.25rem)] font-normal text-[#000000]"
-                      style={{ fontFamily: "'Google Sans Flex', sans-serif" }}
                     >
                       {stripHtml(category.description)}
                     </p>
@@ -249,7 +239,6 @@ export function ServiceLifecycleSection({
                   <span className="h-[1.4375rem] w-[0.375rem] rounded-[0.375rem] bg-[#006CAF]" />
                   <h4
                     className="font-sans text-[clamp(1.125rem,0.95rem+0.35vw,1.375rem)] font-semibold text-[#000000]"
-                    style={{ fontFamily: "'Google Sans Flex', sans-serif" }}
                   >
                     {stripHtml(active.supportAreasLabel) || 'Support areas'}
                   </h4>
@@ -264,7 +253,6 @@ export function ServiceLifecycleSection({
                       </span>
                       <span
                         className="font-sans text-[clamp(0.8125rem,0.75rem+0.15vw,0.875rem)] font-normal text-[#000000]"
-                        style={{ fontFamily: "'Google Sans Flex', sans-serif" }}
                       >
                         {area}
                       </span>
@@ -281,8 +269,7 @@ export function ServiceLifecycleSection({
               variant="unstyled"
               target={active.cta?.target === '_blank' || active.cta?.isExternal ? '_blank' : '_self'}
               isExternal={Boolean(active.cta?.isExternal)}
-              className="group inline-flex cursor-pointer items-center justify-center gap-3 rounded-[0.5rem] border border-[#0C2A4F] px-6 py-4 text-[1.125rem] font-medium leading-[1.875rem] text-[#0C2A4F] transition-all duration-300 hover:bg-[#0C2A4F] hover:text-white active:scale-95 sm:text-[1.25rem]"
-              style={{ fontFamily: "'Google Sans Flex', sans-serif" }}
+              className="btn-hover-cta group inline-flex cursor-pointer items-center justify-center gap-3 rounded-[0.5rem] border border-[#0C2A4F] px-6 py-4 font-sans text-[1.125rem] font-medium leading-[23px] text-[#0C2A4F] transition-all duration-300 active:scale-95 motion-reduce:transition-none sm:text-[1.25rem] sm:leading-[1.875rem]"
               rightIcon={
                 <svg
                   className="h-5 w-5 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"

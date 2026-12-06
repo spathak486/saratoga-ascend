@@ -122,7 +122,7 @@ export const PastPerformanceSection: React.FC<PastPerformanceSectionProps> = ({
                 level={2}
                 size="section"
                 tone="inherit"
-                className="text-black max-xl:text-[2rem] max-xl:leading-[2.5rem] [&_p]:m-0 [&_p]:font-[inherit] [&_p]:leading-[inherit] [&_p]:text-inherit"
+                className="text-brand-cta-from max-xl:text-[2rem] max-xl:leading-[2.5rem] [&_p]:m-0 [&_p]:font-[inherit] [&_p]:leading-[inherit] [&_p]:text-inherit"
               >
                 <span dangerouslySetInnerHTML={{ __html: cleanHeadingHtml(heading) }} />
               </Heading>

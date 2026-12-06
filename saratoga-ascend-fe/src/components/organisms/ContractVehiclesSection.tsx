@@ -115,7 +115,7 @@ export const ContractVehiclesSection: React.FC<ContractVehiclesSectionProps> = (
             description={description || ''}
             wide
             titleTone="inherit"
-            titleClassName="max-xl:text-[2rem]! max-xl:leading-[2.5rem]!"
+            titleClassName="text-brand-cta-from max-xl:text-[2rem]! max-xl:leading-[2.5rem]!"
             descriptionSize="sectionLead"
             descriptionClassName="max-xl:text-base! max-xl:leading-[1.375rem]!"
             className="gap-3"

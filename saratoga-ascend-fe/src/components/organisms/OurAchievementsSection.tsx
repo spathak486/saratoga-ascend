@@ -453,7 +453,7 @@ export const OurAchievementsSection: React.FC<OurAchievementsSectionProps> = ({
             ) : null}
             {/* Stats Counter Section for Mobile / Tablet */}
             {resolvedStats.length > 0 && (
-              <div ref={mobileStatsRef} className="mt-12 w-full pt-8 border-t border-white/20">
+              <div ref={mobileStatsRef} className="mt-10 w-full border-t border-white/20">
                 <dl className="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-4 sm:gap-6 text-center">
                   {resolvedStats.map((stat, idx) => (
                     <div key={`m-stat-${stat.label}-${idx}`} className="flex flex-col items-center">

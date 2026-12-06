@@ -81,17 +81,17 @@ export function ExploreEnvironmentsSection({
           return (
             <div
               key={card.id ?? card.documentId ?? `env-card-${idx}`}
-              className="relative flex min-h-[16.25rem] flex-col overflow-hidden rounded-[1.746625rem] border-[1.747px] border-[#D7E2EB] bg-[#F2F7FA] px-[clamp(1.25rem,2vw,2.2875rem)] py-[clamp(1.5rem,2vw,2.1875rem)] transition-[border-color,box-shadow] duration-300 hover:border-[#95C3EC] hover:shadow-lg motion-reduce:transition-none xl:min-h-[17.6875rem]"
+              className="relative flex min-h-0 flex-col overflow-hidden rounded-[1.746625rem] border-[1.747px] border-[#D7E2EB] bg-[#F2F7FA] px-5 py-5 transition-[border-color,box-shadow] duration-300 hover:border-[#95C3EC] hover:shadow-lg motion-reduce:transition-none xl:min-h-[17.6875rem] xl:px-[clamp(1.25rem,2vw,2.2875rem)] xl:py-[clamp(1.5rem,2vw,2.1875rem)]"
             >
               <span
-                className="pointer-events-none absolute top-0 right-[clamp(0.25rem,1.5vw,1rem)] z-0 select-none font-serif text-[clamp(4.5rem,6.1046vw,7.325625rem)] font-normal leading-[1.2] text-brand-sky opacity-10"
+                className="pointer-events-none absolute top-4 right-4 z-0 select-none font-serif text-[3rem] font-normal leading-none text-brand-sky opacity-10 xl:top-0 xl:right-[clamp(0.25rem,1.5vw,1rem)] xl:text-[clamp(4.5rem,6.1046vw,7.325625rem)] xl:leading-[1.2]"
                 aria-hidden="true"
               >
                 {stepNumber}
               </span>
 
-              <div className="relative z-10 flex min-w-0 flex-1 flex-col pr-[clamp(3.5rem,8vw,7.5rem)]">
-                <div className="flex min-w-0 items-center gap-7">
+              <div className="relative z-10 flex min-w-0 flex-1 flex-col xl:pr-[clamp(3.5rem,8vw,7.5rem)]">
+                <div className="flex min-w-0 items-start gap-3 pr-16 xl:items-center xl:gap-7 xl:pr-0">
                   <GlobalImage
                     src="/images/explore-environments/star.svg"
                     alt=""
@@ -99,7 +99,7 @@ export function ExploreEnvironmentsSection({
                     height={20.632}
                     unoptimized
                     className="object-contain"
-                    containerClassName="shrink-0 bg-transparent"
+                    containerClassName="mt-1 shrink-0 bg-transparent xl:mt-0"
                   />
                   {card.title && (
                     <Heading
@@ -114,18 +114,18 @@ export function ExploreEnvironmentsSection({
                 </div>
 
                 {card.description && (
-                  <p className="mt-[1.625rem] max-w-[43.75rem] pl-[calc(1.2895rem+1.75rem)] font-sans text-card-copy font-normal text-black max-xl:text-base! max-xl:leading-[1.375rem]! xl:leading-[2.5rem]!">
+                  <p className="mt-4 max-w-[43.75rem] font-sans text-card-copy font-normal text-black max-xl:text-base! max-xl:leading-[1.375rem]! xl:mt-[1.625rem] xl:pl-[calc(1.2895rem+1.75rem)] xl:leading-[2.5rem]!">
                     {stripHtml(card.description)}
                   </p>
                 )}
 
                 {actionText && (
-                  <div className="mt-auto pt-6 pl-[calc(1.2895rem+1.75rem)]">
+                  <div className="mt-auto pt-5 xl:pt-6 xl:pl-[calc(1.2895rem+1.75rem)]">
                     <a
                       href={targetHref}
                       className="group inline-flex items-start gap-3 text-brand-sky transition-colors duration-200 hover:text-brand-navy focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-sky motion-reduce:transition-none"
                     >
-                      <span className="font-sans text-[clamp(1.125rem,1rem+0.4167vw,1.5rem)] font-semibold leading-[calc(5/3)]">
+                      <span className="font-sans text-base font-semibold leading-[1.375rem] xl:text-[clamp(1.125rem,1rem+0.4167vw,1.5rem)] xl:leading-[calc(5/3)]">
                         {actionText}
                       </span>
                       <span

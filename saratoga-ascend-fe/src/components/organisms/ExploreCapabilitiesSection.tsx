@@ -217,7 +217,7 @@ export function ExploreCapabilitiesSection({
   return (
     <section
       aria-label={title || 'Explore more Saratoga Ascend capabilities.'}
-      className="relative mx-auto w-full max-w-[120rem] overflow-hidden bg-[#FAFAFA] px-page py-5 xl:py-[40px] max-sm:px-6!"
+      className="relative mx-auto w-full max-w-[120rem] overflow-hidden bg-[#FAFAFA] px-page py-5 max-sm:px-6! xl:py-[40px]"
     >
       {/* Title + carousel controls — Figma title y=80, cards y=226 → 60px gap after 86px title */}
       <div className="mx-auto mb-10 flex max-w-[105rem] flex-col gap-6 xl:mb-[3.75rem] lg:flex-row lg:items-end lg:justify-between">
