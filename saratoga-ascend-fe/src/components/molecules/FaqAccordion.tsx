@@ -95,7 +95,7 @@ export const FaqAccordion: React.FC<FaqAccordionProps> = ({
               }`}
             >
               <div className="overflow-hidden">
-                <div className="px-5 pb-5 font-sans text-[clamp(1rem,1.25vw,1.5rem)] leading-[1.5] text-slate-body md:px-[1.5625rem] md:pb-5 xl:px-[2.5625rem]">
+                <div className="px-5 pb-5 font-sans font-normal tracking-normal text-[clamp(1rem,1.25vw,1.5rem)] leading-[1.5] text-slate-body md:px-[1.5625rem] md:pb-5 xl:px-[2.5625rem] xl:text-[1.25rem] xl:leading-[1.5625rem]">
                   {item.answer}
                 </div>
               </div>

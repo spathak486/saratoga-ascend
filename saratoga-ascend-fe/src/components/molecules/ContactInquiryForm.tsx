@@ -315,7 +315,7 @@ export const ContactInquiryForm: React.FC<ContactInquiryFormProps> = ({
       <button
         type="submit"
         disabled={state.status === 'submitting'}
-        className="group flex h-[3.75rem] w-full items-center justify-center gap-3 rounded-[0.5rem] bg-cta-gradient px-6 py-4 font-sans text-[1.125rem] font-bold text-white shadow-[0_1px_2px_rgba(16,24,40,0.05)] transition-opacity duration-200 hover:opacity-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B88D9] disabled:opacity-60 cursor-pointer"
+        className="group flex h-[3.75rem] w-full items-center justify-center gap-3 rounded-[0.5rem] bg-cta-gradient px-6 py-4 font-sans text-[1.125rem] leading-[23px] md:leading-[1.5] font-bold text-white shadow-[0_1px_2px_rgba(16,24,40,0.05)] transition-opacity duration-200 hover:opacity-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B88D9] disabled:opacity-60 cursor-pointer"
       >
         <span>{state.status === 'submitting' ? 'Submitting...' : submitLabel}</span>
         <ArrowUpRightIcon className="size-5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

@@ -203,6 +203,8 @@ function renderFaqSection(faqsRef: FaqsReference, index: number) {
 export type SectionRenderOptions = {
   /** Page-specific hero composition of the shared banner. */
   heroLayout?: 'contact' | 'about' | 'who-we-serve' | 'solutions' | 'federal';
+  /** Interior pages show Home / page title. The homepage does not. */
+  showBreadcrumb?: boolean;
   /** Page or Blog level data to fallback/bind if missing in banner */
   contextData?: {
     pageTitle?: string;
@@ -257,8 +259,8 @@ export const SECTION_REGISTRY: Record<
         readTime={ctx?.readTime}
         socialLinks={ctx?.socialLinks ?? undefined}
         breadcrumbLabel={
-          options?.heroLayout === 'who-we-serve' || options?.heroLayout === 'solutions'
-            ? ctx?.pageTitle ?? undefined
+          options?.showBreadcrumb
+            ? stripHtml(ctx?.pageTitle || ctx?.title) || undefined
             : undefined
         }
         layout={options?.heroLayout}

@@ -53,7 +53,7 @@ export const actionVariantStyles: Record<ActionVariant, string> = {
   solidNavy:
     'bg-brand-navy border-transparent text-brand-on-dark hover:opacity-90 focus-visible:outline-brand-navy',
   outlineNavy:
-    'bg-transparent border-brand-navy text-brand-navy hover:bg-brand-navy hover:text-brand-on-dark focus-visible:outline-brand-navy',
+    'btn-hover-cta bg-transparent border-brand-navy text-brand-navy focus-visible:outline-brand-navy',
   outlineLight:
     'bg-transparent border-brand-on-dark/40 text-brand-on-dark hover:bg-brand-on-dark/10 focus-visible:outline-brand-on-dark',
   ghost:

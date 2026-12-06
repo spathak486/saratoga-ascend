@@ -133,20 +133,20 @@ export const BuiltAroundMissionsSection: React.FC<BuiltAroundMissionsSectionProp
                     active ? 'bg-brand-sky text-white' : 'bg-[#F3F9FF] text-[#212121]'
                   }`}
                 >
-                  <span className="flex w-[3.625rem] shrink-0 items-center justify-center font-sans text-[2.25rem] font-bold leading-normal text-inherit">
+                  <span className="flex w-10 shrink-0 items-center justify-center font-sans text-[1.75rem] font-bold leading-none text-inherit xl:w-[3.625rem] xl:text-[2.25rem] xl:leading-normal">
                     {cardNumber}
                   </span>
 
                   <div
-                    className="h-[6.875rem] w-0 shrink-0 border-l-2 border-current lg:h-[9.25rem]"
+                    className="h-16 w-0 shrink-0 border-l-2 border-current lg:h-[9.25rem]"
                     aria-hidden="true"
                   />
 
                   <div className="flex min-w-0 flex-1 flex-col justify-center">
-                    <h3 className="mb-2 font-sans text-[1.75rem] font-bold leading-none text-inherit">
+                    <h3 className="mb-2 font-sans text-[1.25rem] font-bold leading-[1.625rem] text-inherit xl:text-[1.75rem] xl:leading-none">
                       {stripHtml(card.title)}
                     </h3>
-                    <p className="font-sans text-[1.5rem] font-light leading-10 text-inherit">
+                    <p className="font-sans text-base font-light leading-[1.375rem] text-inherit xl:text-[1.5rem] xl:leading-10">
                       {stripHtml(card.description)}
                     </p>
                   </div>
@@ -211,14 +211,14 @@ export const BuiltAroundMissionsSection: React.FC<BuiltAroundMissionsSectionProp
                 <div
                   key={card.id || `card-${idx}`}
                   tabIndex={0}
-                  className="group relative box-border flex w-full min-h-[193px] cursor-pointer items-center gap-5 rounded-[20px] border border-[#2B88D9] bg-[#F3F9FF] py-[34px] pl-5 pr-[30px] text-[#212121] shadow-[0_4px_20px_rgba(43,136,217,0.06)] transition-[background-color,box-shadow,color] duration-300 ease-out hover:bg-[#2B88D9] hover:text-white hover:shadow-[0_8px_30px_rgba(43,136,217,0.28)] focus-visible:bg-[#2B88D9] focus-visible:text-white focus-visible:shadow-[0_8px_30px_rgba(43,136,217,0.28)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-navy motion-reduce:transition-none"
+                  className="group relative box-border flex w-full min-h-0 cursor-pointer items-center gap-3 rounded-[20px] border border-[#2B88D9] bg-[#F3F9FF] py-5 pl-4 pr-4 text-[#212121] shadow-[0_4px_20px_rgba(43,136,217,0.06)] transition-[background-color,box-shadow,color] duration-300 ease-out hover:bg-[#2B88D9] hover:text-white hover:shadow-[0_8px_30px_rgba(43,136,217,0.28)] focus-visible:bg-[#2B88D9] focus-visible:text-white focus-visible:shadow-[0_8px_30px_rgba(43,136,217,0.28)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-navy motion-reduce:transition-none xl:min-h-[193px] xl:gap-5 xl:py-[34px] xl:pl-5 xl:pr-[30px]"
                 >
-                  <span className="shrink-0 font-sans text-[36px] font-bold leading-normal text-[#212121] transition-colors duration-300 group-hover:text-white group-focus-visible:text-white motion-reduce:transition-none">
+                  <span className="shrink-0 font-sans text-[1.75rem] font-bold leading-none text-[#212121] transition-colors duration-300 group-hover:text-white group-focus-visible:text-white motion-reduce:transition-none xl:text-[36px] xl:leading-normal">
                     {cardNumber}
                   </span>
 
                   <div
-                    className="h-[122px] w-0 shrink-0 border-l-2 border-[#000000] transition-colors duration-300 group-hover:border-white group-focus-visible:border-white motion-reduce:transition-none"
+                    className="h-16 w-0 shrink-0 border-l-2 border-[#000000] transition-colors duration-300 group-hover:border-white group-focus-visible:border-white motion-reduce:transition-none xl:h-[122px]"
                     aria-hidden="true"
                   />
 
@@ -228,7 +228,7 @@ export const BuiltAroundMissionsSection: React.FC<BuiltAroundMissionsSectionProp
                       size="subtitle"
                       font="sans"
                       tone="inherit"
-                      className="mb-[14px] font-sans! text-[24px]! font-bold! leading-[28px]! text-[#212121] transition-colors duration-300 group-hover:text-white group-focus-visible:text-white motion-reduce:transition-none"
+                      className="mb-2 font-sans! text-[1.25rem]! font-bold! leading-[1.625rem]! text-[#212121] transition-colors duration-300 group-hover:text-white group-focus-visible:text-white motion-reduce:transition-none xl:mb-[14px] xl:text-[24px]! xl:leading-[28px]!"
                     >
                       {stripHtml(card.title)}
                     </Heading>
@@ -236,7 +236,7 @@ export const BuiltAroundMissionsSection: React.FC<BuiltAroundMissionsSectionProp
                     <Text
                       size="body"
                       tone="inherit"
-                      className="min-w-0 break-words font-sans text-[20px]! font-light! leading-[28px]! text-[#212121] transition-colors duration-300 group-hover:text-white group-focus-visible:text-white motion-reduce:transition-none"
+                      className="min-w-0 break-words font-sans text-base! font-light! leading-[1.375rem]! text-[#212121] transition-colors duration-300 group-hover:text-white group-focus-visible:text-white motion-reduce:transition-none xl:text-[20px]! xl:leading-[28px]!"
                     >
                       {stripHtml(card.description)}
                     </Text>
