@@ -41,5 +41,13 @@ export function cleanHeadingHtml(html?: any): string {
   str = str.replace(/<\/\s*(p|div|h[1-6])\s*>$/i, '');
   // Support {{highlighted}} marker syntax alongside CKEditor rich text
   str = str.replace(/\{\{(.*?)\}\}/g, '<span style="color:#D31E2D;">$1</span>');
+  // Navy title color becomes the heading color. Red accents stay.
+  str = str.replace(/\sstyle=(['"])([\s\S]*?)\1/gi, (_match, quote: string, styles: string) => {
+    const next = styles
+      .replace(/(?:^|;)\s*color\s*:\s*(?:#022e4c|rgb\(\s*2\s*,\s*46\s*,\s*76\s*\)|rgba\(\s*2\s*,\s*46\s*,\s*76\s*,[^)]+\))\s*/gi, '')
+      .replace(/^\s*;+\s*|\s*;+\s*$/g, '')
+      .trim();
+    return next ? ` style=${quote}${next}${quote}` : '';
+  });
   return str.trim();
 }

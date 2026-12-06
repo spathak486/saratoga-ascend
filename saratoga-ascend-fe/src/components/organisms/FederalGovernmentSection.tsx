@@ -60,14 +60,13 @@ function cleanHeadingHtml(html: string): string {
 }
 
 /**
- * Cards pin below the header and share one top, so a tall card is not pushed
- * up on its own. Each card already covered sits one peek lower, which leaves
- * its link and photo visible under the card scrolling over it. Left edges
- * step in by 37.33px. The whole stack then leaves together.
+ * Stuck cards share one top under the header. A taller card behind the
+ * current one is clipped to the current card, so bottoms do not fan out
+ * over the next section. Left edges step in by 37.33px. The stack leaves
+ * together as the section ends.
  */
 const STACK_LEFT_BASE_PX = 0;
 const STACK_STEP_PX = 37.333;
-const STACK_PEEK_PX = 200;
 const STACK_TOP_FALLBACK_PX = 114;
 
 function headerClearance() {
@@ -95,6 +94,7 @@ type CardPin = {
   left: number;
   width: number;
   height: number;
+  maxHeight: number;
 };
 
 function pinsEqual(current: CardPin[], next: CardPin[]) {
@@ -106,7 +106,8 @@ function pinsEqual(current: CardPin[], next: CardPin[]) {
       Math.abs(pin.top - other.top) < 0.5 &&
       Math.abs(pin.left - other.left) < 0.5 &&
       Math.abs(pin.width - other.width) < 0.5 &&
-      Math.abs(pin.height - other.height) < 0.5
+      Math.abs(pin.height - other.height) < 0.5 &&
+      Math.abs(pin.maxHeight - other.maxHeight) < 0.5
     );
   });
 }
@@ -158,6 +159,7 @@ function OverviewCard({
               top: pin.top,
               left: pin.left,
               width: pin.width,
+              maxHeight: pin.maxHeight > 0 ? pin.maxHeight : undefined,
               zIndex: index + 1,
               background:
                 'linear-gradient(90deg, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.8)), #91CCFF',
@@ -303,9 +305,8 @@ function CardStack({ slides }: { slides: FederalGovernmentCard[] }) {
       const section = sectionRef.current;
       if (!section) return;
       const count = slides.length;
-      const heights = cardNodes.current.map((node) => node?.offsetHeight ?? 0);
+      const heights = cardNodes.current.map((node) => node?.scrollHeight ?? 0);
       const clearance = headerClearance();
-      const peek = count > 1 ? STACK_PEEK_PX : 0;
       let front = -1;
       for (let index = 0; index < count; index += 1) {
         const frame = frames.current[index];
@@ -313,24 +314,26 @@ function CardStack({ slides }: { slides: FederalGovernmentCard[] }) {
         if (frame.getBoundingClientRect().top <= clearance + 1) front = index;
       }
 
-      const anchor = clearance + (heights[Math.max(front, 0)] || 0) + (front > 0 ? peek : 0);
+      const frontHeight = heights[Math.max(front, 0)] || 0;
+      const anchor = clearance + frontHeight;
       const release = Math.max(0, anchor - section.getBoundingClientRect().bottom);
+      const top = clearance - release;
 
       const next: CardPin[] = slides.map((_, index) => {
         const frame = frames.current[index];
         const stackLeft = STACK_LEFT_BASE_PX + STACK_STEP_PX * index;
         const height = heights[index] || 0;
-        const top = clearance + (front > index ? peek : 0) - release;
+        const maxHeight = front > index ? frontHeight : 0;
         if (!frame) {
-          return { mode: 'flow', top, left: 0, width: 0, height };
+          return { mode: 'flow', top, left: 0, width: 0, height, maxHeight: 0 };
         }
         const frameRect = frame.getBoundingClientRect();
         const width = Math.max(0, frame.clientWidth - stackLeft);
         const left = frameRect.left + stackLeft;
         if (front >= index && frameRect.top <= clearance + 1) {
-          return { mode: 'fixed', top, left, width, height };
+          return { mode: 'fixed', top, left, width, height, maxHeight };
         }
-        return { mode: 'flow', top, left, width, height };
+        return { mode: 'flow', top, left, width, height, maxHeight: 0 };
       });
 
       setPins((current) => (pinsEqual(current, next) ? current : next));
@@ -363,11 +366,7 @@ function CardStack({ slides }: { slides: FederalGovernmentCard[] }) {
   }, [slides.length]);
 
   return (
-    <div
-      ref={sectionRef}
-      className="relative w-full"
-      style={slides.length > 1 ? { paddingBottom: STACK_PEEK_PX } : undefined}
-    >
+    <div ref={sectionRef} className="relative w-full">
       {slides.map((card, index) => (
         <OverviewCard
           key={card.documentId || card.id || `${stripHtml(card.title)}-${index}`}

@@ -1,4 +1,5 @@
 .cursor/
+.cursor/agents/
 
 # Local AI verification scratch: screenshots, headless Chrome profiles, one-off scripts
 tmp-*/

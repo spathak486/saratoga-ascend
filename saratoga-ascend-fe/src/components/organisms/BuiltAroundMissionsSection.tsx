@@ -1,7 +1,7 @@
 'use client';
 
 import { stripHtml } from '@/lib/utils/text';
-import React from 'react';
+import React, { useState } from 'react';
 import { cleanHeadingHtml } from '@/lib/utils/text';
 import { Heading, Text } from '@/components/atoms';
 
@@ -32,6 +32,8 @@ export const BuiltAroundMissionsSection: React.FC<BuiltAroundMissionsSectionProp
   calloutText,
   cards,
 }) => {
+  const [activeCard, setActiveCard] = useState<number | null>(null);
+
   if (!cards || cards.length === 0) {
     return null;
   }
@@ -117,49 +119,36 @@ export const BuiltAroundMissionsSection: React.FC<BuiltAroundMissionsSectionProp
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-7 lg:gap-8 xl:gap-[1.875rem] w-full max-w-[101.125rem]">
             {cards.map((card, idx) => {
               const cardNumber = card.number || `0${idx + 1}`;
+              const active = activeCard === idx;
 
               return (
-                /* Frame 2147226435 / Frame 2147226437 / Frame 2147226438 / Frame 2147226439:
-                   width: 794px, height: 232px, padding: 34px 30px 34px 20px, border-radius: 20px, border: 1px solid #2B88D9 */
                 <div
                   key={card.id || `card-${idx}`}
                   tabIndex={0}
-                  className="group box-border relative flex items-center gap-[1.1875rem] p-5 sm:p-6 lg:py-[2.125rem] lg:pl-[1.25rem] lg:pr-[1.875rem] w-full max-w-[49.625rem] min-h-[11.875rem] lg:h-[14.5rem] rounded-[1.25rem] border border-[#2B88D9] bg-[#F3F9FF] text-[#212121] shadow-[0_4px_20px_rgba(43,136,217,0.06)] transition-[background-color,box-shadow,color] duration-300 ease-out hover:bg-[#2B88D9] hover:text-white hover:shadow-[0_8px_30px_rgba(43,136,217,0.25)] focus-visible:bg-[#2B88D9] focus-visible:text-white focus-visible:shadow-[0_8px_30px_rgba(43,136,217,0.25)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-navy motion-reduce:transition-none"
+                  onMouseEnter={() => setActiveCard(idx)}
+                  onMouseLeave={() => setActiveCard(null)}
+                  onFocus={() => setActiveCard(idx)}
+                  onBlur={() => setActiveCard(null)}
+                  className={`box-border flex w-full max-w-[49.625rem] cursor-pointer items-center gap-[1.1875rem] rounded-[1.25rem] border border-brand-sky py-6 pl-5 pr-5 transition-colors duration-300 ease-out focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-navy motion-reduce:transition-none sm:py-[2.125rem] sm:pr-[1.875rem] lg:min-h-[14.5rem] ${
+                    active ? 'bg-brand-sky text-white' : 'bg-[#F3F9FF] text-[#212121]'
+                  }`}
                 >
-                  {/* Left Number: Outfit, 700, 36px, line-height: 45px (width: 58px) */}
-                  <div className="shrink-0 flex items-center justify-center w-[3.625rem]">
-                    <span className="font-['Outfit',sans-serif] font-bold text-3xl lg:text-[2.25rem] leading-[2.8125rem] text-[#212121] transition-colors duration-300 group-hover:text-white group-focus-visible:text-white motion-reduce:transition-none">
-                      {cardNumber}
-                    </span>
-                  </div>
+                  <span className="flex w-[3.625rem] shrink-0 items-center justify-center font-sans text-[2.25rem] font-bold leading-normal text-inherit">
+                    {cardNumber}
+                  </span>
 
-                  {/* Vertical Divider: Vector 7171, height: 148px, border: 2px solid */}
                   <div
-                    className="h-[6.875rem] lg:h-[9.25rem] w-0 border-l-2 shrink-0 border-[#000000] transition-colors duration-300 group-hover:border-white group-focus-visible:border-white motion-reduce:transition-none"
+                    className="h-[6.875rem] w-0 shrink-0 border-l-2 border-current lg:h-[9.25rem]"
                     aria-hidden="true"
                   />
 
-                  {/* Group 2085664883: Title & Description */}
-                  <div className="flex-1 flex flex-col justify-center min-w-0 pl-[1px]">
-                    {/* Title: Google Sans Flex, 700, 28px, line-height: 28px */}
-                    <Heading
-                      level={3}
-                      size="subtitle"
-                      font="sans"
-                      tone="inherit"
-                      className="mb-2 font-sans! text-[2.5rem]! font-semibold! text-[#212121] leading-normal! transition-colors duration-300 group-hover:text-white group-focus-visible:text-white motion-reduce:transition-none sm:mb-2.5"
-                    >
+                  <div className="flex min-w-0 flex-1 flex-col justify-center">
+                    <h3 className="mb-2 font-sans text-[1.75rem] font-bold leading-none text-inherit">
                       {stripHtml(card.title)}
-                    </Heading>
-
-                    {/* Description: DM Sans 18pt, 300, 24px, line-height: 40px (167%) */}
-                    <Text
-                      size="body"
-                      tone="inherit"
-                      className="font-light text-[#212121] transition-colors duration-300 group-hover:text-white group-focus-visible:text-white motion-reduce:transition-none max-xl:text-base! max-xl:leading-[1.375rem]!"
-                    >
+                    </h3>
+                    <p className="font-sans text-[1.5rem] font-light leading-10 text-inherit">
                       {stripHtml(card.description)}
-                    </Text>
+                    </p>
                   </div>
                 </div>
               );
