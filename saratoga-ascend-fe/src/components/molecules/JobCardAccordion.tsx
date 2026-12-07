@@ -24,7 +24,7 @@ export const JobCardAccordion: React.FC<JobCardAccordionProps> = ({
     if (content.includes('<li') || content.includes('<ul') || content.includes('<p')) {
       return (
         <div
-          className="prose prose-slate max-w-none [&_ul]:list-none [&_ul]:pl-0 [&_ul]:space-y-2 [&_li]:relative [&_li]:pl-6 [&_li]:before:content-[''] [&_li]:before:absolute [&_li]:before:left-0 [&_li]:before:top-[0.5625rem] [&_li]:before:w-2.5 [&_li]:before:h-2.5 [&_li]:before:rounded-full [&_li]:before:bg-[#F01424] text-[1.125rem] text-[#1C1C1C] leading-[160%] font-sans"
+          className="prose prose-slate max-w-none [&_ul]:list-none [&_ul]:pl-0 [&_ul]:space-y-2 [&_li]:relative [&_li]:pl-6 [&_li]:text-base! [&_li]:leading-[22px]! [&_li]:before:content-[''] [&_li]:before:absolute [&_li]:before:left-0 [&_li]:before:top-1.5 [&_li]:before:w-2.5 [&_li]:before:h-2.5 [&_li]:before:rounded-full [&_li]:before:bg-[#F01424] text-base! leading-[22px]! text-[#1C1C1C] font-sans xl:text-[1.125rem]! xl:leading-[160%]! xl:[&_li]:text-[1.125rem]! xl:[&_li]:leading-[160%]! xl:[&_li]:before:top-[0.5625rem]"
           dangerouslySetInnerHTML={{ __html: content }}
         />
       );
@@ -32,10 +32,10 @@ export const JobCardAccordion: React.FC<JobCardAccordionProps> = ({
     // Plain text fallback lines
     const lines = content.split('\n').filter(Boolean);
     return (
-      <ul className="space-y-2 text-[1.125rem] text-[#1C1C1C] leading-[160%] font-sans">
+      <ul className="space-y-2 text-base! leading-[22px]! text-[#1C1C1C] font-sans xl:text-[1.125rem]! xl:leading-[160%]!">
         {lines.map((line, idx) => (
           <li key={idx} className="flex items-start gap-2.5">
-            <span className="inline-block w-2.5 h-2.5 rounded-full bg-[#F01424] mt-2 flex-shrink-0" />
+            <span className="mt-1.5 inline-block h-2.5 w-2.5 flex-shrink-0 rounded-full bg-[#F01424] xl:mt-2" />
             <span>{line.replace(/^[-*•]\s*/, '')}</span>
           </li>
         ))}

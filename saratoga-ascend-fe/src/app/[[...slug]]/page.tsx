@@ -510,7 +510,7 @@ export default async function DynamicPage({ params }: DynamicPageProps) {
         {!bannerNode && articleCrumb ? <PageBreadcrumb label={articleCrumb} /> : null}
         {bannerNode}
         {/* Figma 563:1296: 120px gutters (px-page), ~80px band above content, TOC 578 + ~48 gap + article 1054. Stack through tablet; 2-col from xl. */}
-        <Container className="py-8 sm:py-10 xl:py-[40px]">
+        <Container className="py-5 xl:py-[40px]">
           {hasSidebar ? (
             <div className="grid items-start gap-8 sm:gap-10 xl:grid-cols-[minmax(16rem,36.125rem)_minmax(0,65.875rem)] xl:gap-12">
               <aside className="flex flex-col gap-10 xl:sticky xl:top-[calc(var(--spacing-utility-h)+var(--spacing-nav-h)+1.5rem)]">
@@ -539,12 +539,12 @@ export default async function DynamicPage({ params }: DynamicPageProps) {
                   />
                 )}
               </aside>
-              <article className="flex w-full min-w-0 flex-col gap-6 sm:gap-7 xl:gap-[60px]">
+              <article className="flex w-full min-w-0 flex-col gap-[20px]">
                 {renderedContent}
               </article>
             </div>
           ) : (
-            <article className="mx-auto flex w-full min-w-0 max-w-[1054px] flex-col gap-6 sm:gap-7 xl:gap-[60px]">
+            <article className="mx-auto flex w-full min-w-0 max-w-[1054px] flex-col gap-[20px]">
               {renderedContent}
             </article>
           )}

@@ -137,9 +137,9 @@ export const BlogListingSection: React.FC<BlogListingSectionProps> = ({
 
           {/* List Heading (Below Featured) */}
           {(finalTitle || finalSubTitle) && displayItems.length > 1 && (
-            <div className="w-full flex flex-col items-start gap-[0.75rem] mt-[80px] mb-[calc(2rem+2.5rem)]">
+            <div className="w-full flex flex-col items-start gap-[0.75rem] mt-5 mb-5 xl:mt-[40px] xl:mb-[40px]">
               {finalTitle && (
-                <h2 className="font-serif text-section font-normal text-black max-xl:text-[2rem] max-xl:leading-[2.5rem] [&_p]:m-0 [&_p]:font-[inherit] [&_p]:leading-[inherit] [&_p]:text-inherit">
+                <h2 className="font-serif text-section font-normal text-brand-cta-from max-xl:text-[2rem] max-xl:leading-[2.5rem] [&_p]:m-0 [&_p]:font-[inherit] [&_p]:leading-[inherit] [&_p]:text-inherit">
                   <span dangerouslySetInnerHTML={{ __html: cleanHeadingHtml(finalTitle) }} />
                 </h2>
               )}

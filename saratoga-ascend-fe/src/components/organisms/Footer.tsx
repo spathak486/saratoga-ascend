@@ -169,7 +169,7 @@ export const Footer: React.FC<FooterProps> = ({ data }) => {
   const mobileIcons = matchedSocial.length > 0 ? matchedSocial : mobileSocialIcons(SOCIAL.links);
 
   return (
-    <footer className="relative bg-footer text-brand-on-dark-muted">
+    <footer className="relative mt-5 bg-footer text-brand-on-dark-muted xl:mt-0">
       <Container
         className="pt-[clamp(1.875rem,0.973rem+3.356vw,5rem)] pb-[clamp(1.25rem,2vw,1.5rem)]"
       >

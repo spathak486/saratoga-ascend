@@ -119,7 +119,7 @@ export function DirectAccessSection({
 
         {/* 4 Cards Row: Group 2085664502 (410px width each, 241px height with top floating 116px circular badge) */}
         {cardList.length > 0 ? (
-          <div className="mt-12 sm:mt-16 xl:mt-20 2xl:mt-[4.75rem] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-16 xl:gap-6 2xl:gap-[1.25rem] max-w-[105rem]">
+          <div className="mt-12 sm:mt-16 xl:mt-20 2xl:mt-[4.75rem] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-[18px] xl:gap-6 2xl:gap-[1.25rem] max-w-[105rem]">
             {cardList.map((card, idx) => {
               const cardTitle = card.title?.trim() || '';
               const iconUrl = typeof card.icon === 'string' ? card.icon : card.icon?.url;
@@ -128,10 +128,10 @@ export function DirectAccessSection({
               return (
                 <div
                   key={`direct-access-card-${idx}`}
-                  className="relative flex w-full flex-col items-center pt-[3.125rem] xl:pt-[3.625rem]"
+                  className="relative flex w-full flex-col items-center pt-10 xl:pt-[3.625rem]"
                 >
-                  {/* Center of the 100px / 116px disc sits on the card's top edge at every width. */}
-                  <div className="absolute left-1/2 top-[3.125rem] z-20 flex size-[6.25rem] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-brand-sky xl:top-[3.625rem] xl:size-[7.25rem]">
+                  {/* Center of the 80px / 116px disc sits on the card's top edge at every width. */}
+                  <div className="absolute left-1/2 top-10 z-20 flex size-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-brand-sky xl:top-[3.625rem] xl:size-[7.25rem]">
                     {fullIconUrl ? (
                       <div className="relative size-10 xl:size-[3.25rem]">
                         <GlobalImage
@@ -150,7 +150,7 @@ export function DirectAccessSection({
                     )}
                   </div>
 
-                  <div className="box-border flex min-h-[10rem] w-full items-center justify-center rounded-[0.9563rem] border-[1.27px] border-brand-sky bg-white px-4 pt-[3.125rem] pb-6 text-center sm:px-6 xl:min-h-[11.3125rem] xl:pt-[3.625rem]">
+                  <div className="box-border flex min-h-[10rem] w-full items-center justify-center rounded-[0.9563rem] border-[1.27px] border-brand-sky bg-white px-4 pt-10 pb-6 text-center sm:px-6 xl:min-h-[11.3125rem] xl:pt-[3.625rem]">
                     {cardTitle ? (
                       <h3 className="max-w-[18.6875rem] font-serif text-[1.75rem] font-normal leading-none text-black">
                         {cardTitle}
