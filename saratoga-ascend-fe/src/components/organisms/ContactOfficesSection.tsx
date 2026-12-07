@@ -120,7 +120,7 @@ export const ContactOfficesSection: React.FC<ContactOfficesSectionProps> = ({
             className="w-max max-w-full rounded-[1.667rem] border-2 border-ink bg-[rgb(35_35_35/0.7)] px-6 py-5 backdrop-blur-[0.1875rem] xl:px-10"
           >
             <div className="flex flex-col gap-2.5">
-              <h3 className="font-serif text-[28px] leading-[32px] font-normal text-brand-on-dark uppercase">
+              <h3 className="font-serif text-[28px] leading-[32px] font-normal text-brand-on-dark uppercase max-xl:text-[24px]!">
                 {stripHtml(office.name)}
               </h3>
               <p className="font-sans text-[18px] leading-[32px] text-brand-on-dark">{stripHtml(office.address)}</p>

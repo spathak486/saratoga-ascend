@@ -126,7 +126,7 @@ export const CeoMessageSection: React.FC<CeoMessageSectionProps> = ({
       {/* Main: stack on mobile/tablet; desktop height */}
       <div className="relative z-10 mx-auto flex w-full max-w-[1920px] flex-col overflow-hidden lg:min-h-[720px] lg:flex-row lg:items-center xl:min-h-[780px] 2xl:h-[838px]">
         {/* Left Content Area (Figma Group 2085665634: left 135px, top 87px) */}
-        <div className="relative z-10 flex w-full flex-col justify-start px-5 py-5 sm:px-8 md:px-10 lg:max-w-[50vw] lg:min-h-[546px] lg:px-[6vw] xl:py-[40px] 2xl:max-w-[927px] 2xl:pl-[135px] 2xl:pr-4">
+        <div className="relative z-10 flex w-full flex-col justify-start px-5 py-5 sm:px-8 md:px-10 lg:max-w-[50vw] lg:min-h-[546px] lg:px-[6vw] xl:py-[40px] xl:pl-[var(--spacing-gutter)] 2xl:max-w-[927px] 2xl:pr-4">
           {title && (
             <div className="mb-5 max-w-[831px] xl:mb-10">
               <Heading level={2} size="section" tone="inherit" className="text-black max-xl:text-[2rem] max-xl:leading-[2.5rem] [&_p]:m-0 [&_p]:font-[inherit] [&_p]:leading-[inherit] [&_p]:text-inherit">

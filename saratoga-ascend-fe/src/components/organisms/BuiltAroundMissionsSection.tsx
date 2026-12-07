@@ -116,7 +116,7 @@ export const BuiltAroundMissionsSection: React.FC<BuiltAroundMissionsSectionProp
           </div>
 
           {/* 2x2 Grid Layout — rest light; blue fill only on hover/focus (Figma middle-card state) */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-7 lg:gap-8 xl:gap-[1.875rem] w-full max-w-[101.125rem]">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-[20px] lg:gap-8 xl:gap-[1.875rem] w-full max-w-[101.125rem]">
             {cards.map((card, idx) => {
               const cardNumber = card.number || `0${idx + 1}`;
               const active = activeCard === idx;
@@ -203,7 +203,7 @@ export const BuiltAroundMissionsSection: React.FC<BuiltAroundMissionsSectionProp
           </div>
 
           {/* Right Column: Stacked Cards — Figma shows 02 as hover example; no card stays blue */}
-          <div className="w-full lg:w-[clamp(340px,27.24vw,523px)] flex flex-col gap-[clamp(1rem,1.56vw,1.875rem)] shrink-0">
+          <div className="w-full lg:w-[clamp(340px,27.24vw,523px)] flex flex-col gap-[20px] xl:gap-[clamp(1rem,1.56vw,1.875rem)] shrink-0">
             {cards.map((card, idx) => {
               const cardNumber = card.number || `0${idx + 1}`;
 

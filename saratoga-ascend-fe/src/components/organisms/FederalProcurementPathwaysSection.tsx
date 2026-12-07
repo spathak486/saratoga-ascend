@@ -94,7 +94,7 @@ export function FederalProcurementPathwaysSection({
 
       {/* Multiple Order Landing Cards: completely dynamic from BE */}
       {displayCards.length > 0 && (
-        <div className="mx-auto flex w-full max-w-[105rem] flex-col gap-2 xl:gap-12">
+        <div className="mx-auto flex w-full max-w-[105rem] flex-col gap-[18px] xl:gap-12">
           {displayCards.map((card, cardIndex) => {
             const isCardOpen = expandedCardIndices.includes(cardIndex);
             const ctaLabel = card.cta?.label?.trim() || '';
@@ -104,7 +104,7 @@ export function FederalProcurementPathwaysSection({
             return (
               <div
                 key={card.documentId || card.id || `card-${cardIndex}`}
-                className="relative box-border flex w-full flex-col rounded-[1.5rem] border border-black/80 bg-gradient-to-b from-[#F1F8FE] to-[#FFFFFF] p-3 shadow-[0px_0px_20px_rgba(0,0,0,0.12)] transition-shadow duration-300 hover:shadow-[0px_4px_24px_rgba(0,0,0,0.16)] sm:rounded-[2rem] xl:p-[40px_60px]"
+                className="relative box-border flex w-full flex-col rounded-[1.5rem] border border-black/80 bg-gradient-to-b from-[#F1F8FE] to-[#FFFFFF] p-5 shadow-[0px_0px_20px_rgba(0,0,0,0.12)] transition-shadow duration-300 hover:shadow-[0px_4px_24px_rgba(0,0,0,0.16)] sm:rounded-[2rem] xl:p-[40px_60px]"
               >
                 {/* Accordion Card Header */}
                 <button
@@ -219,7 +219,7 @@ export function FederalProcurementPathwaysSection({
                                 </div>
 
                                 {!isLastItem ? (
-                                  <div className="w-0 flex-1 border-r-[1.33px] border-dashed border-black/80" />
+                                  <div className="hidden w-0 flex-1 border-r-[1.33px] border-dashed border-black/80 xl:block" />
                                 ) : null}
                               </div>
 
@@ -247,7 +247,7 @@ export function FederalProcurementPathwaysSection({
 
                                 {/* Details & Categories Drawer (rendered only if categories, description, or link exist) */}
                                 {(item.categoryLabel || categoriesRaw || item.description || (item.link?.label && item.link?.href)) && (
-                                  <div className="mt-4 sm:mt-6">
+                                  <div className="mt-4 max-sm:-ml-[3.25rem] max-sm:w-[calc(100%+3.25rem)] sm:max-xl:-ml-16 sm:max-xl:w-[calc(100%+4rem)] xl:mt-6">
                                     <div className="rounded-[1rem] border border-[#DAE5ED] bg-white/70 p-4 sm:p-6 xl:p-8">
                                       {item.categoryLabel ? (
                                         <h5

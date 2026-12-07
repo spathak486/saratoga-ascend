@@ -145,18 +145,14 @@ export const FederalEnvironmentsSection: React.FC<FederalEnvironmentsSectionProp
                           {isOpen && (
                             <div className="mb-[clamp(1rem,1.2vw,1.6875rem)] flex flex-col gap-2.5">
                               {acc.description ? (
-                                <p
-                                  className="font-sans text-[clamp(1rem,0.94rem+0.26vw,1.125rem)] font-normal text-black"
-                                  style={{ lineHeight: 2.222 }}
-                                >
+                                <p className="font-sans text-[clamp(1rem,0.94rem+0.26vw,1.125rem)] font-normal leading-[20px]! text-black xl:leading-[2.222]!">
                                   {acc.description}
                                 </p>
                               ) : null}
 
                               <Link
                                 href={href}
-                                className="inline-flex items-center gap-2 font-sans text-[clamp(1rem,0.94rem+0.26vw,1.125rem)] font-bold text-brand-sky focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-navy"
-                                style={{ lineHeight: 2.222 }}
+                                className="inline-flex items-center gap-2 font-sans text-[clamp(1rem,0.94rem+0.26vw,1.125rem)] font-bold leading-[22px]! text-brand-sky focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-navy xl:leading-[2.222]!"
                               >
                                 <span>{actionText}</span>
                                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
