@@ -109,7 +109,7 @@ export function ProcurementAccessSection({
           <div className="relative z-10 flex w-full max-w-[95.8125rem] flex-col items-center text-center">
             {cleanDesc ? (
               <div
-                className="max-w-[95.5rem] font-sans text-body-lg font-normal text-black [&_*]:font-sans! [&_p]:m-0 [&_p]:text-inherit [&_p]:leading-inherit [&_p+p]:mt-6 xl:[&_p+p]:mt-10"
+                className="max-w-[95.5rem] font-sans text-body-lg font-normal text-black max-xl:leading-[24px]! [&_*]:font-sans! [&_p]:m-0 [&_p]:text-inherit [&_p]:leading-inherit max-xl:[&_p]:leading-[24px]! [&_p+p]:mt-6 xl:[&_p+p]:mt-10"
                 dangerouslySetInnerHTML={{ __html: cleanDesc }}
               />
             ) : null}
